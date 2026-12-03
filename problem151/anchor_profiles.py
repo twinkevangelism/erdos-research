@@ -27,18 +27,17 @@ def fixed_profile_counts(permutation):
 
     def count(index, capacity, hit_counts):
         if index == len(columns):
-            return 1, int(min(hit_counts) >= 12), int(min(hit_counts) >= 13)
+            smallest = min(hit_counts)
+            return (1, *(int(smallest >= target) for target in range(12, 16)))
         degrees, hits = columns[index]
         bound = min(room // d for room, d in zip(capacity, degrees) if d)
-        whole = at_least_12 = at_least_13 = 0
+        totals = [0] * 5
         for m in range(bound + 1):
             rest = tuple(room - m * d for room, d in zip(capacity, degrees))
             hit = tuple(old + m * step for old, step in zip(hit_counts, hits))
-            a, b, c = count(index + 1, rest, hit)
-            whole += a
-            at_least_12 += b
-            at_least_13 += c
-        return whole, at_least_12, at_least_13
+            for i, value in enumerate(count(index + 1, rest, hit)):
+                totals[i] += value
+        return totals
 
     return count(0, (6,) * 4, (0,) * 4)
 
@@ -64,12 +63,11 @@ def main():
         kind = cycle_lengths(permutation)
         representatives.setdefault(kind, permutation)
         multiplicities[kind] += 1
-    totals = [0, 0, 0]
+    totals = [0] * 5
     for kind, representative in sorted(representatives.items()):
-        before, at_least_12, at_least_13 = fixed_profile_counts(representative)
-        print(f"cycle_type={kind} multiplicity={multiplicities[kind]} "
-              f"before={before} hit12={at_least_12} hit13={at_least_13}")
-        for index, count in enumerate((before, at_least_12, at_least_13)):
+        counts = fixed_profile_counts(representative)
+        print(f"cycle_type={kind} multiplicity={multiplicities[kind]} counts={list(counts)}")
+        for index, count in enumerate(counts):
             totals[index] += multiplicities[kind] * count
     assert all(total % 24 == 0 for total in totals)
     print("unlabeled anchor profiles", *(total // 24 for total in totals))

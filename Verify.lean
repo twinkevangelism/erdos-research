@@ -1,6 +1,6 @@
 import «137»
 import problem963.Parity
-import problem151.Structure
+import problem151.FourExtensions
 
 /-! Audit the axioms of the proved reduction lemmas from an importing module. -/
 
@@ -25,3 +25,7 @@ import problem151.Structure
 #print axioms Erdos151.free_six_of_eighteen_of_triangle
 #print axioms Erdos151.free_six_of_eighteen
 #print axioms Erdos151.free_seven_of_twenty_five
+
+#print axioms Erdos151.six_supports_of_four_extensions
+#print axioms Erdos151.six_supporting_neighbors
+#print axioms Erdos151.order41_degree_eight_six_supports

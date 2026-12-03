@@ -8,5 +8,5 @@ rev = "f606af160664c5a10952e9a957b100a1cd45bbeb"
 
 [[lean_lib]]
 name = "ErdosResearch"
-roots = ["«137»", "problem963.Parity", "problem151.SearchReduction", "problem151.Structure"]
+roots = ["«137»", "problem963.Parity", "problem151.SearchReduction", "problem151.Structure", "problem151.FourExtensions"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }

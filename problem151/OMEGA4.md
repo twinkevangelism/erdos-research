@@ -1,5 +1,10 @@
 # Order 41 with clique number four
 
+The [structural follow-up](REDUCTIONS.md) formalizes the six-support
+rule, strengthens the incidence cuts and includes the incremental
+SAT replay. The [independent clique-five proof](CLIQUE5.md) rules
+out that case on the documented small Ramsey inputs.
+
 Let β(G) be the largest size of a vertex set containing no whole ambient
 maximal clique of size at least two. The search criterion is β(G) ≤ 9.
 Angeltveit's bound gives H(41) ≥ 10. Exoo's triangle-free order-39
