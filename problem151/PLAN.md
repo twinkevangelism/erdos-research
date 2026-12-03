@@ -78,7 +78,8 @@ definition-based check.
 An external run has already covered degree-eight order-41 circulants. A
 separate order-41 clique-number-four SAT campaign stopped after bounded model
 counts on two orderings. Its authors report a finite K₄-free result and an
-order-41 clique-number-five proof conditional on a Ramsey catalogue. These
-reports inform allocation and do not enter the solver or the witness criterion.
+order-41 clique-number-five proof conditional on a Ramsey catalogue. The
+search excludes these runs from its initial calibration and retains the witness
+criterion above.
 A new candidate-generation round needs a distinct family or a deliberate
 independent audit. [Circulant run](https://erdosproblemaday.com/day/151-k10-the-shape-of-a-counterexample) · [SAT and finite-case report](https://github.com/edisonymy/erdos-lean-research/blob/main/research/erdos151/ALLOCATION_CHECKPOINT.md)

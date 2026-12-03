@@ -74,7 +74,7 @@ lake build
 lake env lean Verify.lean
 ```
 
-The last command reports axioms for the three verified declarations. Each must
+The last command reports axioms for the verified declarations. Each must
 use only `propext`, `Classical.choice` and `Quot.sound`. Lean may warn about
 the inherited open conjectures. If you use native Windows, the same three
 `lake` commands run from PowerShell in the native clone with Elan on PATH.
