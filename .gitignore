@@ -1,0 +1,26 @@
+# Local toolchain, build products and research scratch space
+/.lake/
+/build/
+/runs/
+/.scratch/
+*.olean
+*.ilean
+*.exe
+*.o
+__pycache__/
+
+/erdos137
+/erdos137_triples
+/erdos137_triples_top
+/problem963/audit
+/problem963/parity
+/problem963/search
+
+# Local configuration and credentials
+/.codex/
+/.vscode/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
