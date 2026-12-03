@@ -29,3 +29,6 @@ import problem151.FourExtensions
 #print axioms Erdos151.six_supports_of_four_extensions
 #print axioms Erdos151.six_supporting_neighbors
 #print axioms Erdos151.order41_degree_eight_six_supports
+
+#print axioms Erdos151.sole_attachment_maximal
+#print axioms Erdos151.sole_attachments_injective

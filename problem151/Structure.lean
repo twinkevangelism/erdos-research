@@ -452,4 +452,84 @@ theorem degree_nine_has_private_clique [DecidableRel G.Adj]
   exact ⟨C, hC, hxC, fun y hy =>
     (mem_insert.mp (hsub (mem_of_mem_erase hy))).resolve_left (ne_of_mem_erase hy)⟩
 
+/-- A sole attachment to a saturated free set is a globally maximal edge. -/
+theorem sole_attachment_maximal (hNo : ¬ ∃ T, IsFree G T ∧ T.card = S.card + 1)
+    (hS : IsFree G S) {x a : Fin n} (hx : x ∉ S)
+    (hUnique : ∀ w ∈ S, G.Adj x w → w = a) : G.IsBigMaximalClique {x, a} := by
+  have h : ¬ IsFree G (insert x S) :=
+    fun hf => hNo ⟨_, hf, card_insert_of_notMem hx⟩
+  unfold IsFree at h
+  push Not at h
+  obtain ⟨C, hC, hsub⟩ := h
+  have hxC : x ∈ C := by
+    by_contra hn
+    apply hS hC
+    intro w hw
+    exact (mem_insert.mp (hsub hw)).resolve_left (ne_of_mem_of_not_mem hw hn)
+  have hp : C ⊆ {x, a} := by
+    intro w hw
+    rcases mem_insert.mp (hsub hw) with rfl | hwS
+    · exact mem_insert_self _ _
+    · have hn : x ≠ w := fun he => hx (he ▸ hwS)
+      have he := hUnique w hwS (hC.1.1 hxC hw hn)
+      simp [he]
+  have hcard : ({x, a} : Finset (Fin n)).card ≤ C.card := by
+    have h2 := hC.2
+    have hp := card_insert_le (s := ({a} : Finset (Fin n))) (a := x)
+    simp only [card_singleton] at hp
+    omega
+  rwa [eq_of_subset_of_card_le hp hcard] at hC
+
+/-- Two different exterior vertices cannot use the same sole attachment. -/
+theorem sole_attachments_injective (hNo : ¬ ∃ T, IsFree G T ∧ T.card = S.card + 1)
+    (hS : IsFree G S) {x y a : Fin n} (hx : x ∉ S) (hy : y ∉ S) (ha : a ∈ S)
+    (hya : G.Adj y a)
+    (hUx : ∀ w ∈ S, G.Adj x w → w = a)
+    (hUy : ∀ w ∈ S, G.Adj y w → w = a) : x = y := by
+  by_contra hxy
+  have hnot : ¬ G.Adj x y := by
+    intro hadj
+    have hC := sole_attachment_maximal hNo hS hx hUx
+    have hI : G.IsClique (↑(insert y ({x, a} : Finset (Fin n))) : Set (Fin n)) := by
+      rw [coe_insert]
+      apply hC.1.1.insert
+      intro w hw _
+      simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff] at hw
+      rcases hw with rfl | rfl
+      · exact hadj.symm
+      · exact hya
+    have hyC := hC.1.le_of_ge hI (subset_insert _ _) (mem_insert_self _ _)
+    exact (mem_insert.mp hyC).elim (fun h => hxy h.symm)
+      (fun h => hy ((mem_singleton.mp h).symm ▸ ha))
+  have hIndep : G.IsIndepSet ↑({x,y} : Finset (Fin n)) := by
+    rw [coe_insert, coe_singleton, isIndepSet_iff]
+    intro a ha b hb hab
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ha hb
+    rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+    · exact (hab rfl).elim
+    · exact hnot
+    · exact fun hedge => hnot hedge.symm
+    · exact (hab rfl).elim
+  have hsep : ∀ v ∈ S.erase a, ∀ w ∈ ({x, y} : Finset (Fin n)), ¬ G.Adj v w := by
+    intro v hv w hw hadj
+    have hvneq : v ≠ a := ne_of_mem_erase hv
+    have hvS := mem_of_mem_erase hv
+    simp only [mem_insert, mem_singleton] at hw
+    rcases hw with hwx | hwy
+    · rw [hwx] at hadj
+      exact hvneq (hUx v hvS hadj.symm)
+    · rw [hwy] at hadj
+      exact hvneq (hUy v hvS hadj.symm)
+  have hdisj : Disjoint (S.erase a) ({x, y} : Finset (Fin n)) := by
+    apply Finset.disjoint_left.mpr
+    intro w hw hh
+    simp only [mem_insert, mem_singleton] at hh
+    rcases hh with rfl | rfl
+    · exact hx (mem_of_mem_erase hw)
+    · exact hy (mem_of_mem_erase hw)
+  apply hNo ⟨_, free_union (hS.mono (erase_subset _ _)) (free_of_indep hIndep) hsep, ?_⟩
+  rw [card_union_of_disjoint hdisj, card_erase_of_mem ha, card_pair hxy]
+  have hpos := card_pos.mpr ⟨a, ha⟩
+  omega
+
 end Erdos151
