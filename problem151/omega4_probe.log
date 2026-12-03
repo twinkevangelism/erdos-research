@@ -1,0 +1,7 @@
+local control: four admissible extensions, six supports, six blocked pairs
+seed=15108 proposals=500 evaluated=293 k5_rejected=0 accepted=35 start=(0, 4551, 0) best=(0, 1170, 0)
+best_graph6=h~W_gW@_wBgbG@CA@?OHE?_WB?O@?YO_G?Gf?@HoAC?_?GT?`Kb?HAG?HP?_?EGAA?C_WS??@ws??Gc??O_L?@_GCGG?O_w__?GBP_G?G@@???GF?_?CEB_?OK@KU@@_O_CgAAA?_W
+directly_checked_free10=1,2,3,7,8,9,31,35,39,40
+seed=15109 proposals=500 evaluated=292 k5_rejected=2 accepted=67 start=(994, 269, 0) best=(324, 28, 0)
+best_graph6=h~OOIGA?PB@@GCEBpJoKDA??_@Y?q_GoGO?FOG_[OCB?QGF?_HC@hEA?E@COcOOCa__?KOcX???_@C|C??B\C?CIEGH?BCGagS?@@CG?_J@Oe?GEAO?c[??c_a@?cA?UC?Jw??@?_w
+directly_checked_free10=1,2,3,8,14,22,28,31,39,40
