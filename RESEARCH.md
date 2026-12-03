@@ -4,11 +4,12 @@
 | --- | --- | --- |
 | #137 | Lean proves the powerful-product criterion for exactly three consecutive positive integers in `Erdos137.powerful_triple_iff`. The archived C++20 enumeration found zero powerful triples with largest member at most $2^{64}-1$. Independent trial division checked all 199,998 triples through endpoint 200,000, and a separate calculation checked the full generation count. | The wider existential question over all lengths $k \ge 3$, triples above the tested bound, and the stated variants are unresolved in this project. |
 | #963 | Lean proves `Erdos963.addDissociated_insert_odd` and `Erdos963.no_dissociated_subset_filter_even`. The archived exact search and independent audit exclude every 25-element six-free set in $[1,64]$. The witness $\{1,\ldots,21,24,25,27\}$ attains 24, so this window contains no size-32 witness of the targeted form. | The general problem and larger search windows remain open in this project. The time-limited heuristic sweep has interrupted subcases, recorded in `problem963/sweep.log`. |
-| #151 | Lean checks `Erdos151.order41_cliqueFree_six` and `Erdos151.six_supporting_neighbors`. The [clique-five proof](problem151/CLIQUE5.md) excludes that case on the documented Ramsey and audit inputs. The [marked-K₄ screen](problem151/PROFILES.md) excludes 69 of 92 incidence profiles by written reductions and replayable arithmetic. Lean verifies the two sole-attachment lemmas. | Clique number three remains open in this project. In clique number four, 18 profiles satisfy the row relaxation and five more lack replayable exclusion certificates. |
+| #151 | Lean checks `Erdos151.order41_cliqueFree_six` and `Erdos151.six_supporting_neighbors`. The [clique-five proof](problem151/CLIQUE5.md) excludes that case on the documented Ramsey and audit inputs. The [marked-K₄ checkpoint](problem151/PROFILE_CHECKPOINT.md) excludes 75 of 92 incidence profiles by written reductions and replayable arithmetic. Lean verifies sole-attachment injectivity and the common-neighbor attachment bound. | Clique number three remains open in this project. The 17 remaining marked-K₄ profiles have checked models of a necessary neighborhood-count relaxation. |
 
-Lean checks the reduction lemmas. The numerical bounds above come from the
-documented C++ searches. The open statements in the two Lean files are inherited
-from Formal Conjectures. See the [#137 report](README.md), [#963 report](problem963/README.md),
+Lean checks the reduction lemmas. The numerical bounds come from the
+documented searches, arithmetic certificates, and stated published inputs. The
+open statements in the two Lean files are inherited from Formal Conjectures.
+See the [#137 report](README.md), [#963 report](problem963/README.md),
 and [#963 search plan](problem963/PLAN.md) for the arguments, run outputs and
 reproduction commands.
 

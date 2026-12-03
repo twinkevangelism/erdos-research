@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from itertools import combinations, product
 import json
-from math import comb
+from math import comb, prod
 from pathlib import Path
 import re
 
@@ -32,7 +32,7 @@ def potential_extensions(counts):
                  for cells in (1, 2, 3))
 
 
-def rows_and_bounds(profile, catalogue_degrees=False):
+def rows_and_bounds(profile, catalogue_degrees=False, support_subsets=False):
     a, b, z, _, _ = parameters(profile)
     live = tuple(m for m in MASKS if profile[m - 1])
     columns = tuple(tuple(m for m in live if m & (1 << i)) for i in ANCHORS)
@@ -49,6 +49,16 @@ def rows_and_bounds(profile, catalogue_degrees=False):
             for m, amount in parts:
                 weight *= comb(profile[m - 1], amount)
             resources.append(("miss", parts, weight * MISSED_LIMIT[size]))
+        if support_subsets and b[i] == 6:
+            for amounts in product(*(range(profile[m - 1] + 1) for m in columns[i])):
+                size = sum(amounts)
+                if not 2 <= size <= 5:
+                    continue
+                parts = tuple((m, amount) for m, amount in zip(columns[i], amounts) if amount)
+                weight = prod(comb(profile[m - 1], amount) for m, amount in parts)
+                resources.append(("exact", (i, parts), size * weight))
+                resources.extend(("slot", (i, parts, m), size * amount * weight)
+                                 for m, amount in parts)
     small, extra = divmod(z, 6)
     min_edges = (6 - extra) * comb(small, 2) + extra * comb(small + 1, 2)
     resources.append(("degree", (), 6 * z - 2 * min_edges))
@@ -86,11 +96,21 @@ def rows_and_bounds(profile, catalogue_degrees=False):
             elif kind == "unique":
                 i, m = param
                 static.append(int(into[i] == 1 and x[m - 1] == 1))
+            elif kind == "miss":
+                static.append(prod(comb(profile[m - 1] - x[m - 1], amount)
+                                   for m, amount in param))
+            elif kind == "exact":
+                i, parts = param
+                static.append(int(into[i] == sum(amount for _, amount in parts)
+                                  and all(x[m - 1] == amount for m, amount in parts)))
             else:
-                ways = 1
-                for m, amount in param:
-                    ways *= comb(profile[m - 1] - x[m - 1], amount)
-                static.append(ways)
+                i, parts, slot_trace = param
+                in_parts = sum(x[m - 1] for m, _ in parts) == into[i]
+                fits = in_parts and all(x[m - 1] <= amount for m, amount in parts)
+                static.append(x[slot_trace - 1] * prod(
+                    comb(profile[m - 1] - x[m - 1], amount - x[m - 1])
+                    for m, amount in parts
+                ) if fits else 0)
         for d in range(lower, upper + 1):
             degree = d + exterior
             if degree >= 7 and not ext[9 - degree]:
@@ -193,8 +213,9 @@ class AggregateSolver:
         return status, [(counts[i], patterns[i]) for i in range(len(patterns)) if counts[i]]
 
 
-def screen(profile, edge_counts, solver, milliseconds, catalogue_degrees=False):
-    z, resources, patterns = rows_and_bounds(profile, catalogue_degrees)
+def screen(profile, edge_counts, solver, milliseconds, catalogue_degrees=False,
+           support_subsets=False):
+    z, resources, patterns = rows_and_bounds(profile, catalogue_degrees, support_subsets)
     if not patterns:
         return {"status": "excluded-no-row"}
     bounds = [r[-1] for r in resources]
@@ -251,7 +272,7 @@ def check_model(profile, edge_counts, z, resources, patterns, chosen):
     return e
 
 
-def replay_models(inputs, model_path, catalogue_degrees):
+def replay_models(inputs, model_path, catalogue_degrees, support_subsets):
     expected = {tuple(item["profile"]): item["remaining_edge_counts"] for item in inputs}
     verified = Counter()
     for line in model_path.read_text().splitlines():
@@ -260,7 +281,7 @@ def replay_models(inputs, model_path, catalogue_degrees):
         edge_counts = expected.pop(profile)
         status = entry["status"]
         if status == "sat":
-            z, resources, patterns = rows_and_bounds(profile, catalogue_degrees)
+            z, resources, patterns = rows_and_bounds(profile, catalogue_degrees, support_subsets)
             assert len(patterns) == entry["row_patterns"]
             e = check_model(profile, edge_counts, z, resources, patterns, entry["rows"])
             assert e == entry["edges_in_zero"]
@@ -276,18 +297,21 @@ def main():
     parser.add_argument("profiles", type=Path)
     parser.add_argument("--milliseconds", type=int, default=200)
     parser.add_argument("--catalogue-degrees", action="store_true")
+    parser.add_argument("--support-subsets", action="store_true")
     parser.add_argument("--replay-models", type=Path)
     args = parser.parse_args()
-    inputs = [p for p in json.loads(args.profiles.read_text()) if p["status"] == "sat"]
+    inputs = [p for p in json.loads(args.profiles.read_text())
+              if p["status"] in {"sat", "uncertified"}]
     if args.replay_models is not None:
-        print(dict(replay_models(inputs, args.replay_models, args.catalogue_degrees)))
+        print(dict(replay_models(inputs, args.replay_models, args.catalogue_degrees,
+                                 args.support_subsets)))
         return
     solver = AggregateSolver()
     try:
         for data in inputs:
             profile = data["profile"]
             screen_result = screen(profile, data["remaining_edge_counts"], solver, args.milliseconds,
-                                   args.catalogue_degrees)
+                                   args.catalogue_degrees, args.support_subsets)
             print(json.dumps({"profile": profile, **screen_result}), flush=True)
     finally:
         solver.close()

@@ -532,4 +532,23 @@ theorem sole_attachments_injective (hNo : ¬ ∃ T, IsFree G T ∧ T.card = S.ca
   have hpos := card_pos.mpr ⟨a, ha⟩
   omega
 
+
+/-- Exterior vertices sharing a neighbor and attaching to a saturated free set only
+through `H` number at most `H.card`. -/
+theorem common_neighbor_attachment_card_le [DecidableRel G.Adj]
+    (hNo : ¬ ∃ U, IsFree G U ∧ U.card = S.card + 1)
+    (hS : IsFree G S) {H : Finset (Fin n)} {a : Fin n} (hH : H ⊆ S)
+    (hT : T ⊆ G.neighborFinset a) (hdis : Disjoint S T)
+    (hsep : ∀ v ∈ S \ H, ∀ w ∈ T, ¬ G.Adj v w) :
+    T.card ≤ H.card := by
+  have hfree := free_union (hS.mono sdiff_subset) ((neighborFinset_free G a).mono hT) hsep
+  have hd : Disjoint (S \ H) T := hdis.mono_left sdiff_subset
+  by_contra! hc
+  have hlarge : S.card + 1 ≤ ((S \ H) ∪ T).card := by
+    rw [card_union_of_disjoint hd]
+    have hremoved := card_sdiff_add_card_eq_card hH
+    omega
+  obtain ⟨U, hU, hcard⟩ := exists_subset_card_eq hlarge
+  exact hNo ⟨U, hfree.mono hU, hcard⟩
+
 end Erdos151

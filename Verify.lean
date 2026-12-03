@@ -32,3 +32,4 @@ import problem151.FourExtensions
 
 #print axioms Erdos151.sole_attachment_maximal
 #print axioms Erdos151.sole_attachments_injective
+#print axioms Erdos151.common_neighbor_attachment_card_le

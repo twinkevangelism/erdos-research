@@ -1,5 +1,8 @@
 # Exact screening of the 92 marked-K₄ profiles
 
+The [next checkpoint](PROFILE_CHECKPOINT.md) raises the number of
+replay-checked exclusions to 75 and leaves 17 profiles.
+
 This pass owns the clique-number-four profiles on issue #3.
 The independently investigated clique-number-three case is separate.
 The graph criterion is no free ten-set on 41 vertices, with ambient
