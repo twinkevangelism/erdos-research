@@ -1,6 +1,6 @@
 import «137»
 import problem963.Parity
-import problem151.SearchReduction
+import problem151.Structure
 
 /-! Audit the axioms of the proved reduction lemmas from an importing module. -/
 
@@ -13,3 +13,15 @@ import problem151.SearchReduction
 #print axioms Erdos151.neighborFinset_free
 #print axioms Erdos151.degree_lt_of_no_free
 #print axioms Erdos151.order41_witness_of_no_free_ten
+
+#print axioms Erdos151.free_four_of_nine
+#print axioms Erdos151.free_five_of_fourteen
+#print axioms Erdos151.free_six_of_nineteen
+#print axioms Erdos151.free_seven_of_twenty_six
+#print axioms Erdos151.order41_cliqueFree_six
+#print axioms Erdos151.free_union_of_indep_insertions
+#print axioms Erdos151.adj_of_no_free_ten_of_two_insertions
+#print axioms Erdos151.degree_nine_has_private_clique
+#print axioms Erdos151.free_six_of_eighteen_of_triangle
+#print axioms Erdos151.free_six_of_eighteen
+#print axioms Erdos151.free_seven_of_twenty_five
