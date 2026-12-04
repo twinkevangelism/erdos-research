@@ -676,4 +676,51 @@ theorem lone_crossing_of_nonfree_union_indep
     omega
   exact ⟨s, hs, t, ht, eq_of_subset_of_card_le hsmall hcard ▸ hC⟩
 
+
+/-- Two users of a shared slot must have a crossing edge to the other
+owner when a six-vertex free remainder can absorb a free four-set.
+The cardinality hypothesis is stated for an arbitrary free remainder. -/
+theorem cross_edge_of_shared_slot_and_free_remainder [DecidableRel G.Adj]
+    {x y v w a : Fin n}
+    (hNo : ¬ ∃ U, IsFree G U ∧ U.card = T.card + 4)
+    (hT : IsFree G T)
+    (hxa : G.Adj a x) (hya : G.Adj a y) (hvw : ¬ G.Adj v w)
+    (hxy : x ≠ y) (hvwne : v ≠ w)
+    (hpair : Disjoint ({x, y} : Finset (Fin n)) {v, w})
+    (hdis : Disjoint (({x, y} : Finset (Fin n)) ∪ {v, w}) T)
+    (hsep : ∀ p ∈ (({x, y} : Finset (Fin n)) ∪ {v, w}), ∀ q ∈ T, ¬ G.Adj p q)
+    (hxv : ¬ G.Adj x v) (hyw : ¬ G.Adj y w) :
+    G.Adj x w ∨ G.Adj y v := by
+  by_contra! hh
+  obtain ⟨hxw, hyv⟩ := hh
+  have hleft : IsFree G ({x, y} : Finset (Fin n)) := by
+    apply (neighborFinset_free G a).mono
+    intro z hz
+    rcases mem_insert.mp hz with rfl | hz
+    · exact (G.mem_neighborFinset a _).mpr hxa
+    · obtain rfl := mem_singleton.mp hz
+      exact (G.mem_neighborFinset a _).mpr hya
+  have hright : IsFree G ({v, w} : Finset (Fin n)) := by
+    apply free_of_indep
+    rw [coe_insert, coe_singleton, isIndepSet_iff]
+    intro p hp q hq hpq
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp hq
+    rcases hp with rfl | rfl <;> rcases hq with rfl | rfl
+    · exact (hpq rfl).elim
+    · exact hvw
+    · exact fun h => hvw h.symm
+    · exact (hpq rfl).elim
+  have hfour : IsFree G (({x, y} : Finset (Fin n)) ∪ {v, w}) := by
+    apply free_union hleft hright
+    intro p hp q hq
+    simp only [mem_insert, mem_singleton] at hp hq
+    rcases hp with rfl | rfl <;> rcases hq with rfl | rfl
+    · exact hxv
+    · exact hxw
+    · exact hyv
+    · exact hyw
+  apply hNo ⟨_, free_union hfour hT hsep, ?_⟩
+  rw [card_union_of_disjoint hdis, card_union_of_disjoint hpair, card_pair hxy, card_pair hvwne]
+  omega
+
 end Erdos151

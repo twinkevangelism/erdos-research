@@ -1,5 +1,7 @@
 # Shared support residuals and the 14-edge zero graphs
 
+The [next checkpoint](EIGHTEEN.md) excludes the full 17- and 18-edge ranges. The counts below describe this earlier pass.
+
 ## Plan
 
 Resume issue #3 and PR #6 at `4bfd4a5`. The target is still a
@@ -373,7 +375,7 @@ python3 problem151/zero_slot_matching.py --edges 18 --dense-equality --workers 4
 python3 problem151/dense_fibre.py problem151/zero14/e18-fibre-pilot.g6 --limit 600 --replay problem151/zero14/e18-fibre-pilot.jsonl
 ```
 
-The 13-zero profile remains open at 14–18 edges. The immediate
+At this checkpoint the 13-zero profile was open at 14–18 edges. The immediate
 mathematical bottleneck at 14 is realizing six slot neighborhoods
 with few edges while all free zero sets retain appropriate
 maximal cliques. At 18 the exact occurrence packing greatly
