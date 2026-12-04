@@ -1,118 +1,67 @@
-# Powerful products of three consecutive integers in Erdős Problem 137
+# Erdős Research
 
-The exhaustive search found zero powerful products of exactly three consecutive positive
-integers with largest member at most **18,446,744,073,709,551,615** ($2^{64}-1$).
-The four-thread C++ run took **406.762 seconds**. [Erdős Problem 137](https://www.erdosproblems.com/137)
+Independent, collaborative investigations into open Erdős problems using mathematics, formal verification and reproducible computation.
 
-## Mathematical criterion
+![Lean](https://img.shields.io/badge/Lean-4-334155) ![Languages](https://img.shields.io/badge/Computation-C%2B%2B%20%7C%20Python-475569) ![Method](https://img.shields.io/badge/Research-AI--assisted-475569)
 
-An integer is powerful if every prime dividing it has exponent at least two.
-For a triple $(c-1,c,c+1)$, an odd prime can divide at most one member, since
-a common prime divisor would divide a difference of 1 or 2. Thus the product
-meets the odd-prime condition exactly when each member's odd part is powerful,
-with 1 counted as powerful.
+[Research inventory](RESEARCH.md) · [Open tasks](https://github.com/twinkevangelism/erdos-research/issues) · [Collaboration](COLLABORATION.md) · [Verification standards](AGENTS.md)
 
-If $c$ is odd, both endpoints are even and exactly one is divisible by 4. The
-product has at least three factors of 2. If $c$ is even, only $c$ contributes
-factors of 2, so the product has enough exactly when $4\mid c$. Together, the
-two conditions are that all three odd parts are powerful and $c\bmod 4\ne 2$.
+## Research portfolio
 
-## Lean 4 theorem
+| Problem | Area | Results and scope | Status |
+| :--- | :--- | :--- | :--- |
+| [#137](https://www.erdosproblems.com/137) · [Report](problem137/README.md) | Number theory | Formal criterion for powerful products of three consecutive integers; exhaustive computational exclusion through endpoint $2^{64}-1$. | Partial result |
+| [#151](https://www.erdosproblems.com/151) · [Research](problem151/README.md) | Graph theory, Ramsey theory | Formal structural reductions and computational certificates targeting counterexamples on 41 vertices. | Active |
+| [#963](https://www.erdosproblems.com/963) · [Report](problem963/README.md) | Additive combinatorics | Formal parity reductions; exact finite maximum of 24 for subsets of $[1,64]$ avoiding dissociated six-element subsets. | Partial result |
 
-The public theorem `Erdos137.powerful_triple_iff` in
-`FormalConjectures/ErdosProblems/137.lean` is tagged `@[category API, AMS 11]`.
-It proves the equivalence for $n,n+1,n+2$ with $n>0$. The notation
-`ordCompl[2] n` means the odd part of $n$.
+These are scoped results, not claims that the original conjectures have been solved. The table summarises merged research; newer work and open proof obligations are tracked in the [issues](https://github.com/twinkevangelism/erdos-research/issues) and [pull requests](https://github.com/twinkevangelism/erdos-research/pulls).
 
-```lean
-@[category API, AMS 11]
-theorem powerful_triple_iff {n : ℕ} (hn : 0 < n) :
-    (n * (n + 1) * (n + 2)).Powerful ↔
-      (ordCompl[2] n).Powerful ∧ (ordCompl[2] (n + 1)).Powerful ∧
-      (ordCompl[2] (n + 2)).Powerful ∧ (n + 1) % 4 ≠ 2
+## Approach
+
+We combine independent reasoning, AI-assisted research with Codex CLI, computational experiments and machine-checked proofs. Each investigation starts from the original problem statement and relevant literature, develops mathematical reductions or searches, and records the evidence needed for another researcher to check the result.
+
+| Evidence | Standard |
+| :--- | :--- |
+| Formal theorem | Exact Lean declaration, pinned dependencies, successful build and axiom audit. |
+| Computational result | Explicit search bounds, coverage argument, reproducible commands and independent checks where feasible. |
+| Written argument | Precise hypotheses, proof and dependencies; independent review tracked separately. |
+| Exploratory result | Heuristics, proposed lemmas and incomplete searches are clearly marked as such. |
+
+See [AGENTS.md](AGENTS.md) for the full proof and search standards. A passing build alone is not evidence that every conjecture or accompanying computational claim is proved.
+
+## Repository guide
+
+| Location | Purpose |
+| :--- | :--- |
+| [problem137/](problem137/) | #137 report; original proof and search sources remain at the root for compatibility. |
+| [problem151/](problem151/) | #151 formal reductions, search programs, research notes and evidence. |
+| [problem963/](problem963/) | #963 parity proof, computational search and audit. |
+| [RESEARCH.md](RESEARCH.md) | Detailed research inventory and provenance. |
+| [Verify.lean](Verify.lean) | Import-time axiom audits for proved declarations. |
+| [COLLABORATION.md](COLLABORATION.md) | Task ownership, branches, handoffs and review. |
+| [WINDOWS.md](WINDOWS.md) | Windows setup and reproduction guidance. |
+
+New investigations can add a dedicated problem directory, a report, and a portfolio entry without changing the overall layout.
+
+## Reproduce and contribute
+
+With repository access, Git and Elan installed:
+
+```sh
+git clone --origin private-research https://github.com/twinkevangelism/erdos-research.git
+cd erdos-research
+lake exe cache get
+lake build
+lake env lean Verify.lean
 ```
 
-From the local Formal Conjectures checkout containing the theorem, build the
-file and check the exported declaration from a separate Lean file.
+Lean and dependency versions are pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). Problem-specific reports contain the additional tools, exact computational commands and scope of the experiments. See the [Windows guide](WINDOWS.md) for platform-specific setup.
 
-```bash
-cd ~/projects/formal-conjectures
-lake build FormalConjectures/ErdosProblems/137.lean
-axioms_check=$(mktemp --suffix=.lean)
-cat > "$axioms_check" <<'LEAN'
-import FormalConjectures.ErdosProblems.«137»
+Claim a task in an issue, work on a separate branch, preserve reproducible evidence, and open a pull request for independent review. See the [collaboration workflow](COLLABORATION.md) before starting a research session.
 
-#check Erdos137.powerful_triple_iff
-#print axioms Erdos137.powerful_triple_iff
-LEAN
-lake env lean "$axioms_check"
-```
+## Contributors
 
-The axiom report lists `propext`, `Classical.choice`, and `Quot.sound`.
-Lean verifies the equivalence. The C++ search establishes the finite bound.
+- [twinkevangelism](https://github.com/twinkevangelism)
+- [raysqrd](https://github.com/raysqrd)
 
-## Exhaustive enumeration
-
-Every integer with a powerful odd part has a unique form $2^e a^2b^3$, where
-$e\ge 0$, $a,b$ are positive odd integers, and $b$ is squarefree. For each
-odd prime with an odd exponent, put one copy in $b$. The exponent is at least
-three, and subtracting three leaves an even exponent for the square $a^2$.
-Every number of this form has a powerful odd part.
-
-[The generator](erdos137_triples.cpp) enumerates all such values through the
-inclusive bound $B$. Each generated value can certify one of the three positions
-for a center. The program filters positions using the odd primes through 29,
-rejecting only triples where one of those primes occurs to exponent one. A valid
-triple survives every filter and its center appears in all three position lists.
-The program intersects those lists with one neighbor on each side of every
-block of centers. It applies the parity criterion to every triple that passes
-the odd-prime tests.
-
-A **candidate** is a distinct center in $[2,B-1]$ whose odd part is powerful,
-whose residue modulo 4 passes the factor-of-2 test, and whose triple passes the
-small-prime filters. The full run recorded the following counts.
-
-| Quantity | Count |
-| --- | ---: |
-| Distinct generated values before filtering | 11,767,446,512 |
-| Generations including block overlaps | 11,767,447,048 |
-| Candidate centers | 1,427,438,430 |
-| Triples passing every odd-prime test | 0 |
-| Powerful triple products | 0 |
-
-The [trial-division checker](check_erdos137_triples.py) tests every position and
-verdict through endpoint 200,000, with and without the small-prime filters and
-with two block sizes. For example, $(1,2,3)$ gives $2\cdot3$ and fails at 2.
-The triple $(2,3,4)$ gives $2^3\cdot3$ and passes at 2. Both fail at 3.
-The checker also independently counts the generated values and block overlaps
-at the full endpoint.
-
-## Reproduce the search
-
-The original run used GCC 14.2 with C++20, Python 3, and GNU `factor` for the
-independent overlap count. The second argument to the generator controls the
-spacing of the block boundaries in square-root coordinates. The third argument
-is the thread count.
-
-```bash
-set -euo pipefail
-cd ~/projects/erdos137-verified
-g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -pthread \
-  erdos137_triples.cpp -o erdos137_triples
-python3 check_erdos137_triples.py
-
-for bound in 1000000000000 100000000000000 10000000000000000; do
-  ./erdos137_triples "$bound" 8000000 1
-done
-
-./erdos137_triples 18446744073709551615 8000000 4 \
-  2>&1 | tee /tmp/erdos137-reproduced-u64.log
-python3 check_erdos137_triples.py --count 18446744073709551615 8000000 11767447048
-```
-
-The full run should report `blocks=537`, `generated_with_overlap=11767447048`,
-`candidates=1427438430`, `fails_at_2=0`, and `hits=0`. Elapsed time varies by
-machine. The original output is archived in [erdos137_triples_u64.log](erdos137_triples_u64.log).
-
-The archive also includes [the earlier all-length search](erdos137.cpp) and
-[the upper-bound diagnostic driver](erdos137_triples_top.cpp).
+An independent project undertaken out of curiosity about mathematics, with substantial AI assistance. References and upstream attribution are recorded in individual research reports. Upstream Formal Conjectures files retain their original notices; see [Apache 2.0 license](licenses/Apache-2.0.txt).
