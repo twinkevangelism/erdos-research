@@ -551,4 +551,64 @@ theorem common_neighbor_attachment_card_le [DecidableRel G.Adj]
   obtain ⟨U, hU, hcard⟩ := exists_subset_card_eq hlarge
   exact hNo ⟨U, hfree.mono hU, hcard⟩
 
+
+/-- An exterior vertex adjacent to a marked clique has a maximal edge into any
+independent set anticomplete to that clique at the no-free-set threshold. -/
+theorem lone_attachment_to_independent_of_clique [DecidableRel G.Adj]
+    {Q : Finset (Fin n)} {i w : Fin n}
+    (hNo : ¬ ∃ U, IsFree G U ∧ U.card = S.card + Q.card)
+    (hS : G.IsIndepSet (S : Set (Fin n))) (hQ : G.IsClique (Q : Set (Fin n)))
+    (hi : i ∈ Q) (hw : w ∉ S ∪ Q) (hwi : G.Adj w i)
+    (hdis : Disjoint S Q) (hsep : ∀ a ∈ S, ∀ b ∈ Q, ¬ G.Adj a b) :
+    ∃ s ∈ S, G.IsBigMaximalClique {w, s} := by
+  let U := insert w (S ∪ Q.erase i)
+  have hUcard : U.card = S.card + Q.card := by
+    have hd : Disjoint S (Q.erase i) := hdis.mono_right (erase_subset _ _)
+    have hwu : w ∉ S ∪ Q.erase i := fun h => hw (union_subset_union_right
+      (erase_subset i Q) h)
+    change (insert w (S ∪ Q.erase i)).card = _
+    rw [card_insert_of_notMem hwu, card_union_of_disjoint hd, card_erase_of_mem hi]
+    have hpos := card_pos.mpr ⟨i, hi⟩
+    omega
+  have hU : ¬ IsFree G U := fun h => hNo ⟨U, h, hUcard⟩
+  unfold IsFree at hU
+  push Not at hU
+  obtain ⟨C, hC, hCU⟩ := hU
+  have hiS : i ∉ S := fun h => Finset.disjoint_left.mp hdis h hi
+  have hwi' : w ≠ i := fun eq => hw (mem_union_right S (eq ▸ hi))
+  have hiC : i ∉ C := by
+    intro hic
+    rcases mem_insert.mp (hCU hic) with he | he
+    · exact hwi' he.symm
+    · exact (mem_union.mp he).elim hiS (notMem_erase i Q)
+  have hsC : ∃ s ∈ C, s ∈ S := by
+    by_contra! hn
+    have hclique : G.IsClique (↑(insert i C) : Set (Fin n)) := by
+      rw [coe_insert]
+      apply hC.1.1.insert
+      intro a hac _
+      rcases mem_insert.mp (hCU hac) with rfl | ha
+      · exact hwi.symm
+      · obtain haQ := (mem_union.mp ha).resolve_left (hn a hac)
+        exact hQ hi (mem_of_mem_erase haQ) (ne_of_mem_erase haQ).symm
+    exact hiC (hC.1.le_of_ge hclique (subset_insert _ _) (mem_insert_self _ _))
+  obtain ⟨s, hsC, hsS⟩ := hsC
+  have hsmall : C ⊆ {w, s} := by
+    intro a ha
+    rcases mem_insert.mp (hCU ha) with rfl | hu
+    · simp
+    rcases mem_union.mp hu with haS | haQ
+    · by_cases h : a = s
+      · simp [h]
+      · exact False.elim (hS haS hsS h (hC.1.1 ha hsC h))
+    · have hne : s ≠ a := fun h => Finset.disjoint_left.mp hdis hsS
+        (h ▸ mem_of_mem_erase haQ)
+      exact False.elim (hsep s hsS a (mem_of_mem_erase haQ) (hC.1.1 hsC ha hne))
+  have hcard : ({w, s} : Finset (Fin n)).card ≤ C.card := by
+    have htwo := hC.2
+    have hpair := card_insert_le (s := ({s} : Finset (Fin n))) (a := w)
+    simp only [card_singleton] at hpair
+    omega
+  exact ⟨s, hsS, eq_of_subset_of_card_le hsmall hcard ▸ hC⟩
+
 end Erdos151
