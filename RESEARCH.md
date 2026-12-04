@@ -7,9 +7,10 @@
 | #151 | Lean checks `Erdos151.order41_cliqueFree_six` and `Erdos151.six_supporting_neighbors`. The [clique-five proof](problem151/CLIQUE5.md) excludes that case on the documented Ramsey and audit inputs. The [marked-K₄ checkpoint](problem151/PROFILE_CHECKPOINT.md) excludes 75 of 92 incidence profiles by written reductions and replayable arithmetic. Lean verifies sole-attachment injectivity and the common-neighbor attachment bound. | Clique number three remains open in this project. The 17 remaining marked-K₄ profiles have checked models of a necessary neighborhood-count relaxation. |
 
 Lean checks the reduction lemmas. The numerical bounds come from the
-documented searches, arithmetic certificates, and stated published inputs. The
-open statements in the two Lean files are inherited from Formal Conjectures.
-See the [#137 report](README.md), [#963 report](problem963/README.md),
+documented searches, arithmetic certificates, and stated published inputs.
+The open statements in the two Lean files are inherited from Formal Conjectures.
+See the [#137 report](problem137/README.md), [#963 report](problem963/README.md),
+the [#151 research page](problem151/README.md),
 and [#963 search plan](problem963/PLAN.md) for the arguments, run outputs and
 reproduction commands.
 
