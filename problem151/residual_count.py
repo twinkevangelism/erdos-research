@@ -16,6 +16,17 @@ FIVE_FREE_DENSE = {15: 25, 16: 32, 17: 40}
 MISSED = (22, 17, 13, 8, 5, 2, 0)
 
 
+
+def support_edge_cap(profile, i, neighbors):
+    if neighbors == 6:
+        spokes = sum((mask.bit_count() - 1) * n for mask, n in zip(MASKS, profile)
+                     if mask & (1 << i))
+        return 6 - spokes
+    if neighbors <= 4:
+        return 0
+    return comb(neighbors, 2)
+
+
 def singleton_edge_cap(profile, i, size, neighbors):
     fixed_spokes = sum((mask.bit_count() - 1) * n for mask, n in zip(MASKS, profile)
                        if mask & (1 << i))

@@ -611,4 +611,39 @@ theorem lone_attachment_to_independent_of_clique [DecidableRel G.Adj]
     omega
   exact ⟨s, hsS, eq_of_subset_of_card_le hsmall hcard ▸ hC⟩
 
+
+/-- Adding selected neighbors of an anchor preserves freeness when each
+original vertex either sees the anchor or misses all selected neighbors. -/
+theorem free_union_anchor_support [DecidableRel G.Adj]
+    {P : Finset (Fin n)} {i : Fin n}
+    (hS : IsFree G S) (hP : P ⊆ G.neighborFinset i)
+    (hs : ∀ x ∈ S, G.Adj x i ∨ ∀ q ∈ P, ¬ G.Adj x q) :
+    IsFree G (S ∪ P) := by
+  intro C hC hsubset
+  obtain ⟨q, hqC, hqS⟩ := not_subset.mp (hS hC)
+  have hq : q ∈ P := (mem_union.mp (hsubset hqC)).resolve_left hqS
+  apply neighborFinset_free G i hC
+  intro x hxC
+  rcases mem_union.mp (hsubset hxC) with hxS | hxP
+  · apply (G.mem_neighborFinset i x).mpr
+    rcases hs x hxS with hxi | hnone
+    · exact hxi.symm
+    · have hne : x ≠ q := fun eq => hqS (eq ▸ hxS)
+      exact False.elim (hnone q hq (hC.1.1 hxC hqC hne))
+  · exact hP hxP
+
+/-- A free set supported by an omitted anchor or anticomplete to the marked
+clique can be enlarged by all the other anchors. -/
+theorem free_union_erase_anchor [DecidableRel G.Adj]
+    {Q : Finset (Fin n)} {i : Fin n}
+    (hS : IsFree G S) (hQ : G.IsClique (Q : Set (Fin n))) (hi : i ∈ Q)
+    (hs : ∀ x ∈ S, G.Adj x i ∨ ∀ q ∈ Q, ¬ G.Adj x q) :
+    IsFree G (S ∪ Q.erase i) := by
+  apply free_union_anchor_support hS
+  · intro x hx
+    exact (G.mem_neighborFinset i x).mpr
+      (hQ hi (mem_of_mem_erase hx) (ne_of_mem_erase hx).symm)
+  · intro x hx
+    exact (hs x hx).imp id (fun h q hq => h q (mem_of_mem_erase hq))
+
 end Erdos151
