@@ -17,7 +17,7 @@ Investigate the clique-transversal conjecture through structural graph theory, f
 | Order-41 structural constraints | [Research note](OMEGA4.md) · [Further reductions](REDUCTIONS.md) |
 | Clique-number-five exclusion argument | [Written proof and dependencies](CLIQUE5.md) |
 | Bounded incremental SAT experiments | [Replay data](incremental_probe.json) · [Implementation](incremental_probe.py) |
-| Marked-K₄ profiles | [75 profile exclusions](PROFILE_CHECKPOINT.md) · [Joint residual realizability and RUP certificates](REALIZABILITY.md) |
+| Marked-K₄ profiles | [79 profile exclusions](SHARED_RESIDUALS.md) · [Joint residual realizability and RUP certificates](SHARED_RESIDUALS.md) |
 
 For the latest unmerged results, see [issue #3](https://github.com/twinkevangelism/erdos-research/issues/3) and the [realizability branch](https://github.com/twinkevangelism/erdos-research/tree/research/151-realizability). The earlier checkpoint is preserved on the [search-design branch](https://github.com/twinkevangelism/erdos-research/tree/research/151-search-design).
 

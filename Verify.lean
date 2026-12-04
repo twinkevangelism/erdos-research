@@ -36,3 +36,4 @@ import problem151.FourExtensions
 #print axioms Erdos151.lone_attachment_to_independent_of_clique
 #print axioms Erdos151.free_union_anchor_support
 #print axioms Erdos151.free_union_erase_anchor
+#print axioms Erdos151.lone_crossing_of_nonfree_union_indep

@@ -646,4 +646,34 @@ theorem free_union_erase_anchor [DecidableRel G.Adj]
   · intro x hx
     exact (hs x hx).imp id (fun h q hq => h q (mem_of_mem_erase hq))
 
+
+/-- A nonfree union of two independent sets contains a globally maximal
+edge crossing between the sets. -/
+theorem lone_crossing_of_nonfree_union_indep
+    (hS : G.IsIndepSet (S : Set (Fin n))) (hT : G.IsIndepSet (T : Set (Fin n)))
+    (h : ¬ IsFree G (S ∪ T)) :
+    ∃ s ∈ S, ∃ t ∈ T, G.IsBigMaximalClique {s, t} := by
+  unfold IsFree at h
+  push Not at h
+  obtain ⟨C, hC, hsubset⟩ := h
+  obtain ⟨s, hsC, hsT⟩ := not_subset.mp (free_of_indep hT hC)
+  obtain ⟨t, htC, htS⟩ := not_subset.mp (free_of_indep hS hC)
+  have hs : s ∈ S := (mem_union.mp (hsubset hsC)).resolve_right hsT
+  have ht : t ∈ T := (mem_union.mp (hsubset htC)).resolve_left htS
+  have hsmall : C ⊆ {s, t} := by
+    intro a ha
+    rcases mem_union.mp (hsubset ha) with haS | haT
+    · by_cases he : a = s
+      · simp [he]
+      · exact False.elim (hS haS hs he (hC.1.1 ha hsC he))
+    · by_cases he : a = t
+      · simp [he]
+      · exact False.elim (hT haT ht he (hC.1.1 ha htC he))
+  have hcard : ({s, t} : Finset (Fin n)).card ≤ C.card := by
+    have htwo := hC.2
+    have hc := card_insert_le (s := ({t} : Finset (Fin n))) (a := s)
+    simp only [card_singleton] at hc
+    omega
+  exact ⟨s, hs, t, ht, eq_of_subset_of_card_le hsmall hcard ▸ hC⟩
+
 end Erdos151
