@@ -723,4 +723,25 @@ theorem cross_edge_of_shared_slot_and_free_remainder [DecidableRel G.Adj]
   rw [card_union_of_disjoint hdis, card_union_of_disjoint hpair, card_pair hxy, card_pair hvwne]
   omega
 
+
+/-- Individually admissible insertions can be made simultaneously if the
+inserted set is free and no original vertex sees two inserted vertices. -/
+theorem free_union_of_single_trace_insertions
+    (hS : IsFree G S) (hP : IsFree G T)
+    (hInsert : ∀ a ∈ T, IsFree G (insert a S))
+    (hOne : ∀ z ∈ S, ∀ a ∈ T, ∀ b ∈ T, a ≠ b → ¬ (G.Adj z a ∧ G.Adj z b)) :
+    IsFree G (S ∪ T) := by
+  intro C hC hsubset
+  obtain ⟨z, hzC, hzT⟩ := not_subset.mp (hP hC)
+  have hzS := (mem_union.mp (hsubset hzC)).resolve_right hzT
+  obtain ⟨a, haC, haS⟩ := not_subset.mp (hS hC)
+  have haT := (mem_union.mp (hsubset haC)).resolve_left haS
+  obtain ⟨b, hbC, hbInsert⟩ := not_subset.mp (hInsert a haT hC)
+  have hbT := (mem_union.mp (hsubset hbC)).resolve_left
+    (fun h => hbInsert (mem_insert_of_mem h))
+  have hab : a ≠ b := fun h => hbInsert (h ▸ mem_insert_self a S)
+  have hza : z ≠ a := fun h => hzT (h ▸ haT)
+  have hzb : z ≠ b := fun h => hzT (h ▸ hbT)
+  exact hOne z hzS a haT b hbT hab ⟨hC.1.1 hzC haC hza, hC.1.1 hzC hbC hzb⟩
+
 end Erdos151

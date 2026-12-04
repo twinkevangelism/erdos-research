@@ -1,5 +1,7 @@
 # The 18-edge equality family
 
+The [next checkpoint](SIXTEEN.md) also excludes 15 and 16 zero edges.
+
 ## Plan
 
 Work on issue #3 and draft PR #6 from `dd336de`. The target is the
@@ -172,7 +174,7 @@ lake build
 lake env lean Verify.lean
 ```
 
-The unique 13-zero profile now remains at 14–16 internal
+At this checkpoint the unique 13-zero profile was narrowed to 14–16 internal
 zero edges. At 16 edges at least three fibres must have exactly 21
 attachments. Each requires at least 21 after the wedge
 argument, and their total is at most 85. The 14-edge

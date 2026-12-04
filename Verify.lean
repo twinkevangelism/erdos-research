@@ -38,3 +38,4 @@ import problem151.FourExtensions
 #print axioms Erdos151.free_union_erase_anchor
 #print axioms Erdos151.lone_crossing_of_nonfree_union_indep
 #print axioms Erdos151.cross_edge_of_shared_slot_and_free_remainder
+#print axioms Erdos151.free_union_of_single_trace_insertions
