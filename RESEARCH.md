@@ -8,7 +8,7 @@
 
 Lean checks the reduction lemmas. The numerical bounds above come from the
 documented C++ searches. The open statements in the two Lean files are inherited
-from Formal Conjectures. See the [#137 report](README.md), [#963 report](problem963/README.md),
+from Formal Conjectures. See the [#137 report](problem137/README.md), [#963 report](problem963/README.md),
 and [#963 search plan](problem963/PLAN.md) for the arguments, run outputs and
 reproduction commands.
 
