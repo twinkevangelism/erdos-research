@@ -145,7 +145,9 @@ The new declaration has only `propext`, `Classical.choice`
 and `Quot.sound` in its import-time axiom report. The catalogue
 dependency and finite exclusions remain external to Lean.
 
-Only 14 edges remain open for the unique 13-zero profile.
+At this checkpoint only 14 edges remained open for the unique 13-zero profile.
 The preceding 14-edge ledger still has 120 certified exclusions
 and 144 unresolved graphs. The total of 79 excluded marked-K₄
 profiles is unchanged.
+
+The [next checkpoint](FOURTEEN.md) excludes the 14-edge case.

@@ -744,4 +744,26 @@ theorem free_union_of_single_trace_insertions
   have hzb : z ≠ b := fun h => hzT (h ▸ hbT)
   exact hOne z hzS a haT b hbT hab ⟨hC.1.1 hzC haC hza, hC.1.1 hzC hbC hzb⟩
 
+/-- The degree deficit bounds simultaneous admissible insertions whenever the
+inserted vertices form a free set and have disjoint traces into the original set. -/
+theorem card_add_le_of_single_trace_insertions {k : ℕ}
+    (hNo : ¬ ∃ F : Finset (Fin n), IsFree G F ∧ k ≤ F.card)
+    (hS : IsFree G S) (hT : IsFree G T) (hDisj : Disjoint S T)
+    (hInsert : ∀ a ∈ T, IsFree G (insert a S))
+    (hOne : ∀ z ∈ S, ∀ a ∈ T, ∀ b ∈ T, a ≠ b → ¬ (G.Adj z a ∧ G.Adj z b)) :
+    S.card + T.card < k := by
+  by_contra! h
+  exact hNo ⟨S ∪ T, free_union_of_single_trace_insertions hS hT hInsert hOne,
+    by rwa [card_union_of_disjoint hDisj]⟩
+
+/-- Four local attachment inequalities exceed the combined budget at 14 zero edges. -/
+theorem fourteen_attachment_budget (x y : Fin 4 → ℕ)
+    (hLocal : ∀ i, 45 ≤ y i + 2 * x i)
+    (hCapacity : ∑ i, x i ≤ 89)
+    (hDeficits : (∑ i, y i) + (∑ i, x i) ≤ 90) : False := by
+  have h := Finset.sum_le_sum (s := (univ : Finset (Fin 4))) (fun i _ => hLocal i)
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, sum_add_distrib,
+    ← mul_sum] at h
+  omega
+
 end Erdos151
