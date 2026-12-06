@@ -98,6 +98,17 @@ def insertion_controls():
     assert frozenset(range(4)) in maximal
     print("All-four correction is sharp on an 11-vertex control")
 
+    triangle = set(combinations(range(3), 2)) | {(3, 8)}
+    for i in range(3):
+        extender = 7 + i // 2
+        triangle.update({(i, i + 3), (i + 3, 6), (i, extender), (i + 3, extender)})
+    maximal = maximal_cliques(9, triangle)
+    assert not any(all(not c <= set(s) for c in maximal) for s in combinations(range(9), 6))
+    slots = {3, 4, 5}
+    assert all(not any(c <= slots | {i, j} for c in maximal)
+               for i, j in combinations(range(3), 2))
+    print("The three-group, deficit-two exception is sharp on a nine-vertex control")
+
 
 def rejection(command, expected):
     result = subprocess.run(command, text=True, capture_output=True, timeout=30)

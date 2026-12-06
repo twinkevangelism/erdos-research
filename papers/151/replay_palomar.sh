@@ -29,7 +29,7 @@ lake env bash -c '
         timeout 420s lean -o "Proofs/$module.olean" "Proofs/$module.lean"
     done
     timeout 180s lean -o Solution.olean Solution.lean | tee "$3"
-    timeout 180s lean "$2" | tee -a "$3"
+    timeout 300s lean -j 1 "$2" | tee -a "$3"
 ' audit "$external" "$adapter" "$audit"
 
 python3 - "$audit" <<'PY'

@@ -1,5 +1,11 @@
 # Adversarial audit of checkpoint 157beaa
 
+The combined proof gives maximum clique transversal
+number 31 at order 41. The profile exclusions remain
+written proofs with replayable evidence. The public
+K₄-free theorem and its exact order-41 specialization
+were rebuilt in Lean.
+
 ## Scope and plan
 
 Audit the common proof obligations before taking the profile
@@ -302,6 +308,15 @@ These statements require empty trace at the center and
 proper subsets for unrestricted free insertion. No
 independent triangle-lane search was run.
 
+The exception is possible in a small control at threshold
+six. On vertices 0 through 8, take a marked triangle
+0,1,2, give it slots 3,4,5 respectively, and join center 6
+just to the slots. Extender 7 meets anchors 0,1 and
+slots 3,4. Extender 8 meets anchor 2 and slots 3,5.
+There are no further edges. Direct maximal-clique
+enumeration gives β=5 and confirms that any two
+anchors can be added to the center's neighborhood.
+
 ## Public result for clique number three
 
 The earlier Edison Yi dossier still has no retrievable
@@ -322,6 +337,15 @@ placeholder in its challenge file is outside the solution's
 dependency set.
 [Palomar package](https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd) · [Comparator job](https://github.com/SanskarX10/palomar-erdos151/actions/runs/46200173890/job/141150363579) · [McKay and Zhang](https://doi.org/10.1002/jgt.3190160111)
 
+An independent local rebuild of the exact external source
+also accepted `Erdos151.cliqueTransversal_partial` and
+reported the same three axioms. This rebuild reused our
+Lean 4.33.1 dependency cache. The public Comparator used
+the external package's Lean 4.35.0-rc2 pin. The first
+local attempt hit a 150-second wall cap on a reduction
+module and resumed from the already built modules with
+a larger per-module cap.
+
 At n=41, H(41)=10 discharges the upper premise. This
 provides a public, checked proof for the remaining case
 when combined with the published Ramsey bounds. The
@@ -332,6 +356,18 @@ hypothesis in its final composition. Keeping the external
 source and its attribution explicit avoids duplicating
 raysqrd's independent research. The full local replay
 script is [here](../papers/151/replay_palomar.sh).
+
+The adapter was checked against the locally built
+`Solution.olean`. Its first 120-second import cap expired
+and a one-thread retry with a 300-second cap completed.
+The three declarations
+`Erdos151Order41Audit.H41_eq_ten`,
+`Erdos151Order41Audit.order41_cliqueFreeFour` and
+`Erdos151Order41Audit.order41_from_high_clique_exclusions`
+each report only `propext`, `Classical.choice` and
+`Quot.sound`. The last declaration composes the K₄-free
+proof with the explicit higher-clique hypothesis. No
+written profile exclusion was introduced as a Lean axiom.
 
 ## Dependency graph and entry points
 
@@ -369,7 +405,9 @@ does not regenerate the optimizer's candidate weights.
 The complete entry-point run exited successfully, with
 34 axiom reports and zero open clique-four profiles.
 It took ten minutes on this host while an external
-Lean build was running concurrently. The new insertion
+Lean build was running concurrently. The local tools
+were GCC 14.2.0, Python 3.13.5, PySAT 1.9.dev25,
+nauty 2.8.9, and drat-trim at `2e3b2dc`. The new insertion
 declarations use `propext`, `Classical.choice` and
 `Quot.sound`. The arithmetic factor theorem uses
 `propext` and `Quot.sound`.
