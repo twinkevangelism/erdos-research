@@ -34,7 +34,7 @@ A larger clique contains a triangle using red. The red graph has an
 independent seven-set by R(3,7) = 23, hence G has a free seven-set.
 This independently reconstructs an order-23 reduction with a short
 proof. The edge-at-most-two triangle coloring is an established
-ingredient. [Edge-two-triangle case and earlier order-23 work](https://erdosproblemaday.com/day/151-reasoning-run-and-the-n39-claim) · [Graver and Yackel, R(3,7)](https://doi.org/10.1016/S0021-9800(68)80038-9) · [Carvalho, R(3,6)](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf)
+ingredient. [Edge-two-triangle case and earlier order-23 work](https://erdosproblemaday.com/day/151-reasoning-run-and-the-n39-claim) · [Graver and Yackel, R(3,7)](https://doi.org/10.1016/S0021-9800(68)80038-9) · [Cariolaro, R(3,6)](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf)
 
 ### Incidence consequences
 

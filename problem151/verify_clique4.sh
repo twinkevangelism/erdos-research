@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Usage: bash problem151/verify_clique4.sh /path/to/geng /path/to/drat-trim
+# Usage: bash problem151/verify_clique4.sh [--check] /path/to/geng /path/to/drat-trim
 set -euo pipefail
 
+preflight=false
+if [[ ${1:-} == --check ]]; then
+    preflight=true
+    shift
+fi
 if [[ $# -ne 2 ]]; then
-    printf 'Usage: %s /path/to/geng /path/to/drat-trim\n' "$0" >&2
+    printf 'Usage: %s [--check] /path/to/geng /path/to/drat-trim\n' "$0" >&2
     exit 2
 fi
 geng="$(realpath "$1")"
@@ -17,7 +22,23 @@ done
 for program in g++ python3 timeout cmp mktemp lake; do
     command -v "$program" >/dev/null || { printf 'Missing %s\n' "$program" >&2; exit 2; }
 done
-python3 -c 'import sys, pysat; assert __debug__ and sys.version_info >= (3, 10)'
+python3 - <<'PY'
+from importlib.metadata import PackageNotFoundError, version
+import sys
+
+if not __debug__ or sys.version_info < (3, 10):
+    sys.exit("Replay requires Python 3.10+ with assertions enabled")
+try:
+    pysat_version = version("python-sat")
+except PackageNotFoundError:
+    pysat_version = None
+if pysat_version != "1.9.dev25":
+    sys.exit("Install python-sat==1.9.dev25 to regenerate the archived CNFs")
+PY
+if "$preflight"; then
+    printf '%s\n' 'Clique-four replay prerequisites found'
+    exit 0
+fi
 cd "$(dirname "$0")/.."
 run="$(mktemp -d)"
 trap 'rm -rf -- "$run"' EXIT

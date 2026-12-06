@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\bg}{\beta}
+\newcommand{\tg}{\tau}
+\newcommand{\wn}{\omega}
+\newcommand{\N}{N}
+\newcommand{\ed}{e}
+\title{Structural and Computational Exclusions for the Order-41 Case of Erd\H{o}s Problem 151}
+\author{}
+\date{Private review draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The largest clique transversal number of a simple graph on \(41\)
+vertices is \(31\), with transversals required to meet every
+inclusion-maximal clique of size at least two. The clique-number-four
+case uses structural reductions and an exact replay over \(92\)
+marked-clique profiles. Its strongest local inequality charges
+admissible anchor insertions to distinct support vertices, accounting
+for shared supports. We combine this case with a written
+clique-number-five exclusion, a Lean reduction for larger cliques,
+and the public \(K_4\)-free theorem of SanskarX10 and contributors.
+The manuscript and companion certificates are offered for independent
+human review.
+\end{abstract}
+
+\section{Statement and evidence}
+For a finite simple graph \(G\), write \(\tg(G)\) for the minimum
+size of a set that meets every inclusion-maximal clique of size at
+least two. A set is \emph{free} if it contains no such clique.
+Write \(\bg(G)\) for the largest size of a free set and \(H(n)\)
+for the minimum independence number among triangle-free graphs of
+order \(n\). Erd\H{o}s and Gallai ask whether
+\(\tg(G)\le n-H(n)\) for all \(G\) of order \(n\)
+\cite{erdos,egt}.
+
+\begin{theorem}\label{thm:main}
+For graphs of order \(41\), \(\max_G\tg(G)=31\).
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} combines written arguments,
+published theorems, exact finite certificates, and checked Lean
+declarations. Appendix~\ref{app:replay} identifies the evidence
+used at each step. The unrestricted conjecture remains open.
+
+\section{Free sets and the numerical target}
+Complementation gives \(\tg(G)=|V(G)|-\bg(G)\). Every independent
+set is free. A free set in an induced subgraph is free in the
+ambient graph, since an ambient maximal clique contained in the
+subgraph is still maximal there. Anticomplete free sets have free
+union. An open neighborhood is free because its center extends
+each clique in it. Thus \(\Delta(G)\le\bg(G)\).
+
+Angeltveit proved \(R(3,10)\le41\) \cite{angeltveit}. Exoo reports
+the triangle-free circulant on \(\mathbb Z/45\mathbb Z\) with
+differences \(\pm1,\pm3,\pm5,\pm12,\pm19\) and independence
+number \(10\) \cite{exoo}; Appendix~\ref{app:replay} checks this
+construction directly. Its induced graph on any \(41\) vertices
+has independence number \(10\) by Angeltveit's bound. Hence
+\(H(41)=10\), and the same induced graph has transversal number
+\(31\), since the maximal cliques of size at least two in a
+triangle-free graph are exactly its edges. It remains to rule out
+a graph with \(\bg(G)\le9\).
+
+\begin{lemma}\label{lem:thresholds}
+For each pair \((n,k)\) in the following list, every graph of
+order at least \(n\) has a free \(k\)-set:
+\[
+ (3,2),\ (6,3),\ (9,4),\ (14,5),\ (18,6),\ (23,7),\ (29,8),\ (36,9).
+\]
+\end{lemma}
+\begin{proof}
+For size two, use a nonedge or two vertices of a triangle. If
+\(\bg\le2\), a triangle is a component by the degree cap. Two of
+its vertices extend by any vertex outside the component; otherwise
+use \(R(3,3)=6\). For \(\bg\le3\) at order nine, two vertices
+of a triangle have at most two neighbors outside the triangle,
+leaving at least four vertices from which to take a free pair.
+The triangle-free case uses \(R(3,4)=9\).
+For \(\bg\le4\) at order \(14\), adjoin a vertex to a free
+four-set outside its closed neighborhood. For \(\bg\le5\) at
+order \(18\), two vertices of a triangle have at most six
+neighbors outside it, leaving at least nine vertices for a free
+four-set. In the triangle-free case use \(R(3,6)=18\).
+
+Consider the last three thresholds under the contradictory
+assumptions \(\bg\le6,7,8\), respectively. If an edge has at least
+three common neighbors, its endpoints are free and their closed
+neighborhood has size at most \(2\bg-3\). The remaining vertices
+supply free sets of sizes five, six, or seven by the earlier
+thresholds, in that order. Hence each edge lies in at most two
+triangles. Form a multigraph on triangles and a dummy vertex,
+linking the two triangles containing an edge, or linking its
+only triangle to the dummy. Join every odd-degree vertex to one
+auxiliary vertex. Every triangle vertex had degree three and
+now has degree four. Alternating colors along an Euler tour
+starting at the auxiliary vertex gives both colors on the three
+original incidences of each triangle. Put the corresponding
+colors on the graph edges and retain one color together with
+all edges in no triangle. The result is triangle-free and any
+independent set in it is free in \(G\). The Ramsey bounds
+\(R(3,7)\le23,\ R(3,8)\le29,\ R(3,9)\le36\) finish the proof
+\cite{smallramsey,minramsey,mckay,grinstead}.
+\end{proof}
+
+In a graph of order \(41\) with \(\bg\le9\), a six-clique leaves
+at least \(41-6-5(9-5)=15\) exterior vertices anticomplete to
+five of its vertices. Those five are free and extend by a free
+five-set from the exterior. This excludes all clique numbers
+at least six. For clique number at most three, the public
+theorem \texttt{Erdos151.cliqueTransversal\_partial}
+\cite{palomar} applies at \(n=41\): it assumes \(K_4\)-freeness,
+\(H(n)\le12\), \(n\ne53\) and \(8\le H(28)\).
+The last assumption is McKay--Zhang's \(R(3,8)=28\)
+\cite{mckay}. The imported specialization has been checked in Lean.
+
+\section{Saturation, attachments, and insertions}
+Call an edge \emph{lone} if it lies in no triangle, equivalently
+if it is a maximal two-clique. A free set of size \(\bg(G)\)
+is \emph{saturated}. We use the following statements with a
+specified forbidden free-set size \(k\), usually \(k=10\).
+
+\begin{lemma}[Sole attachment]\label{lem:sole}
+Suppose \(S\) is free of size \(k-1\) and \(G\) has no free
+\(k\)-set. Every \(v\notin S\) has a neighbor in \(S\).
+If it has exactly one, say \(a\), then \(va\) is lone.
+Different such vertices have different sole neighbors.
+\end{lemma}
+\begin{proof}
+A maximal clique in \(S\cup\{v\}\) must involve \(v\). If
+\(a\) is its only possible other vertex, the blocking clique
+must be the edge \(va\). Two vertices with the same sole
+neighbor would be nonadjacent because the attachment edges
+are lone. They would replace \(a\) in \(S\) and leave a free
+set of size \(k\), by anticompleteness to \(S\setminus\{a\}\).
+\end{proof}
+
+\begin{lemma}[Distinct-slot deficit]\label{lem:deficit}
+Let \(G\) have no free \(k\)-set. Let \(Q\) be a clique of size
+\(q\ge2\) and \(v\notin Q\) have no neighbor in \(Q\).
+For \(I\subseteq Q\), call \(i\in I\) eligible if it has exactly
+one neighbor \(a_i\) in \(N(v)\) and \(ia_i\) lies in a triangle.
+Let \(y\) count the eligible anchors, \(g\) count their distinct
+\(a_i\), and put \(b=k-1-d(v)\). Then
+\[
+  g\le b\quad\text{if } I\subsetneq Q,
+  \qquad
+  (q-1)g\le qb\quad\text{if } I=Q .
+\]
+In the second inequality \(g>b\) is possible only at
+\(g=q,\ b=q-1\).
+\end{lemma}
+\begin{proof}
+Each eligible anchor can be inserted into \(N(v)\); the sole
+possible new maximal clique would be \(ia_i\), which extends.
+Take one representative per distinct \(a_i\) in a proper subset
+of \(Q\). Any maximal clique using two representatives has no
+vertex in \(N(v)\) and extends within \(Q\); one using a single
+representative is excluded by individual insertion. Thus \(d(v)+g<k\)
+for proper \(I\). For \(I=Q\), if \(b\le q-2\), any violation
+would already be witnessed by \(b+1\le q-1\) representatives.
+Otherwise \(g\le q\), proving the bound and its exception.
+\end{proof}
+
+The actual repeat term \(y-g\) can be bounded using sole
+attachments before the eligibility test. In a trace class \(m\),
+a zero vertex has \(r_m\) neighbors. That class contributes
+repeat cost only when \(r_m=1\), in which case the anchors in
+\(I\cap m\) with one neighbor in their full support all use the
+same vertex. If their number is \(h_m\), add
+\(\max(0,h_m-1)\). Discarding ineligible anchors cannot increase
+this sum. In particular the all-four bound for \(q=4\) is
+\(3y\le4b+3\sum_m\max(0,h_m-1)\) over \(m\) with \(r_m=1\).
+Summing over \(v\) charges zero degree deficits only once, even
+when the same slot belongs to several supports.
+
+\section{The marked \(K_4\) and its residuals}
+Mark a \(K_4\) with anchors \(Q=\{1,2,3,4\}\) in a candidate
+of clique number four. For each exterior vertex record its
+trace \(N(v)\cap Q\). Let \(Z\) be the empty-trace class,
+\(A_i\) the singleton class \(\{i\}\) and \(B_i\) the full
+exterior support of \(i\). Write \(z=|Z|\) and \(e=\ed(G[Z])\).
+The trace is proper since \(\wn(G)=4\). Each anchor has at
+most six exterior neighbors. Every three anchors are free,
+so by Lemma~\ref{lem:thresholds} they must meet at least \(15\)
+of the \(37\) exterior vertices. The resulting enumeration,
+checked independently by deficits and shared-trace multisets,
+has \(979\) labelled solutions in \(92\) permutation orbits.
+
+\begin{lemma}\label{lem:residual}
+The full residual \(G[Z\cup B_i]\) has \(\bg\le6\).
+\end{lemma}
+\begin{proof}
+A free seven-set there would extend by \(Q\setminus\{i\}\).
+A clique using any added anchor has no zero vertices, and all
+its support vertices see \(i\). The omitted anchor extends it.
+\end{proof}
+
+There is also a useful independent-set constraint for an
+arbitrary marked maximal \(q\)-clique \(Q\) in a graph with
+no free \(k\)-set. An independent set of size \(k-q\) in the
+zero fibre must contain a lone neighbor of each vertex
+\(w\) of nonempty trace. Choose \(i\in Q\cap N(w)\) and
+adjoin \(w\) and \(Q\setminus\{i\}\). Cliques contained among
+the anchors and \(w\) extend to \(i\), so a blocking clique
+must consist of \(w\) and one of the independent vertices.
+This is a local hitting requirement on lone edges.
+
+The density lower bounds at residual orders \(19,20,21,22\)
+are \(37,44,51,60\). Here is the reduction to the published
+triangle-free bounds \cite{minramsey}. Such a residual has
+maximum degree six. A \(K_5\) is impossible by taking four
+of its vertices and a free three-set among the at least six
+anticomplete exterior vertices. A \(K_4\) at order \(22\) leaves
+nine exterior vertices anticomplete to three of its anchors.
+At order \(21\), every triple must meet all nine possible
+exterior neighbors. This forces four disjoint singleton supports
+of size three and five zeros. Each support needs at least
+\(2\cdot5-3=7\) zero incidences by Lemma~\ref{lem:sole}.
+The resulting \(28\) incidences leave at most one edge among
+the five zeros, giving an independent four-set to add to an
+anchor triple. At orders \(19\) and \(20\) an exact small crossing
+count gives bounds \(38\) and \(49\) for the \(K_4\)-containing
+residuals (Appendix~\ref{app:replay}).
+
+In a \(K_4\)-free residual of maximum degree six, Bikov's
+minimum-degree bound for minimal triangle Ramsey graphs gives a
+two-coloring of the edges without a monochromatic triangle
+\cite[Theorem~8.2]{bikov}. Keep the lone edges and the color
+with fewer edges in triangles. Every maximal clique has a
+retained edge. If \(t\) edges lie in triangles, this operation
+loses at least \(\lceil t/2\rceil\) edges and leaves a
+triangle-free spanning graph of independence number at most six.
+Thus \(e(R)\ge L+\lceil t/2\rceil\) where \(L\) is the appropriate
+triangle-free lower bound. At density \(L\) or \(L+1\), this
+forces triangle-freeness whenever the residual is \(K_4\)-free.
+
+\section{Wedges at saturated supports}\label{sec:wedges}
+Let \(S\) be a saturated free set of size \(k-1\), let \(B\subseteq S\)
+have size \(s\), and let \(X\) be a set outside \(S\) whose neighbors
+in \(S\) all lie in \(B\). A slot in \(B\) is occupied if some
+vertex of \(X\) has it as sole neighbor in \(S\). Call that vertex
+its owner. A double user is a vertex of \(X\) with exactly two
+neighbors in \(S\). In our application \(S=N(i)\), \(B=B_i\)
+and \(X=Z\).
+
+\begin{proposition}[Wedge charging]\label{prop:wedge}
+Let \(u_0\) be the number of owners, \(d_2\) the number of double
+users, and \(m\) the number of occupied pairs used by double users.
+If \(\alpha(G[X])\le a\), then
+\[
+ d_2\le m+u_0(s-u_0)+2\binom{s-u_0}{2},\qquad
+ e(G[X])\ge m+W(u_0,m)+\max(0,|X|-u_0-a),
+\]
+where \(W(u_0,m)\) is the sum of \(\binom{d}{2}\) over the
+balanced \(u_0\) degrees with sum \(2m\), and \(W(0,0)=0\).
+\end{proposition}
+\begin{proof}
+For a fixed two-slot set, at most two vertices of \(X\) use
+that exact set: they are a free group because they share a
+neighbor, and a larger group could replace two vertices of
+\(S\).
+If one slot is occupied, its owner can join the group, lowering
+the bound to one double user. If both are occupied and the pair
+is used, the owners must form a lone edge. Indeed the double
+user cannot see either owner by loneness of the owner--slot
+edges, and a free owner pair would give a free triple to replace
+the two slots.
+
+Let \(F\) be the graph on owners with one edge for each pair of
+occupied slots used by a double user. Its \(m\) edges are lone.
+If \(x,y\in X\) use the edges \(uv,uw\) of \(F\), at least
+one crossing \(xw,yv\) is present. Otherwise the two free pairs
+\(\{x,y\}\) and \(\{v,w\}\) are anticomplete and replace the
+three slots. A crossing \(xw\) cannot pay for two wedges,
+since that would give \(w\) as a common neighbor of \(u,v\)
+in the lone-edge graph. With \(u_0\) owners the number of wedges
+is at least \(W(u_0,m)\), obtained by balancing \(2m\) units
+of degree. The owner, crossing and nonowner edges are disjoint,
+giving the second bound. Its last term follows by deleting
+an endpoint per nonowner edge and using the independence bound.
+The first bound counts pairs according to whether they have
+two, one, or no occupied slots.
+\end{proof}
+These inequalities use the full support and permit shared traces.
+The triangle-free sole-neighbor replacement
+already occurs in Cariolaro's proof of \(R(3,6)=18\)
+\cite{smallramsey}. The elements to compare for novelty here
+are the general maximal-clique replacement, the occupied-pair
+wedge count, and its coupling to distinct-slot deficits.
+
+\section{The clique-four exclusion}
+\begin{proposition}\label{prop:four}
+A graph of order \(41\) with clique number four has a free
+ten-set.
+\end{proposition}
+\begin{proof}
+Apply the marked trace census, the support bounds above and
+the finite certification in Appendix~\ref{app:replay}.
+The exact coverage chain is
+\(92\to90\to17\to13\to12\to10\to8\to4\to0\).
+The single \(13\)-zero profile has four disjoint six-slot
+supports \(A_i\). Its exceptional ranges are detailed below.
+\end{proof}
+
+\paragraph{The exceptional \(13\)-zero profile.}
+The degree budget gives \(\sum_i e(Z,A_i)\le117-2e\);
+each term is at least \(20\). The Tur\'an bound at independence
+at most six gives \(e\ge8\). The sparse census and the required
+RUP refutations cover \(8\le e\le13\).
+
+If a support has \(20\) attachments, it has six owners and
+seven double users with distinct pairs. Seven owner edges force
+at least ten wedges, and the seven nonowners need at least one
+edge. Thus \(e\ge18\). At \(e=17\) some support must have
+\(20\), a contradiction. At \(e=18\) each support is
+independent. With \(81\) total attachments every zero is
+saturated and every support has at most one vacancy. With
+\(80\) attachments there are no vacancies and at most one
+deficient zero. In either case at most one slot per support
+can be nonisolated by Lemma~\ref{lem:deficit}.
+At \(e=18\) the owner degrees in a \(20\)-attachment support are
+\(3,3,2,2,2,2\). The triangle-free owner graph is connected
+and has theta path lengths \((1,3,3)\) or \((2,2,3)\): with
+only six vertices it cannot have disjoint cycles joined by a
+path. Each wedge chooses one crossing and there is one edge
+among nonowners. The finite matching certificate checks all
+these constructions, alternate owner sets and the remaining
+degree budget.
+
+At \(e=16\), at least three supports have \(21\) attachments.
+The total zero deficit is at most one, so at least three of
+these supports are independent by Lemma~\ref{lem:deficit}.
+Their residuals have order \(19\) and \(37\) edges. The minimum
+catalogue admits no triple of cuts sharing a zero graph with
+enough capacity for the fourth support. At \(e=15\), write
+\(t=\sum_i e(Z,A_i)-84\). At least \(4-t\) supports have
+\(21\) attachments and need an internal edge. Their required
+owned nonisolated slots exceed the deficit \(3-t\) unless
+one vertex has deficit three and \(t=0\). Then every support
+must have five owners and its only internal edge joins the
+deficient owner's slot to its one vacancy. No such cut occurs
+in the minimum catalogue.
+
+At \(e=14\) the attachment checker excludes the \(31\) retained
+zero graphs containing triangles. In the triangle-free
+family, a support with \(21\) attachments and at most two
+nonisolated owned slots would need five owners, its one
+vacancy, and two or three internal edges. All other zeros use
+two slots. The residual is \(K_4\)-free: three zeros are
+impossible, a zero cannot see three slots, and two zeros cannot
+share the same double pair with an owner. Three slot edges
+give a triangle at \(38\) edges, impossible by the density
+gap. The \(37\)-edge catalogue has no cut with two slot edges
+and \(21\) attachments. Likewise \(22\) attachments with zero
+nonisolated owners requires two vacancies forming an edge;
+the catalogue has no such four-owner cut. If \(x_i=e(Z,A_i)\)
+and \(y_i\) is the nonisolated owner count, we therefore have
+\(y_i+2(x_i-21)\ge3\). With \(t=\sum_i x_i-84\le5\), the
+total zero deficit is \(5-t\). Lemma~\ref{lem:deficit}
+permits \(\sum_i y_i\le6-t\), whereas summing the local
+inequality gives \(\sum_i y_i\ge12-2t\).
+
+\section{Clique number five}
+\begin{proposition}\label{prop:five}
+A graph of order \(41\) with clique number five has a free
+ten-set, using the published order-\(13\) Ramsey catalogue
+and the finite attachment check.
+\end{proposition}
+\begin{proof}
+In a graph on \(17\) vertices with \(\bg\le5\), a triangle
+edge must have both endpoints of degree five and exactly
+one common neighbor. Otherwise its endpoints extend by a
+free four-set on nine vertices. The triangles are therefore
+edge-disjoint. Keep one edge from each and all lone edges,
+choosing the edge opposite a specified triangle vertex to
+make that vertex's degree at most three. The resulting
+triangle-free graph has \(\alpha\le5\). But degree at most
+two would leave \(14\) anticomplete vertices and give an
+independent six-set by \(R(3,5)=14\). Degree three leaves
+the unique triangle-free order-\(13\) graph with
+\(\alpha\le4\); the attachment replay rules out its extension
+to such a degree-three vertex. Thus the residual of order
+\(17\) is triangle-free of minimum degree four.
+
+Mark a \(K_5\) in a candidate \(G\). Each four anchors meet at
+least \(19\) of the \(36\) exterior vertices, by the free-six
+bound at order \(18\). If \(D_i\) is the deficit of anchor
+\(i\)'s exterior degree from five and \(c_i\) the repeated
+incidences under omission \(i\), then
+\(\sum_{j\ne i}D_j+c_i\le1\). This leaves all singleton
+traces with no deficit or one unit deficit, or one doubleton
+with no deficit. The residual on \(Z\cup A_i\) has
+\(\bg\le5\). For \(j\) saturated singleton supports there
+are at most \(5j\) total ownerships, and a zero with \(u\)
+ownerships spends at least \(2j-u\) attachments there.
+
+With all anchors saturated and singleton, \(z=11\) and the
+degree sum gives \(e(Z)\le7\). Equality in the Tur\'an bound
+at \(\alpha\le5\) forces \(K_3\) and four disjoint \(K_2\)'s,
+which have a free six-set. With one deficit, \(z=12\),
+\(j=4\), and the same bound gives \(e(Z)\le16\). The four
+saturated residuals have order \(17\) and minimum degree
+four. A zero of internal degree \(d\le2\) would require
+\(d+4(4-d)>9\) neighbors, so \(e(Z)\ge18\).
+
+For one doubleton vertex \(b\) on anchors \(x,y\), let
+\(B=N(b)\cap Z\). The other three saturated singleton
+supports and the two endpoint supports give
+\(2e(Z)\le27+|B|\le34\). The three order-\(17\)
+residuals force every zero's internal degree at least
+two. Degree two forces attachment to \(b\) to cover both
+endpoints with the only remaining degree. That edge is
+lone by Lemma~\ref{lem:sole}, so there are at most five
+degree-two zeros and \(e(Z)\ge16,\ |B|\ge5\).
+If \(d(b)\) is nine or eight, respectively one or two of
+the other three anchors can be added to \(N(b)\): the
+at most two or one remaining exterior neighbors of \(b\)
+touch at most one anchor each. The chosen anchors see no
+exterior neighbor of \(b\), and cliques formed with the
+two anchors \(x,y\) extend inside the marked clique.
+Thus \(d(b)=7,\ |B|=5,\ e(Z)=16\).
+By equality in the incidence bound, every zero outside
+\(B\) uses one slot at \(x\) and one at \(y\). Two of these
+seven zeros must use the same one of four slots at \(x\).
+They are independent by loneness. Add the three other
+slots and the four anchors besides \(x\) to get a free
+nine-set. Adding \(b\) gives a free ten-set: its only
+neighbor in that nine-set is \(y\), and \(by\) extends via
+\(x\). This is the required contradiction.
+\end{proof}
+
+Propositions~\ref{prop:four} and~\ref{prop:five}, the six-clique
+reduction and the public \(K_4\)-free theorem complete
+Theorem~\ref{thm:main}.
+
+\appendix
+\section{Computational evidence and its scope}\label{app:replay}
+The companion proof index is \texttt{problem151/CLIQUE4.md}.
+For an exact input definition and checker for each stage,
+see that index and \texttt{problem151/AUDIT.md} in the
+review archive. The following describes the mathematical
+contract of the evidence.
+
+\begin{itemize}
+\item \textbf{Density.} For a residual of order \(n\in\{19,20\}\)
+enumerate the proper traces with exterior degree at most three
+and triple cover at least \(n-12\). There are \(21\) and \(4\)
+orbits. For each choice of zero edges to shared trace classes,
+charge these against degree capacity. Every saturated
+three-slot support needs \(2z-3\) zero incidences and every
+other singleton class \(A_j\) needs \(|A_j|-1\) crossings to
+that support; two misses would have the same sole anchor.
+A crossing can meet several of these demands and consumes
+capacity at a shared endpoint. A finite recurrence chooses an
+unmet demand and takes the minimum over all possible edges
+meeting it. It relaxes simplicity and unused capacities. Add
+the anchor edges and the Tur\'an lower bound at
+\(\alpha(G[Z])\le3\). This gives lower bounds \(38,49\).
+\item \textbf{Rows and dual certificates.} A row is a degree
+inside \(Z\) and a vector of neighbor counts into the trace
+classes. Allowed rows obey the residual degree windows,
+saturation and the high-degree anchor-blocker test. Aggregate
+bounds include actual trace capacities, degree sum, missed
+support subsets, wedges, and the shared-slot inequalities.
+For coefficients \(c_j(r)\) and budgets \(B_j\), a certificate
+consists of nonnegative integer weights \(\lambda_j\) with
+\[
+ z\min_r \sum_j\lambda_j c_j(r)>\sum_j\lambda_j B_j .
+\]
+A genuine graph would contribute \(z\) allowed rows and
+satisfy all budgets, a contradiction. Splits on occupied slots
+cover all seven possibilities from zero through six.
+\item \textbf{Minimum residual cuts.} Published counts for
+orders \(19,20,21,22\) give \(11,15,4,1\) isomorphism classes
+at the minimum densities. Each archive is checked for its size,
+validity and pairwise nonisomorphism. All prescribed slot
+subsets are enumerated. Joint degree checks transport every
+cut along every admissible zero-graph bijection. Completeness
+uses the published counts \cite{minramsey}.
+\item \textbf{Sparse domain and RUP.} Enumerate all unlabelled
+degree-at-most-six zero graphs on \(13\) vertices with \(8\)
+through \(14\) edges; retain those satisfying free-set and
+lone-attachment tests. For the \(16\) necessary fixed graphs
+at \(12\) and \(13\) edges, regenerate the CNF from the common
+graph adjacency. With an independent zero set of size four
+or five and a prescribed choice of singleton slots, complete
+to ten using the opposite anchors. The CNF requires a maximal
+clique among the chosen zeros and slots. Sorting zero labels
+by internal degree and slots by degree into \(Z\) preserves
+coverage. Each CNF hash binds its RUP proof. The 14-edge
+stage uses separate integer and structural arguments.
+\item \textbf{Independent controls.} The audit checks the
+labelled census by a second representation, tests the
+shared-slot implication on small graphs by the ambient
+maximal-clique definition, and rejects corrupted certificate
+copies. The independent-set recursion for the explicit Exoo
+witness is \(\alpha(U)=\max(\alpha(U\setminus\{v\}),
+1+\alpha(U\setminus N[v]))\), with value zero at the empty
+set. These controls supplement the proof-domain arguments.
+\end{itemize}
+
+The unified entry point is \texttt{problem151/verify\_order41.sh}.
+It replays the finite certificates and the Lean audits using
+pinned inputs. Certificate generators and their floating-point
+optimizers are outside the replay. Lean verifies the basic
+free-set, clique and attachment lemmas and the specialization of
+the external theorem. The order-41 integration declaration
+makes the two published upper Ramsey bounds and the written
+high-clique exclusions explicit hypotheses.
+
+\section{Attribution and review boundary}
+Yi's indexed dossier reports a \(K_4\)-free order-\(41\)
+exclusion and a separate clique-number-five exclusion
+\cite{yi}. Its accessible checkpoint records a global
+clique-four search that ended without a terminal verdict
+\cite{yiAllocation}. The present clique-five argument was
+reconstructed separately and the present clique-four proof
+uses its own trace and certificate chain. The \(K_4\)-free
+component used here is the pinned, reproducible public proof
+of SanskarX10 and contributors \cite{palomar}. The available
+literature does not establish priority for the combined
+order-\(41\) statement. This draft makes no first-proof claim.
+
+The distinct-slot deficit bound, including the all-anchor
+exception, and the one-charge-per-wedge inequality are
+candidates for further comparison with earlier work. The
+saturation principle is closely related to earlier local
+free-set extension arguments \cite{day}. Independent human
+review should check the row-necessity derivations, maximality
+conventions, small residual counts, and the passage from
+finite certificate scope to the full marked-profile theorem.
+Codex assisted mathematical exploration, implementation,
+formal checks and drafting. The external proof's contribution
+and AI-assistance record remains with its maintainers.
+
+\begin{thebibliography}{12}
+\bibitem{erdos} P. Erd\H{o}s, Problems and results in combinatorial
+analysis and graph theory, \emph{Discrete Math.} 72 (1988), 81--92.
+\bibitem{egt} P. Erd\H{o}s, T. Gallai and Zs. Tuza, Covering the
+cliques of a graph with vertices, \emph{Discrete Math.} 108
+(1992), 279--289.
+\bibitem{angeltveit} V. Angeltveit, \(R(3,10)\le41\),
+\emph{Electron. J. Combin.} 32 (2025), \#P4.30.
+\href{https://arxiv.org/abs/2401.00392}{arXiv:2401.00392}.
+\bibitem{exoo} G. Exoo, On some small classical Ramsey numbers,
+\emph{Electron. J. Combin.} 20 (2013), \#P68.
+\bibitem{smallramsey} D. Cariolaro, On the Ramsey number \(R(3,6)\),
+\href{https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf}{Australasian J. Combin. 37 (2007), 301--304}.
+\bibitem{minramsey} S. P. Radziszowski and D. L. Kreher,
+\href{https://repository.rit.edu/article/640/}{On \((3,k)\) Ramsey graphs:
+theoretical and computational results}, Tables VI and VIII.
+\bibitem{mckay} B. D. McKay and Zhang Ke Min,
+\href{https://doi.org/10.1002/jgt.3190160111}{The value of the Ramsey number \(R(3,8)\)},
+\emph{J. Graph Theory} 16 (1992), 99--105.
+\bibitem{grinstead} C. M. Grinstead and S. Roberts,
+\href{https://doi.org/10.1016/0095-8956(82)90055-7}{On the Ramsey numbers \(R(3,8)\) and \(R(3,9)\)},
+\emph{J. Combin. Theory Ser. B} 33 (1982), 27--51.
+\bibitem{bikov} A. Bikov, Small minimal \((3,3)\)-Ramsey graphs,
+\href{https://arxiv.org/abs/1604.03716}{arXiv:1604.03716}, Theorem 8.2.
+\bibitem{palomar} SanskarX10 and contributors, Partial progress on
+the \(K_4\)-free case of Erd\H{o}s Problem 151,
+\href{https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd}{pinned proof and contribution record}.
+\bibitem{yi} E. Yi, \href{https://ithub.global.ssl.fastly.net/edisonymy/erdos-lean-research/blob/main/research/campaign-dossier.md}{Erd\H{o}s--Lean campaign dossier},
+indexed snapshot, August 2026.
+\bibitem{yiAllocation} E. Yi, \href{https://ithub.global.ssl.fastly.net/edisonymy/erdos-lean-research/blob/main/research/erdos151/ALLOCATION_CHECKPOINT.md}{Erd\H{o}s \#151 allocation checkpoint},
+indexed snapshot, August 2026.
+\bibitem{day} \href{https://erdosproblemaday.com/day/151-k10-the-shape-of-a-counterexample}{Erd\H{o}s Problem a Day: the shape of a counterexample at \(k=10\)}.
+\end{thebibliography}
+
+\end{document}

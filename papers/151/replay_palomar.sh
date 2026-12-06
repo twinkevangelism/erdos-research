@@ -1,19 +1,36 @@
 #!/usr/bin/env bash
-# Usage: bash papers/151/replay_palomar.sh /path/to/pinned/palomar-checkout
+# Usage: bash papers/151/replay_palomar.sh [--check] /path/to/pinned/palomar-checkout
 set -euo pipefail
 
+preflight=false
+if [[ ${1:-} == --check ]]; then
+    preflight=true
+    shift
+fi
 if [[ $# -ne 1 ]]; then
-    printf 'Usage: %s /path/to/pinned/palomar-checkout\n' "$0" >&2
+    printf 'Usage: %s [--check] /path/to/pinned/palomar-checkout\n' "$0" >&2
     exit 2
 fi
 external="$(realpath "$1")"
 commit=71e8ad9a24d8239e4a28acc28155cf387be6a9dd
-[[ "$(git -C "$external" rev-parse HEAD)" == "$commit" ]]
-[[ -z "$(git -C "$external" status --porcelain --untracked-files=no)" ]]
+if [[ "$(git -C "$external" rev-parse HEAD)" != "$commit" ]]; then
+    printf 'Expected Palomar HEAD %s at %s\n' "$commit" "$external" >&2
+    exit 2
+fi
+for program in tar mktemp timeout tee python3 lake; do
+    command -v "$program" >/dev/null || { printf 'Missing %s\n' "$program" >&2; exit 2; }
+done
+if "$preflight"; then
+    printf 'Palomar replay prerequisites found at %s\n' "$commit"
+    exit 0
+fi
 cd "$(dirname "$0")/../.."
 adapter="$PWD/papers/151/PalomarOrder41.lean"
-audit="$(mktemp)"
-trap 'rm -f -- "$audit"' EXIT
+run="$(mktemp -d)"
+trap 'rm -rf -- "$run"' EXIT
+mkdir "$run/source"
+git -C "$external" archive "$commit" | tar -xf - -C "$run/source"
+audit="$run/axioms"
 
 # Use our pinned 4.33.1 cache, as also used in the upstream author's
 # local check. The public Comparator run uses the package's own pin.
@@ -30,7 +47,7 @@ lake env bash -c '
     done
     timeout 180s lean -o Solution.olean Solution.lean | tee "$3"
     timeout 300s lean -j 1 "$2" | tee -a "$3"
-' audit "$external" "$adapter" "$audit"
+' audit "$run/source" "$adapter" "$audit"
 
 python3 - "$audit" <<'PY'
 import re

@@ -1,12 +1,12 @@
 # Erdős #151 — Clique transversals
 
-**Status:** Active investigation · General conjecture unresolved
+**Order 41:** Exact maximum clique transversal number 31. **Independent human review:** Pending. The unrestricted Erdős conjecture remains open.
 
 [Problem statement](https://www.erdosproblems.com/151) · [Research issue #3](https://github.com/twinkevangelism/erdos-research/issues/3)
 
 ## Research objective
 
-Investigate the clique-transversal conjecture through structural graph theory, formal reductions and reproducible counterexample searches. The current focus is order 41: a graph with no free ten-set (a vertex subset containing no entire globally maximal clique of size at least two) would supply a counterexample using the documented Ramsey bound.
+Every 41-vertex graph has a free ten-set, a vertex subset containing no entire globally maximal clique of size at least two. A triangle-free induced subgraph of Exoo’s circulant attains transversal number 31. The private [LaTeX manuscript](../papers/151/order41.tex) and [reviewer brief](../papers/151/REVIEW.md) give the proof, attribution and remaining review obligations.
 
 ## Results and evidence
 
@@ -23,7 +23,7 @@ For the latest unmerged results, see [issue #3](https://github.com/twinkevangeli
 
 ## Reproduction
 
-From the repository root, with the pinned Lean toolchain and dependencies installed:
+Use the [clean-checkout instructions](../papers/151/REPRODUCE.md) and the [unified verifier](verify_order41.sh) for the three proof components. For the local Lean reductions alone:
 
 ```sh
 lake build

@@ -1,6 +1,8 @@
 # Structural and Computational Exclusions for the Order-41 Case of Erdős Problem 151
 
-Preliminary research manuscript. The proof inventory and
+Private review material. The [LaTeX manuscript](order41.tex) is the main draft. See the [reviewer brief](REVIEW.md) for attribution and review targets, and the [clean-checkout guide](REPRODUCE.md) for a complete replay.
+
+The outline below summarizes the proof. The proof inventory and
 reproduction instructions are in the
 [clique-four index](../../problem151/CLIQUE4.md) and
 [adversarial audit](../../problem151/AUDIT.md).
