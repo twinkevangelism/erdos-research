@@ -15,7 +15,8 @@ from projection_certificates import check
 
 def graph6_rows(record):
     n = ord(record[0]) - 63
-    assert 1 <= n <= 16 and len(record) == 1 + (n * (n - 1) // 2 + 5) // 6
+    assert 1 <= n <= 62 and len(record) == 1 + (n * (n - 1) // 2 + 5) // 6
+    assert all(63 <= ord(c) <= 126 for c in record)
     rows = [0] * n
     for bit, (u, v) in enumerate((u, v) for v in range(n) for u in range(v)):
         payload = ord(record[1 + bit // 6]) - 63
