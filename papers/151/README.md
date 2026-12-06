@@ -17,7 +17,8 @@ Combining the clique-four and clique-five exclusions
 with the verified K₆-free reduction and an independently
 published K₄-free result yields the conjectured bound
 at order 41 on the stated mathematical and computational
-inputs.
+inputs. A triangle-free Ramsey construction attains the
+upper bound 31.
 
 ## 2. Original problem and mathematical formulation
 

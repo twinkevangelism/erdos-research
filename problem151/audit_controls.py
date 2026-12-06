@@ -83,6 +83,20 @@ def insertion_controls():
     assert not any(c <= {0, 4} or c <= {1, 4} for c in maximal)
     assert frozenset({0, 1, 4}) in maximal
     print(f"{checked} small graphs checked; the shared-slot collision control fails joint insertion")
+    # Four different sole slots. Extenders 9 and 10 meet opposite
+    # pairs of anchors. The center 8 has deficit three for threshold eight.
+    sharp = set(combinations(range(4), 2))
+    for i in range(4):
+        extender = 9 + i // 2
+        sharp.update({(i, i + 4), (i + 4, 8), (i, extender), (i + 4, extender)})
+    maximal = maximal_cliques(11, sharp)
+    beta = max(k for k in range(12) if any(
+        all(not c <= set(s) for c in maximal) for s in combinations(range(11), k)))
+    neighborhood = {4, 5, 6, 7}
+    assert beta == 7 and all(not any(c <= neighborhood | {i} for c in maximal)
+                             for i in range(4))
+    assert frozenset(range(4)) in maximal
+    print("All-four correction is sharp on an 11-vertex control")
 
 
 def rejection(command, expected):

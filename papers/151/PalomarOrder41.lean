@@ -10,8 +10,11 @@ open SimpleGraph
 private theorem le_H_of_independence {n k : ℕ}
     (h : ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 → ∃ s, G.IsNIndepSet k s) :
     k ≤ Erdos151.H n := by
-  unfold Erdos151.H
-  apply le_csSup _ h
+  let sizes : Set ℕ :=
+    {j | ∀ G : SimpleGraph (Fin n), G.CliqueFree 3 → ∃ s, G.IsNIndepSet j s}
+  have hk : k ∈ sizes := h
+  change k ≤ sSup sizes
+  apply le_csSup _ hk
   refine ⟨n, ?_⟩
   intro j hj
   obtain ⟨s, hs⟩ := hj (⊥ : SimpleGraph (Fin n)) (cliqueFree_bot (by decide))
@@ -42,6 +45,7 @@ theorem order41_from_high_clique_exclusions
     (higher : ∀ G : SimpleGraph (Fin 41), ¬ G.CliqueFree 4 →
       G.cliqueTransversalNumber ≤ 31)
     (G : SimpleGraph (Fin 41)) : G.cliqueTransversalNumber ≤ 41 - Erdos151.H 41 := by
+  classical
   rw [H41_eq_ten ramsey41]
   by_cases hG : G.CliqueFree 4
   · exact order41_cliqueFreeFour ramsey28 ramsey41 G hG

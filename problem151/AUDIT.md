@@ -30,7 +30,9 @@ state and branch ownership are unchanged.
 The pinned conjecture quantifies over every natural number
 n and every simple graph on Fin n. A maximal clique means
 inclusion-maximal in the full graph, and singleton cliques
-are excluded from the transversal. Taking complements
+are excluded from the transversal. Section 3 of the original
+article confirms that convention by reducing the K₄-free
+case to triangles and edges outside triangles. Taking complements
 gives β(G)=n−τ(G), where β is the maximum free size. For
 the upper bound H(41)≤10, Exoo's circulant on 45 vertices
 with steps ±1, ±3, ±5, ±12 and ±19 is triangle-free and
@@ -41,6 +43,10 @@ Consequently H(41)=10, so the no-free-ten condition is
 equivalent to violating the order-41 inequality τ≤31.
 An all-graphs result at this order therefore proves only
 the n=41 instance of the original conjecture.
+It also identifies the exact worst-case transversal size.
+The Exoo induced subgraph is triangle-free and has
+independence number exactly ten by the upper Ramsey
+bound, so its minimum clique transversal has size 31.
 [Original formulation](https://combinatorica.hu/~p_erdos/1988-27.pdf#page=2) · [Angeltveit](https://arxiv.org/abs/2401.00392) · [Exoo](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i1p68/pdf)
 
 For a candidate, an open neighborhood is free because
@@ -176,6 +182,18 @@ outside vertices, including an empty-trace center, and
 checked every subset of anchors. A separate eight-vertex
 control has two admissible anchors with the same sole
 slot and a maximal triangle after joint insertion.
+The all-four factor is sharp for the abstract insertion
+problem. Take four vertices q_i of a K₄, four slots a_i
+with edges q_i a_i, a center joined to the four slots,
+and one extender for each of the two disjoint anchor
+pairs. An extender meets both anchors of its pair and
+their slots. The maximum free size is seven, while the
+center has degree four and four distinct admissible
+anchors. A transversal of size three would have to
+include the center or else all four slots. The other two
+vertices would have to be the two extenders to meet all
+four slot triangles, leaving the K₄ unhit. The two
+extenders, center and one anchor attain size four.
 
 For a saturated support, two vertices with the same
 sole slot would be nonadjacent because their attachment
@@ -348,6 +366,13 @@ checks the required RUP and integer evidence, runs both
 Lean commands, and verifies that the exact listed #151
 declarations have only allowed axiom dependencies. It
 does not regenerate the optimizer's candidate weights.
+The complete entry-point run exited successfully, with
+34 axiom reports and zero open clique-four profiles.
+It took ten minutes on this host while an external
+Lean build was running concurrently. The new insertion
+declarations use `propext`, `Classical.choice` and
+`Quot.sound`. The arithmetic factor theorem uses
+`propext` and `Quot.sound`.
 The hard inputs are the cited published extremal counts,
 nauty's graph generation, the clause encodings, the RUP
 checker and Lean's kernel. The mathematical argument from
