@@ -148,6 +148,13 @@ relation without constructing exterior graphs.
 
 ## Dense residuals and the counting certificate
 
+For orders at least 19 with β ≤ 6, a K₅ is impossible.
+Four of its vertices are free and each has at most two
+neighbors outside the K₅. At least six vertices outside
+it are anticomplete to the four and contain a free
+three-set. Thus a K₄ in these residuals is maximal, as
+required when using only proper traces in the counts below.
+
 An induced graph F of order 21 or 22 with β ≤ 6 is K₄-free.
 At order 22, three vertices of any marked K₄ would leave nine
 anticomplete vertices, enough for a free four-set. At order 21
@@ -303,7 +310,10 @@ This uses ambient freeness, and a free set in the indicated
 induced subgraph is ambient-free.
 
 At orders 15, 16 and 17, a graph of free number at most five
-is K₄-free. At 16 or 17, a marked K₄'s anchor triple leaves
+cannot contain a K₅. Four of its vertices are free and leave
+at least six vertices anticomplete to them outside the K₅,
+which supply a free pair. Thus a K₄ there is maximal.
+At 16 or 17, a marked K₄'s anchor triple leaves
 at least six anticomplete vertices because each anchor has
 at most two exterior neighbors. At order 15 the anticomplete
 set can have at most five vertices, forcing all four anchors

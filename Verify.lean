@@ -41,4 +41,7 @@ import problem151.FourExtensions
 #print axioms Erdos151.free_union_of_single_trace_insertions
 #print axioms Erdos151.card_add_le_of_single_trace_insertions
 #print axioms Erdos151.card_add_le_of_distinct_sole_insertions
+#print axioms Erdos151.free_insert_of_sole_neighbor_extends
+#print axioms Erdos151.card_add_le_of_distinct_extended_sole_insertions
+#print axioms Erdos151.four_group_deficit_bound
 #print axioms Erdos151.fourteen_attachment_budget

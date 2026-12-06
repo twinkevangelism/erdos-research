@@ -32,4 +32,4 @@ lake env lean Verify.lean
 
 See the individual research notes for computational reproduction commands, assumptions, bounds and certificate checks. A successful Lean build verifies the stated formal declarations, not every accompanying computational claim.
 
-The order-41 case and the unrestricted conjecture must be distinguished. No resolution of either is claimed here.
+The [order-41 audit](AUDIT.md) combines the local exclusions with the externally checked Palomar K₄-free theorem to obtain the conjectured bound at this order. The general conjecture remains open. See the [preliminary manuscript](../papers/151/README.md) for the proof inventory and dependencies.

@@ -1,5 +1,9 @@
 # Excluding clique number four at order 41
 
+The [subsequent proof audit](AUDIT.md) checks the proof
+chain and identifies the public theorem supplying the
+remaining K₄-free case at order 41.
+
 An order-41 graph with no free ten-set and clique number
 four would have a marked maximal K₄. The trace enumeration
 and triple-cover bound put its marked clique in one of

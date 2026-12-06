@@ -45,8 +45,8 @@ def main():
                 with proof.open("wb") as uncompressed:
                     copyfileobj(compressed, uncompressed)
             check = subprocess.run([str(args.checker.resolve()), str(cnf), str(proof), "-U"],
-                                   capture_output=True, text=True, check=True, timeout=args.seconds)
-            if "s VERIFIED" not in check.stdout.splitlines():
+                                   capture_output=True, text=True, timeout=args.seconds)
+            if check.returncode or "s VERIFIED" not in check.stdout.splitlines():
                 raise RuntimeError(check.stdout + check.stderr)
             edges = len(graph6_edges(graph, tuple(range(13))))
             counts[edges] += 1

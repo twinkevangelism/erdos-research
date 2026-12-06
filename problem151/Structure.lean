@@ -769,6 +769,59 @@ theorem card_add_le_of_distinct_sole_insertions {k : ℕ} {slot : Fin n → Fin 
   intro z hz a ha b hb hab hadj
   exact hab (hDistinct ha hb ((hSole a ha z hz hadj.1).symm.trans (hSole b hb z hz hadj.2)))
 
+/-- An exterior vertex with just one possible neighbor in a free set can be
+inserted if its attachment edge extends to a triangle in the ambient graph. -/
+theorem free_insert_of_sole_neighbor_extends
+    {a s w : Fin n} (hS : IsFree G S) (ha : a ∉ S)
+    (hSole : ∀ z ∈ S, G.Adj z a → z = s)
+    (hwa : G.Adj w a) (hws : G.Adj w s) : IsFree G (insert a S) := by
+  intro C hC hsub
+  have haC : a ∈ C := by
+    by_contra hn
+    apply hS hC
+    intro z hz
+    exact (mem_insert.mp (hsub hz)).resolve_left (ne_of_mem_of_not_mem hz hn)
+  have hwC : w ∈ C := by
+    have hext : G.IsClique (↑(insert w C) : Set (Fin n)) := by
+      rw [coe_insert]
+      apply hC.1.1.insert
+      intro z hz _
+      rcases mem_insert.mp (hsub hz) with rfl | hzS
+      · exact hwa
+      · have hza : z ≠ a := ne_of_mem_of_not_mem hzS ha
+        rw [hSole z hzS (hC.1.1 hz haC hza)]
+        exact hws
+    exact hC.1.le_of_ge hext (subset_insert _ _) (mem_insert_self w C)
+  rcases mem_insert.mp (hsub hwC) with hwa' | hwS
+  · exact G.irrefl (hwa' ▸ hwa)
+  · have h := hSole w hwS hwa
+    exact G.irrefl (h ▸ hws)
+
+/-- The representative step of the shared-slot deficit argument, with the
+individual insertions obtained from the actual triangle extenders. -/
+theorem card_add_le_of_distinct_extended_sole_insertions {k : ℕ} {slot : Fin n → Fin n}
+    (hNo : ¬ ∃ F : Finset (Fin n), IsFree G F ∧ k ≤ F.card)
+    (hS : IsFree G S) (hT : IsFree G T) (hDisj : Disjoint S T)
+    (hSole : ∀ a ∈ T, ∀ z ∈ S, G.Adj z a → z = slot a)
+    (hExtend : ∀ a ∈ T, ∃ w, G.Adj w a ∧ G.Adj w (slot a))
+    (hDistinct : Set.InjOn slot (T : Set (Fin n))) :
+    S.card + T.card < k := by
+  refine card_add_le_of_distinct_sole_insertions hNo hS hT hDisj ?_ hSole hDistinct
+  intro a ha
+  obtain ⟨w, hwa, hws⟩ := hExtend a ha
+  exact free_insert_of_sole_neighbor_extends hS (disjoint_left.mp hDisj · ha)
+    (hSole a ha) hwa hws
+
+/-- The all-four correction in the shared-slot bound. The small-deficit
+case is constrained by a proper selection of representatives. -/
+theorem four_group_deficit_bound {groups deficit : ℕ}
+    (hFour : groups ≤ 4) (hSmall : deficit ≤ 2 → groups ≤ deficit) :
+    3 * groups ≤ 4 * deficit := by
+  by_cases h : deficit ≤ 2
+  · have := hSmall h
+    omega
+  · omega
+
 /-- Four local attachment inequalities exceed the combined budget at 14 zero edges. -/
 theorem fourteen_attachment_budget (x y : Fin 4 → ℕ)
     (hLocal : ∀ i, 45 ≤ y i + 2 * x i)
