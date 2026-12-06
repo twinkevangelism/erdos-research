@@ -756,6 +756,19 @@ theorem card_add_le_of_single_trace_insertions {k : ℕ}
   exact hNo ⟨S ∪ T, free_union_of_single_trace_insertions hS hT hInsert hOne,
     by rwa [card_union_of_disjoint hDisj]⟩
 
+/-- A set of admissible insertions with distinct sole neighbors can be
+inserted simultaneously when the inserted set is free. -/
+theorem card_add_le_of_distinct_sole_insertions {k : ℕ} {slot : Fin n → Fin n}
+    (hNo : ¬ ∃ F : Finset (Fin n), IsFree G F ∧ k ≤ F.card)
+    (hS : IsFree G S) (hT : IsFree G T) (hDisj : Disjoint S T)
+    (hInsert : ∀ a ∈ T, IsFree G (insert a S))
+    (hSole : ∀ a ∈ T, ∀ z ∈ S, G.Adj z a → z = slot a)
+    (hDistinct : Set.InjOn slot (T : Set (Fin n))) :
+    S.card + T.card < k := by
+  refine card_add_le_of_single_trace_insertions hNo hS hT hDisj hInsert ?_
+  intro z hz a ha b hb hab hadj
+  exact hab (hDistinct ha hb ((hSole a ha z hz hadj.1).symm.trans (hSole b hb z hz hadj.2)))
+
 /-- Four local attachment inequalities exceed the combined budget at 14 zero edges. -/
 theorem fourteen_attachment_budget (x y : Fin 4 → ℕ)
     (hLocal : ∀ i, 45 ≤ y i + 2 * x i)

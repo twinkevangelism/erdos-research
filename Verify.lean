@@ -40,4 +40,5 @@ import problem151.FourExtensions
 #print axioms Erdos151.cross_edge_of_shared_slot_and_free_remainder
 #print axioms Erdos151.free_union_of_single_trace_insertions
 #print axioms Erdos151.card_add_le_of_single_trace_insertions
+#print axioms Erdos151.card_add_le_of_distinct_sole_insertions
 #print axioms Erdos151.fourteen_attachment_budget

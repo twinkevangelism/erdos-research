@@ -17,7 +17,7 @@ Investigate the clique-transversal conjecture through structural graph theory, f
 | Order-41 structural constraints | [Research note](OMEGA4.md) · [Further reductions](REDUCTIONS.md) |
 | Clique-number-five exclusion argument | [Written proof and dependencies](CLIQUE5.md) |
 | Bounded incremental SAT experiments | [Replay data](incremental_probe.json) · [Implementation](incremental_probe.py) |
-| Marked-K₄ profiles | 84 of 92 profiles excluded · [Joint residual realizability and RUP certificates](SHARED_RESIDUALS.md) · [17- and 18-edge exclusions](EIGHTEEN.md) · [15- and 16-edge exclusions](SIXTEEN.md) · [Closure of the 13-zero profile](FOURTEEN.md) · [Wedge bounds and exclusion of all remaining pure profiles](WEDGES.md) |
+| Marked-K₄ profiles | [All 92 profiles excluded](CLIQUE4.md) · [Joint residual realizability and RUP certificates](SHARED_RESIDUALS.md) · [17- and 18-edge exclusions](EIGHTEEN.md) · [15- and 16-edge exclusions](SIXTEEN.md) · [Closure of the 13-zero profile](FOURTEEN.md) · [Wedge bounds and exclusion of all remaining pure profiles](WEDGES.md) · [Exclusive-support deficit bounds](EXCLUSIVE.md) |
 
 For the latest unmerged results, see [issue #3](https://github.com/twinkevangelism/erdos-research/issues/3) and the [realizability branch](https://github.com/twinkevangelism/erdos-research/tree/research/151-realizability). The earlier checkpoint is preserved on the [search-design branch](https://github.com/twinkevangelism/erdos-research/tree/research/151-search-design).
 

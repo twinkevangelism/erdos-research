@@ -68,7 +68,7 @@ def wedge_constraints(profile, z, edges, resources):
 
 
 def pure_budgets(profile, edges):
-    """All excess-free upper budgets for pure profiles, using sorted saturated fibres."""
+    """Necessary sorted attachment counts for a profile with singleton traces."""
     _, b, z, pairs, triples = parameters(profile)
     assert pairs == triples == 0
     saturated = b.count(6)
