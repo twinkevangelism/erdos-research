@@ -1,6 +1,8 @@
 import «137»
 import problem963.Parity
 import problem151.FourExtensions
+import problem151.Deletion
+import problem151.Order50
 
 /-! Audit the axioms of the proved reduction lemmas from an importing module. -/
 
@@ -45,3 +47,25 @@ import problem151.FourExtensions
 #print axioms Erdos151.card_add_le_of_distinct_extended_sole_insertions
 #print axioms Erdos151.four_group_deficit_bound
 #print axioms Erdos151.fourteen_attachment_budget
+
+#print axioms Erdos151.IsFree.map_of_comap
+#print axioms Erdos151.free_subset_of_threshold
+#print axioms Erdos151.universal_free_mono
+#print axioms Erdos151.full_support_card_le
+#print axioms Erdos151.full_support_induced_card_le
+#print axioms Erdos151.free_insert_of_link_covered
+#print axioms Erdos151.link_intersection_bound
+#print axioms Erdos151.cliqueFree_of_link_threshold
+#print axioms Erdos151.order50_cliqueFree_four
+#print axioms Erdos151.spanning_triangleFree_of_link_bound
+#print axioms Erdos151.free_succ_of_link_threshold
+#print axioms Erdos151.order50_from_order41
+#print axioms Erdos151.cliqueFree_of_exterior_threshold
+#print axioms Erdos151.order50_cliqueFree_six
+#print axioms Erdos151.order28_cliqueFree_five
+#print axioms Erdos151.IsFree.indep_of_triangleFree
+#print axioms Erdos151.sharp_transversal_interval
+
+#print axioms Erdos151.free_lift_deleteEdge_iff
+#print axioms Erdos151.free_lift_deleteEdge_of_link_twins
+#print axioms Erdos151.free_lift_deleteEdge_of_closed_face
