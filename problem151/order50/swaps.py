@@ -43,6 +43,15 @@ def spoke_test(ms, sizes, z):
     return True
 
 
+def old_zero_cap(deficit, assigned, pairs):
+    """Bound the old zero degree after replacing the omitted anchor.
+
+    The remainder counts both old zeros and neighbors attached only to
+    the omitted anchor. The latter are invisible on the retained triple.
+    """
+    return 8 - deficit - len(assigned) - sum(pairs)
+
+
 def possible(row, table, refine=None):
     _, z, ds, traces, *_ = row
     d = tuple(map(int, ds))
@@ -94,12 +103,10 @@ def possible(row, table, refine=None):
                 if m.bit_count()>=2:
                     core.append(m + 8*(j in adj[i]))
             key = tuple(d[k] for k in retained), tuple(sorted(core))
-            # Every old nonzero trace meets the retained triple. The
-            # remaining neighbors of i outside the old clique lie in Z.
             options = table.get(key, ())
             if not options:
                 break
-            bound[i] = min(bound[i], max(8-dx-len(adj[i])-sum(pairs)
+            bound[i] = min(bound[i], max(old_zero_cap(dx, adj[i], pairs)
                                          for dx,pairs in options))
         else:
             if refine is not None and not refine(d, ms, adj, bound, table):

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from jump import IMAGES, Q, PAIRS, TRIPLES
-from swaps import reduce_rows
+from swaps import old_zero_cap, reduce_rows
 
 
 def pair_index(rows):
@@ -40,17 +40,15 @@ def factory(rows):
             key = tuple(d[k] for k in retained), tuple(sorted(core))
             best = -1
             for dx, singles in table.get(key, ()):
-                dz = 8-dx-len(adj[i])-sum(singles)
-                deg = [singles[r]+sum(ms[j] >> k & 1 for j in adj[i])
-                       for r,k in enumerate(retained)]
-                if dz + max(deg) > 8:
-                    continue
+                # Every internal contact lies in adj[i] or singles, so its
+                # count plus this cap is already at most 8 - dx.
+                zero_cap = old_zero_cap(dx, adj[i], singles)
                 # Unlisted neighbors of i see at most one retained anchor.
                 if any(not singles[r] and not singles[s] and
                        all((ms[j] >> retained[r] & 1) == (ms[j] >> retained[s] & 1)
                            for j in adj[i]) for r,s in combinations(range(3),2)):
                     continue
-                best = max(best, dz)
+                best = max(best, zero_cap)
             if best < 0:
                 return False
             bound[i] = min(bound[i], best)

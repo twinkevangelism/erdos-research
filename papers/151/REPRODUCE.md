@@ -68,7 +68,11 @@ Lean build products there are irrelevant to this replay.
 Expect three main checks.
 
 - The clique-four stage reports `92 → 90 → 17 → 13 → 12 → 10 → 8 → 4 → 0`
-  and audits 34 Lean reduction declarations.
+  and audits all 89 named #151 Lean reductions, including 18 nested
+  names, plus the three #137 and #963 results in the same log. Keep
+  `problem151/root_axioms.txt` in sync with reviewed source declarations.
+  Run `python3 problem151/test_check_axioms.py` to check the inventory
+  and exercise rejection of malformed reports.
 - The clique-five attachment check reports zero pair-compatible
   triples for the degree-three order-17 extension.
 - The external theorem and order-41 adapter report only

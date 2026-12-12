@@ -72,21 +72,6 @@ python3 problem151/clique4_coverage.py
 printf '%s\n' '=== Lean reduction audit ==='
 lake build
 lake env lean Verify.lean | tee "$run/axioms"
-python3 - "$run/axioms" <<'PY'
-import re
-import sys
-from pathlib import Path
-
-expected = set(re.findall(r"^#print axioms (Erdos151\.\w+)$", Path("Verify.lean").read_text(), re.M))
-found = {}
-for name, axioms in re.findall(r"'(Erdos151\.\w+)' depends on axioms: \[([^\]]*)\]",
-                               Path(sys.argv[1]).read_text()):
-    found[name] = set(filter(None, (value.strip() for value in axioms.split(","))))
-for name in re.findall(r"'(Erdos151\.\w+)' does not depend on any axioms", Path(sys.argv[1]).read_text()):
-    found[name] = set()
-assert expected and found.keys() == expected
-assert all(axioms <= {"propext", "Classical.choice", "Quot.sound"} for axioms in found.values())
-print(f"Audited axioms of {len(expected)} Lean reduction declarations")
-PY
+python3 problem151/check_axioms.py root "$run/axioms"
 
 printf '%s\n' 'All 92 clique-four profiles covered by the documented proof and replay chain'
