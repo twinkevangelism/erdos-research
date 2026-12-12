@@ -1,0 +1,11 @@
+$ lake exe cache get
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 2194 already-cached file(s) (6496 already decompressed)
+No files to download
+Decompressed 2194 already-cached file(s)
+Completed successfully in 9352 ms!
+
+real	0m13.401s
+user	0m13.608s
+sys	0m13.672s

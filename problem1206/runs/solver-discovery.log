@@ -1,0 +1,74 @@
+Working directory problem1206/
+Lower discovery, log end UTC 2026-12-12T12:32:00.573861+00:00
+$ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u solver_plateaus.py --limit 128 --find-only --output .scratch/solver-discovery128
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+N=128 d=97/120 next=38/47 seconds=1.491988
+first=120 total_seconds=2.481869
+N=119 d=89/110 next=17/21 seconds=1.048725
+first=117 total_seconds=4.011636
+N=116 d=47/58 next=77/95 seconds=1.077044
+first=116 total_seconds=5.796200
+N=115 d=56/69 next=69/85 seconds=0.549203
+first=110 total_seconds=6.989382
+N=109 d=89/109 next=49/60 seconds=0.491152
+first=109 total_seconds=7.920210
+N=108 d=87/106 next=55/67 seconds=0.453330
+first=106 total_seconds=8.632262
+N=105 d=14/17 next=75/91 seconds=0.677416
+first=102 total_seconds=9.985348
+N=101 d=81/98 next=62/75 seconds=0.327977
+first=98 total_seconds=10.572009
+N=97 d=74/89 next=79/95 seconds=0.232716
+first=89 total_seconds=10.953400
+N=88 d=5/6 next=71/85 seconds=0.175237
+first=84 total_seconds=11.274395
+N=83 d=67/80 next=31/37 seconds=0.119997
+first=80 total_seconds=11.416336
+N=79 d=58/69 next=37/44 seconds=0.038552
+first=69 total_seconds=11.471998
+N=68 d=17/20 next=57/67 seconds=0.017854
+first=60 total_seconds=11.500336
+N=59 d=23/27 next=29/34 seconds=0.019847
+first=54 total_seconds=11.529316
+N=53 d=31/36 next=25/29 seconds=0.011316
+first=53 total_seconds=11.551288
+N=52 d=44/51 next=19/22 seconds=0.022696
+first=51 total_seconds=11.583910
+N=50 d=34/39 next=41/47 seconds=0.010383
+first=39 total_seconds=11.598761
+N=38 d=15/17 next=23/26 seconds=0.006307
+first=34 total_seconds=11.609146
+N=33 d=29/32 next=10/11 seconds=0.004296
+first=32 total_seconds=11.617163
+N=31 d=11/12 next=23/25 seconds=0.003663
+first=12 total_seconds=11.622934
+intervals=20 seconds=11.623976
+
+Upper discovery, log end UTC 2026-12-12T12:33:25.546831+00:00
+Development driver with precomputed N=256 witness. The archived driver uses --limit and --find-only instead of positional arguments.
+$ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u solver_plateaus.py 256 129 .scratch/solver-bin
+N=256 d=73/92 next=196/247 seconds=0.306412
+first=240 total_seconds=14.383697
+N=239 d=181/228 next=104/131 seconds=16.885470
+first=228 total_seconds=43.811309
+N=227 d=90/113 next=137/172 seconds=15.103577
+first=226 total_seconds=68.273604
+N=225 d=75/94 next=154/193 seconds=11.703703
+first=210 total_seconds=89.318737
+N=209 d=147/184 next=151/189 seconds=10.255157
+first=207 total_seconds=105.265377
+N=206 d=165/206 next=161/201 seconds=9.067847
+first=206 total_seconds=120.630548
+N=205 d=97/121 next=93/116 seconds=8.514892
+first=180 total_seconds=134.673370
+N=179 d=85/106 next=81/101 seconds=6.638713
+first=179 total_seconds=144.863331
+N=178 d=143/178 next=94/117 seconds=6.172738
+first=178 total_seconds=156.689243
+N=177 d=45/56 next=131/163 seconds=4.918033
+first=167 total_seconds=165.744504
+N=166 d=133/165 next=79/98 seconds=4.857642
+first=165 total_seconds=174.606845
+N=164 d=97/120 next=38/47 seconds=3.646297
+first=120 total_seconds=180.234251

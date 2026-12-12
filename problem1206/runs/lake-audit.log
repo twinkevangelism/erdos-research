@@ -1,0 +1,7 @@
+Sat Dec 12 12:54:15 UTC 2026
+$ lake env lean .scratch/Audit1206.lean
+
+real	4m20.029s
+user	0m2.031s
+sys	0m14.042s
+exit=124

@@ -1,0 +1,51 @@
+2026-12-12T12:34:26Z
+Working directory is repository root. One Python thread, deterministic, no random seed.
+export PYTHONHASHSEED=0
+Python 3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+$ python3 -B -O problem1206/checker.py --M 12 problem1206/certificates/M12_N*.json*
+OK problem1206/certificates/M12_N102.json D(12,102)=14/17 |A|=84 pairs=3570 prefixes=91 branches=9 packings=0 weighted=10
+OK problem1206/certificates/M12_N106.json D(12,106)=87/106 |A|=87 pairs=3828 prefixes=95 branches=11 packings=0 weighted=12
+OK problem1206/certificates/M12_N109.json D(12,109)=89/109 |A|=89 pairs=4005 prefixes=98 branches=10 packings=0 weighted=11
+OK problem1206/certificates/M12_N110.json D(12,110)=56/69 |A|=90 pairs=4095 prefixes=99 branches=20 packings=0 weighted=21
+OK problem1206/certificates/M12_N116.json D(12,116)=47/58 |A|=94 pairs=4465 prefixes=105 branches=14 packings=0 weighted=15
+OK problem1206/certificates/M12_N117.json D(12,117)=89/110 |A|=95 pairs=4560 prefixes=106 branches=21 packings=0 weighted=22
+OK problem1206/certificates/M12_N12.json D(12,12)=11/12 |A|=11 pairs=66 prefixes=1 branches=0 packings=1 weighted=0
+OK problem1206/certificates/M12_N120.json D(12,120)=97/120 |A|=97 pairs=4753 prefixes=109 branches=30 packings=0 weighted=31
+OK problem1206/certificates/M12_N128.json D(12,128)=97/120 |A|=105 pairs=5565 prefixes=117 branches=26 packings=0 weighted=27
+OK problem1206/certificates/M12_N16.json D(12,16)=11/12 |A|=15 pairs=120 prefixes=5 branches=0 packings=1 weighted=0
+OK problem1206/certificates/M12_N165.json D(12,165)=133/165 |A|=133 pairs=8911 prefixes=154 branches=49 packings=0 weighted=50
+OK problem1206/certificates/M12_N167.json D(12,167)=45/56 |A|=135 pairs=9180 prefixes=156 branches=89 packings=0 weighted=90
+OK problem1206/certificates/M12_N178.json.gz D(12,178)=143/178 |A|=143 pairs=10296 prefixes=167 branches=103 packings=0 weighted=104
+OK problem1206/certificates/M12_N179.json.gz D(12,179)=85/106 |A|=144 pairs=10440 prefixes=168 branches=162 packings=0 weighted=163
+OK problem1206/certificates/M12_N180.json.gz D(12,180)=97/121 |A|=145 pairs=10585 prefixes=169 branches=124 packings=0 weighted=125
+OK problem1206/certificates/M12_N206.json.gz D(12,206)=165/206 |A|=165 pairs=13695 prefixes=195 branches=211 packings=0 weighted=212
+OK problem1206/certificates/M12_N207.json.gz D(12,207)=147/184 |A|=166 pairs=13861 prefixes=196 branches=374 packings=0 weighted=375
+OK problem1206/certificates/M12_N210.json.gz D(12,210)=75/94 |A|=168 pairs=14196 prefixes=199 branches=325 packings=0 weighted=326
+OK problem1206/certificates/M12_N226.json.gz D(12,226)=90/113 |A|=180 pairs=16290 prefixes=215 branches=390 packings=0 weighted=391
+OK problem1206/certificates/M12_N228.json.gz D(12,228)=181/228 |A|=181 pairs=16471 prefixes=217 branches=591 packings=0 weighted=592
+OK problem1206/certificates/M12_N240.json.gz D(12,240)=73/92 |A|=191 pairs=18336 prefixes=229 branches=792 packings=0 weighted=793
+OK problem1206/certificates/M12_N256.json.gz D(12,256)=73/92 |A|=204 pairs=20910 prefixes=245 branches=759 packings=0 weighted=760
+OK problem1206/certificates/M12_N32.json D(12,32)=29/32 |A|=29 pairs=435 prefixes=21 branches=2 packings=7 weighted=0
+OK problem1206/certificates/M12_N34.json D(12,34)=15/17 |A|=30 pairs=465 prefixes=23 branches=2 packings=7 weighted=0
+OK problem1206/certificates/M12_N39.json D(12,39)=34/39 |A|=34 pairs=595 prefixes=28 branches=4 packings=13 weighted=0
+OK problem1206/certificates/M12_N51.json D(12,51)=44/51 |A|=44 pairs=990 prefixes=40 branches=29 packings=88 weighted=0
+OK problem1206/certificates/M12_N53.json D(12,53)=31/36 |A|=46 pairs=1081 prefixes=42 branches=29 packings=88 weighted=0
+OK problem1206/certificates/M12_N54.json D(12,54)=23/27 |A|=46 pairs=1081 prefixes=43 branches=28 packings=85 weighted=0
+OK problem1206/certificates/M12_N60.json D(12,60)=17/20 |A|=51 pairs=1326 prefixes=49 branches=21 packings=64 weighted=0
+OK problem1206/certificates/M12_N64.json D(12,64)=17/20 |A|=55 pairs=1540 prefixes=53 branches=50 packings=151 weighted=0
+OK problem1206/certificates/M12_N69.json D(12,69)=58/69 |A|=58 pairs=1711 prefixes=58 branches=1 packings=0 weighted=2
+OK problem1206/certificates/M12_N80.json D(12,80)=67/80 |A|=67 pairs=2278 prefixes=69 branches=1 packings=0 weighted=2
+OK problem1206/certificates/M12_N84.json D(12,84)=5/6 |A|=70 pairs=2485 prefixes=73 branches=0 packings=0 weighted=1
+OK problem1206/certificates/M12_N89.json D(12,89)=74/89 |A|=74 pairs=2775 prefixes=78 branches=1 packings=0 weighted=2
+OK problem1206/certificates/M12_N98.json D(12,98)=81/98 |A|=81 pairs=3321 prefixes=87 branches=6 packings=0 weighted=7
+
+real	0m1.594s
+user	0m1.348s
+sys	0m0.139s
+$ python3 -B -O problem1206/checker.py --M 12 --N 256 --plateaus problem1206/certificates/plateaus.json
+OK problem1206/certificates/plateaus.json M=12 N=12..256 endpoints=245 plateaus=31
+
+real	0m2.069s
+user	0m1.733s
+sys	0m0.142s
+Completed all 35 certificates and all 245 endpoints. Exit status 0. No timeouts.

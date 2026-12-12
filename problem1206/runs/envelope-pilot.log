@@ -1,0 +1,111 @@
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for n in 12 32 34 39 53 55 60 69 84 109 113 240; do
+  time timeout 120 python3 problem1206/solver.py --output problem1206/.scratch/envelope --start "$n" "$n"
+  echo status=$?
+done
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+M=12 N=12 edges=1 optimum=11/12 next=1 bytes=129 seconds=0.000370
+completed=1 seconds=0.000392
+
+real	0m0.060s
+user	0m0.039s
+sys	0m0.008s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+M=32 N=32 edges=5 optimum=29/32 next=15/16 bytes=524 seconds=0.000987
+completed=1 seconds=0.001020
+
+real	0m0.046s
+user	0m0.032s
+sys	0m0.014s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+M=34 N=34 edges=7 optimum=15/17 next=31/34 bytes=1299 seconds=0.001419
+completed=1 seconds=0.001458
+
+real	0m0.049s
+user	0m0.039s
+sys	0m0.007s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+M=39 N=39 edges=9 optimum=34/39 next=35/39 bytes=1742 seconds=0.001311
+completed=1 seconds=0.001336
+
+real	0m0.042s
+user	0m0.026s
+sys	0m0.014s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+M=53 N=53 edges=14 optimum=46/53 next=47/53 bytes=4836 seconds=0.002121
+completed=1 seconds=0.002146
+
+real	0m0.042s
+user	0m0.019s
+sys	0m0.016s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+M=55 N=55 edges=16 optimum=47/55 next=48/55 bytes=10956 seconds=0.003115
+completed=1 seconds=0.003150
+
+real	0m0.054s
+user	0m0.046s
+sys	0m0.007s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+M=60 N=60 edges=19 optimum=17/20 next=13/15 bytes=13949 seconds=0.003799
+completed=1 seconds=0.003833
+
+real	0m0.046s
+user	0m0.043s
+sys	0m0.000s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=58/69 testing=59/69
+M=69 N=69 edges=24 optimum=58/69 next=59/69 bytes=1070 seconds=0.520877
+completed=1 seconds=0.520981
+
+real	0m0.714s
+user	0m0.534s
+sys	0m0.107s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=5/6 testing=71/84
+M=84 N=84 edges=34 optimum=5/6 next=71/84 bytes=1291 seconds=0.570304
+completed=1 seconds=0.570339
+
+real	0m1.134s
+user	0m0.740s
+sys	0m0.071s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=90/109 testing=91/109
+M=109 N=109 edges=54 optimum=90/109 next=91/109 bytes=3273 seconds=0.814513
+completed=1 seconds=0.814569
+
+real	0m1.006s
+user	0m0.615s
+sys	0m0.080s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=93/113 testing=94/113
+M=113 N=113 edges=58 optimum=93/113 next=94/113 bytes=7105 seconds=0.667245
+completed=1 seconds=0.667311
+
+real	0m1.284s
+user	0m0.931s
+sys	0m0.071s
+status=0
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=13/16 testing=49/60
+M=240 N=240 edges=189 optimum=13/16 next=49/60 bytes=351446 seconds=8.590678
+completed=1 seconds=8.592723
+
+real	0m8.775s
+user	0m7.090s
+sys	0m0.744s
+status=0

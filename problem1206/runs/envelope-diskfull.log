@@ -1,0 +1,75 @@
+[Initial attempt. Last line cut off on disk exhaustion.]
+Python 3.12.16, numpy 2.3.5, scipy 1.17.0, threads=1 seed=0
+M=12 N=12 edges=1 optimum=11/12 next=1 bytes=129 seconds=0.000508
+M=32 N=32 edges=5 optimum=29/32 next=15/16 bytes=524 seconds=0.000698
+M=34 N=34 edges=7 optimum=15/17 next=31/34 bytes=1299 seconds=0.000849
+M=39 N=39 edges=9 optimum=34/39 next=35/39 bytes=1742 seconds=0.001205
+M=53 N=53 edges=14 optimum=46/53 next=47/53 bytes=4836 seconds=0.003054
+M=55 N=55 edges=16 optimum=47/55 next=48/55 bytes=10956 seconds=0.003973
+M=60 N=60 edges=19 optimum=17/20 next=13/15 bytes=13949 seconds=0.004605
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=58/69 testing=59/69
+M=69 N=69 edges=24 optimum=58/69 next=59/69 bytes=1070 seconds=0.049527
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=5/6 testing=71/84
+M=84 N=84 edges=34 optimum=5/6 next=71/84 bytes=1291 seconds=0.026453
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=90/109 testing=91/109
+M=109 N=109 edges=54 optimum=90/109 next=91/109 bytes=3273 seconds=0.087532
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=93/113 testing=94/113
+M=113 N=113 edges=58 optimum=93/113 next=94/113 bytes=7105 seconds=0.144311
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=172/209 testing=173/209
+M=209 N=209 edges=150 optimum=172/209 next=173/209 bytes=27777 seconds=1.572230
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=86/105 testing=173/210
+M=210 N=210 edges=152 optimum=86/105 next=173/210 bytes=62290 seconds=2.793319
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=183/224 testing=23/28
+M=224 N=224 edges=167 optimum=183/224 next=23/28 bytes=248827 seconds=4.914737
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=31/38 testing=187/228
+M=228 N=228 edges=175 optimum=31/38 next=187/228 bytes=136359 seconds=4.324364
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=190/233 testing=191/233
+M=233 N=233 edges=178 optimum=190/233 next=191/233 bytes=161495 seconds=5.916368
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=97/119 testing=195/238
+M=238 N=238 edges=183 optimum=97/119 next=195/238 bytes=179179 seconds=6.850580
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=13/16 testing=49/60
+M=240 N=240 edges=189 optimum=13/16 next=49/60 bytes=351446 seconds=8.690945
+extra endpoint 256 size=208 target=13/16 seconds=1.2996
+extra endpoint 255 size=208 target=13/16 seconds=2.4534
+extra endpoint 232 size=190 target=31/38 seconds=2.4598
+extra endpoint 223 size=183 target=86/105 seconds=1.1851
+extra endpoint 221 size=182 target=86/105 seconds=0.6466
+extra endpoint 215 size=177 target=86/105 seconds=0.7720
+extra endpoint 197 size=163 target=93/113 seconds=0.5555
+extra endpoint 192 size=159 target=93/113 seconds=0.3317
+extra endpoint 180 size=149 target=93/113 seconds=0.2627
+extra endpoint 175 size=145 target=93/113 seconds=0.3322
+extra endpoint 141 size=117 target=93/113 seconds=0.1539
+extra endpoint 129 size=107 target=93/113 seconds=0.0410
+extra endpoint 124 size=103 target=93/113 seconds=0.0483
+extra endpoint 118 size=98 target=93/113 seconds=0.0171
+extra endpoint 112 size=93 target=90/109 seconds=0.0640
+extra endpoint 108 size=90 target=5/6 seconds=0.0407
+extra endpoint 95 size=80 target=5/6 seconds=0.0362
+extra endpoint 89 size=75 target=5/6 seconds=0.0135
+extra endpoint 81 size=69 target=58/69 seconds=0.0185
+extra endpoint 66 size=57 target=17/20 seconds=0.0022
+extra endpoint 54 size=47 target=46/53 seconds=0.0020
+extra endpoint 38 size=34 target=15/17 seconds=0.0016
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "$REPO/problem1206/envelope.py", line 77, in <module>
+    generate(args.out, args.last)
+  File "$REPO/problem1206/envelope.py", line 65, in generate
+    (dest / "extra.json").write_text(json.dumps(extra, separators=(",", ":")) + "\n")
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=n

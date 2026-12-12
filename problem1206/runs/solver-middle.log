@@ -1,0 +1,22 @@
+Final run, log end UTC 2026-12-12T12:33:38.350701+00:00
+Working directory problem1206/
+$ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -u solver_plateaus.py --limit 206 --manifest .scratch/solver-middle.json --output .scratch/solver-mid-build
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+intervals=5 seconds=0.003820
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=45/56 testing=131/163
+M=12 N=167 edges=102 optimum=45/56 next=131/163 bytes=77286 seconds=1.819012
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=143/178 testing=94/117
+M=12 N=178 edges=114 optimum=143/178 next=94/117 bytes=109259 seconds=2.686016
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=85/106 testing=81/101
+M=12 N=179 edges=115 optimum=85/106 next=81/101 bytes=165864 seconds=4.880567
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=97/121 testing=93/116
+M=12 N=180 edges=118 optimum=97/121 next=93/116 bytes=138376 seconds=3.174853
+numpy=2.3.5 scipy=1.17.0 threads=1 seed=0
+candidate=165/206 testing=161/201
+M=12 N=206 edges=146 optimum=165/206 next=161/201 bytes=245707 seconds=4.841205
+completed intervals=5 seconds=17.427251
