@@ -66,6 +66,30 @@ require replacing it. This argument need not preserve an arbitrary
 fixed profile. It suffices that a globally minimal counterexample, if
 one exists, occurs somewhere in the search.
 
+### Scope of the Lean check
+
+[Minimum.lean](minimality/Minimum.lean) checks two steps in the
+namespace **Erdos272.Minimality.IsArithInterSet**. The first,
+**exists_minimum_size_sum**, produces a minimizing family at the
+given cardinality and preserves an arbitrary prescribed subfamily.
+The second, **mem_of_minimum_size_sum**, proves the replacement
+argument above under the explicit hypothesis that the proposed subset
+meets every other member in a nonempty AP. The observation about the
+intersection of two APs supplies that hypothesis in the written proof.
+The rank estimates and exhaustive search remain external to Lean.
+
+From this directory, with the pinned Lake dependencies prepared, run
+
+~~~sh
+python3 -OB minimality/check_minimum.py
+~~~
+
+The script checks the extracted predicate against the pinned source,
+compiles the standalone module and runs [an importing
+audit](minimality/AuditMinimum.lean). Lean 4.33.1 reported only
+**propext**, **Classical.choice** and **Quot.sound** for the predicate
+and both lemmas. This is a separate check outside the default build.
+
 ## Rank and traces
 
 Call a covered $Q$ good if its required traces all occur, each as the
