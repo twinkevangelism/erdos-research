@@ -3,12 +3,14 @@
 Start with [research status](RESEARCH.md), [Windows onboarding](WINDOWS.md) and
 the [proof and search standards](AGENTS.md). Use the Git remote named
 `private-research` for collaboration. On the original Linux checkout, `origin`
-is the existing #137 archive remote.
+is the existing #137 archive remote. **The shared repository is public.**
+The name `private-research` is a historical Git alias. Check the destination
+before pushing and keep unpublished research in an appropriately private checkout.
 
 ## One issue and branch per task
 
 1. Record the problem number, exact statement, scope, task owner and intended
-   output in an issue in the private repository. Claim a distinct task before
+   output in an issue in the shared repository. Claim a distinct task before
    launching Codex. Two people can work on the same problem by agreeing on
    separate changes, such as a search implementation and an independent checker.
 2. Start from the current shared `main` and name the branch after the task.
@@ -27,7 +29,7 @@ is the existing #137 archive remote.
 
 3. Commit explicitly selected files. Push your task branch to `private-research`
    after reviewing its diff, then open a draft pull request against `main` in the
-   private repository. In the commands below replace `OWNER/REPO` with the
+   shared repository. In the commands below replace `OWNER/REPO` with the
    approved destination.
 
    ```bash
@@ -49,15 +51,7 @@ is the existing #137 archive remote.
    `private-research/main` after fetching. Coordinate edits to common files or
    dependency pins in the issue.
 
-## First publication
-
-The initial delivery consists of the local `collaboration` branch. The repository
-owner approves the destination and upload before creating or publishing it. Use a
-new standalone private repository, verify its `PRIVATE` visibility, and add its
-URL as `private-research`. Publish just `collaboration:main` and verify the
-remote branch points to the reviewed local commit. Then invite the collaborator
-and have them accept using their own GitHub account. Keep the existing
-archive remotes for the original projects.
+## Publication checks
 
 Check the staged files and reachable history for credentials, private identifiers
 beyond the intended Git author metadata, and unrelated files before publication.

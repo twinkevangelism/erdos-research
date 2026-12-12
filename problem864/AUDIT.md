@@ -1,5 +1,11 @@
 # Lean verification
 
+The [combined audit](../INTEGRATION.md#lean-coverage) checks 154 named
+declarations across six problems, including all 20 for #864.
+The project-log command below checks all 154 reports.
+
+## Original draft verification
+
 **The full project build and axiom audit passed.** An independent run
 using Lean 4.33.1 completed 8,995 jobs, including the upstream problem
 statement and [Reflection.lean](Reflection.lean). The separate run of

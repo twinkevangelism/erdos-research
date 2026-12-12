@@ -1,6 +1,13 @@
 # Lean scope and verification
 
-The archived build covers [Graph.lean](Graph.lean) and [Structural.lean](Structural.lean).
+The [combined audit](../INTEGRATION.md#lean-coverage) checks 154 named
+declarations across six problems. The 19 for #272 come from
+[Graph.lean](Graph.lean) and [Structural.lean](Structural.lean).
+`bash verify.sh` also runs the [four standalone checks](deletion/DELETION.md#lean-check-and-its-scope)
+for the complement construction and conditional counting argument.
+
+## Original draft verification
+
 The base commit is `099e6a40bb820ece1d9f9a7479789a630da315cb`.
 The committed toolchain and manifest are unchanged.
 

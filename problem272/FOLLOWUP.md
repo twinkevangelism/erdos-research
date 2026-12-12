@@ -21,7 +21,7 @@ At n = 15, a family with no common point and 107 or more members would have to c
 
 ## How to review
 
-1. Read [the all-order proof](deletion/DELETION.md). The last section gives one command sequence for the primary and independent calculations. The large-order argument starts at 5,000. The finite computations cover every smaller order required by the proof.
+1. Read [the all-order proof](deletion/DELETION.md). The [replay instructions](deletion/DELETION.md#replay-and-limitations) give one command sequence for the primary and independent calculations. The large-order argument starts at 5,000. The finite computations cover every smaller order required by the proof.
 2. Read [the order-15 argument](order15/README.md). Run `python3 -B order15/verify.py` from this folder to check the construction, recompute the fixed-centre bound and replay the exclusion trees. Adding `--regenerate` also compares a fresh search with all recorded streams. Both the replay and regeneration passed.
 3. See [the Lean verification instructions](deletion/DELETION.md#lean-check-and-its-scope). A separate [interval argument](INTERVAL.md) treats the case where, for some x, the sets avoiding x have a common point and their pairwise intersections are intervals. It is not required for either computation.
 4. See [the search plan](EXTENSION_PLAN.md) and [the source notes for the earlier work](https://github.com/twinkevangelism/erdos-research/blob/3f320070842a3b290c5d5586a4c9316aef009763/problem272/SOURCES.md). The problem is [Erdős #272](https://www.erdosproblems.com/272). [Yang](https://arxiv.org/abs/2607.23004) treats the common-point maximum. [Albayrak](https://zenodo.org/records/24780738) asks the stronger question for families with no common point.

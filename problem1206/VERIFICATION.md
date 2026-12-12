@@ -1,5 +1,11 @@
 # Verification record · 12 December 2026
 
+The [combined audit](../INTEGRATION.md#lean-coverage) checks 154 named
+declarations across six problems, including 23 for #1206. The separate
+module audit still covers 67 constants, including those 23.
+
+## Original draft verification
+
 **The full repository build and axiom audit passed.** An independent
 reviewer applied the #1206 changes to base
 `099e6a40bb820ece1d9f9a7479789a630da315cb` with the pinned dependencies.

@@ -97,8 +97,10 @@ $t(n)=\omega(G_n)$, and an exclusion of a $k$-clique bounds all sizes
 by $k-1$. At 13 there are 8,191 vertices and 11,707,547 undirected edges.
 
 [Graph.lean](Graph.lean) and [Structural.lean](Structural.lean)
-formalize reductions. The full build and [axiom audit](LEAN.md)
-passed for all 19 new declarations. **No numerical bound here is claimed as a Lean theorem.**
+formalize reductions. The [root audit](LEAN.md) checks 19 declarations.
+A [separate Lean audit](deletion/DELETION.md#lean-check-and-its-scope)
+verifies the complement construction for every $n\ge3$ and a conditional
+counting result. The finite upper bounds rely on computation.
 
 ## Reproduce
 
@@ -118,14 +120,28 @@ raw contents use `JOBS=4 bash problem272/regenerate.sh`. See
 runtimes, unsuccessful attempts and the trust boundary. [SEARCH.md](SEARCH.md)
 has the independent unrestricted regeneration commands.
 
+For the two 15-point certificates, the quick checks verify the file
+digests and finite prerequisites. Remove `--quick` from both commands
+to compile the C++20 checkers and replay the exclusion trees.
+
+```sh
+python3 -OB problem272/order15/verify.py --quick
+python3 -OB problem272/residual/verify.py --quick
+```
+
 ## Remaining obstacle
 
-The proof for empty total intersection still requires a finite exclusion
-for each order with a covered progression. At 15 the analogous target is
-107. The same diagonal check gives 1,712 possible first members at 15,
+On 15 points the complement construction gives 106 members without a
+common point. Two further searches show that a family of 107 without a
+common point must have [all members of size at most nine](order15/README.md)
+and [no member containing a nine-term AP](residual/README.md).
+The [remaining cases](FRONTIER.md) are open.
+
+The original diagonal check counts 1,712 possible first members at 15,
 or 876 after reflection. At 16 there are 3,839 before reflection and
 1,928 after. Run `python3 -OB problem272/next_roots.py` for the
-[partition counts](evidence/next.log). No root at either order was searched. The short-row argument does not control
+[partition counts](evidence/next.log). This script only counts roots.
+The short-row argument does not control
 the extra diagonal and off-diagonal terms once long progressions occur.
 In particular it cannot be used to infer a sharp bound for every $n$.
 For unrestricted order 16 the starred formula supplies 124 as a lower

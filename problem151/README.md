@@ -4,7 +4,7 @@
 
 [Integrated corrections and replay](../INTEGRATION.md) · Research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). **Written proofs cover every order through 52, orders 55–60, and order 66. Independent human review of these combined arguments is pending.**
 
-[Original problem](https://www.erdosproblems.com/151) · [Tracking issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) · [Draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8) · [Reproduce](VERIFICATION.md) · [Campaign index](order50/README.md)
+[Original problem](https://www.erdosproblems.com/151) · [Tracking issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) · [PR #8](https://github.com/twinkevangelism/erdos-research/pull/8) · [Reproduce](VERIFICATION.md) · [Campaign index](order50/README.md)
 
 ## Statement and conventions
 

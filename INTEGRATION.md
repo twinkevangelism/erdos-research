@@ -51,6 +51,13 @@ Expect 260 profiles at 53 and three at 54 after the pair budget. The #272 runs c
 
 ## Integration results
 
-On 2026-12-12, the pinned Lean 4.33.1 build completed 9,008 jobs. Two runs of the importing audit produced identical stdout. All 154 named reports passed, as did the focused 46 + 21 module checks, four standalone checks, 31 regression tests and 17 worker scenarios. Lake reported the seven inherited open-statement warnings and a pre-existing local edit to the dependency's `AGENTS.md`. The toolchain and manifest are unchanged.
+On 2026-12-12, the pinned Lean 4.33.1 build completed 9,008 jobs. Two runs of the importing audit produced identical stdout. All 154 named reports passed, as did the focused 46 + 21 module checks, four standalone checks, 35 regression tests and 17 worker scenarios. Lake reported the seven inherited open-statement warnings and a pre-existing local edit to the dependency's `AGENTS.md`. The toolchain and manifest are unchanged.
 
 The #151 controls reproduced 300 graphs, 889 cliques, 1,810 caps and the profile counts above. The #864 and #1206 replay scripts passed. The original #272 exclusions were replayed at the reviewed draft heads. At the updated draft 15 head, the second 15-point search reproduced all 4,086,160 decompressed certificate bytes in 4,045,768 calls (GCC 14.2.0, `-std=c++20 -O3 -march=native`, one thread, deterministic reverse ordering, no cutoff, 469.912 seconds). The independent Python score check covered 4,106,771 sets in place of the PowerShell test. The JavaScript rank check is sampled. No new external Palomar build or human review is claimed here.
+
+The final review added checks for duplicate projection profiles, incomplete
+archive coverage and invalid free-set witnesses. The [calibration replay](problem151/RESULTS.md#calibration)
+recomputed all 1,099 free numbers by direct subset enumeration. Z3 agreed on
+all 5,405 threshold decisions. The [#963 checks](problem963/README.md#reproduce-the-exact-result)
+verified all 134,596 six-subsets of the size-24 witness and reproduced both
+archived exclusions at size 25. Use `--full` for those two searches.

@@ -40,21 +40,20 @@ factor 60
 
 ## Sign in and clone
 
-Accept the private repository invitation in GitHub using your own account.
+Cloning this public repository requires no sign-in. For contributions, use your own GitHub account.
 Run `gh auth login --hostname github.com --git-protocol https --web` and
 complete the browser prompt. Then run `gh auth setup-git` and
 `gh auth status`. Sign in to Codex with your own account when it prompts.
 Set a Git author name and email if they are missing. A GitHub-provided
 noreply address is fine. [GitHub CLI sign-in](https://cli.github.com/manual/gh_auth_login)
 
-The owner will provide the repository URL after publication. Substitute it for
-`OWNER/REPO` below. Run the clone and Lean commands in the environment you
+Run the clone and Lean commands in the environment you
 selected for Lean work.
 
 ```bash
 mkdir -p ~/projects
 cd ~/projects
-git clone --origin private-research https://github.com/OWNER/REPO.git erdos-research
+git clone --origin private-research https://github.com/twinkevangelism/erdos-research.git erdos-research
 cd erdos-research
 git config user.name "Your Name"
 git config user.email "your-address"
@@ -80,6 +79,8 @@ the inherited open conjectures. If you use native Windows, the same three
 `lake` commands run from PowerShell in the native clone with Elan on PATH.
 The Ubuntu shell instructions below apply to reproducing the searches.
 
+On Ubuntu, `bash verify.sh` runs the combined Lean and verifier checks. See [the integration guide](INTEGRATION.md) for the separate certificate replays.
+
 For a #137 computational smoke check, build the generator beside the Python
 checker in the repository root. The generator executable is ignored by Git.
 
@@ -89,7 +90,7 @@ python3 check_erdos137_triples.py
 ```
 
 Expect 199,998 triples checked through endpoint 200,000. For the full #137 run,
-use the commands in the [#137 report](README.md) from the root of your clone.
+use the commands in the [#137 report](problem137/README.md) from the root of your clone.
 For #963, run the following from the root. See the [#963 report](problem963/README.md)
 for the expected output and the longer heuristic sweep.
 

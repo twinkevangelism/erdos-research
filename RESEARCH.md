@@ -1,6 +1,6 @@
 # Erdős research inventory and status
 
-[Combined review and replays](INTEGRATION.md) · #151 research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). The current campaign is tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). Independent review of the written #151 claims is pending.
+[Combined review and replays](INTEGRATION.md) · #151 research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). The current campaign is tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). Independent review of the written #151 claims is pending.
 
 ## Status legend
 
