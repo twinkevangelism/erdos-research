@@ -1,6 +1,7 @@
 import «137»
 import problem963.Parity
 import problem151.FourExtensions
+import problem864.Reflection
 
 /-! Audit the axioms of the proved reduction lemmas from an importing module. -/
 
@@ -29,3 +30,24 @@ import problem151.FourExtensions
 #print axioms Erdos151.six_supports_of_four_extensions
 #print axioms Erdos151.six_supporting_neighbors
 #print axioms Erdos151.order41_degree_eight_six_supports
+
+#print axioms Erdos864.differenceStarts
+#print axioms Erdos864.repeatedEndpoints
+#print axioms Erdos864.repeated_sum_of_distinct_starts
+#print axioms Erdos864.reflection_of_distinct_starts
+#print axioms Erdos864.card_differenceStarts_le_two
+#print axioms Erdos864.differenceStarts_eq_singleton_iff
+#print axioms Erdos864.mem_repeatedEndpoints_of_multiple_starts
+#print axioms Erdos864.endpointWeight
+#print axioms Erdos864.weighted_difference_le_one
+#print axioms Erdos864.sum_on_repeatedEndpoints
+#print axioms Erdos864.sum_endpointWeight
+#print axioms Erdos864.sum_sq_endpointWeight
+#print axioms Erdos864.shiftedWeight
+#print axioms Erdos864.sum_shiftedWeight_mul
+#print axioms Erdos864.shiftedWeight_inner
+#print axioms Erdos864.shiftedWeight_inner_le
+#print axioms Erdos864.sum_sq_shiftedWeight_le
+#print axioms Erdos864.weighted_translate_bound
+#print axioms Erdos864.weighted_interval_bound
+#print axioms Erdos864.weighted_interval_explicit
