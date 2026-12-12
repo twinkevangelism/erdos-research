@@ -1,6 +1,6 @@
 # Erdős research inventory and status
 
-Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). The current campaign is tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). Independent review of the written #151 claims is pending.
+[Combined review and replays](INTEGRATION.md) · #151 research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). The current campaign is tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). Independent review of the written #151 claims is pending.
 
 ## Status legend
 
@@ -17,7 +17,10 @@ Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-researc
 | --- | --- | --- |
 | [#137](problem137/README.md) | ✅ `Erdos137.powerful_triple_iff` proves the criterion for exactly three positive consecutive integers. 🟡 Archived C++20 exclusion through endpoint $2^{64}-1$. Independent trial division checked all 199,998 triples through endpoint 200,000, and a separate calculation checked the full generation count. | 🔴 General lengths, values above the bound and remaining variants. |
 | [#151](problem151/README.md) | ✅ Coupling, triangle-free exterior, mixed-clique exclusions and neighborhood extension. 🟡 Entropy interval, witnesses and finite profile filters. ⬜ Written arguments cover $n\le52$, $55\le n\le60$ and $n=66$. | 🔴 260 profiles at 53 and 3 at 54. Orders 61–65 remain open with $K_5+$ excluded in the $H=13$ branch. Unrestricted conjecture open. |
+| [#272 · Arithmetic intersections](problem272/README.md) | ✅ Clique equivalence and structural lemmas. 🟡 Without a common point, exact maxima 79 at 13 and 92 at 14. At 15, the maximum is 106 when a member has size at least ten. | 🔴 [Remaining 15-point cases](problem272/FRONTIER.md) and the general formula. |
+| [#864 · Weighted differences](problem864/README.md) | ✅ Weighted interval bound and explicit estimate. 🟡 The stability argument extends the core fraction threshold to 0.59977… under [extra hypotheses](problem864/DIFFERENCES.md). | 🔴 The conjectured leading constant in general. |
 | [#963](problem963/README.md) | ✅ `addDissociated_insert_odd` and `no_dissociated_subset_filter_even`. 🟡 Exact finite maximum 24 on $[1,64]$. The witness is $\{1,\ldots,21,24,25,27\}$; no size-32 witness exists in this window. | 🔴 General problem and larger windows. Interrupted heuristic runs remain recorded in [sweep.log](problem963/sweep.log). |
+| [#1206(ii) · Cubic sums](problem1206/README.md) | ✅ Uniform density criterion and $D(12,51)\le44/51$. 🟡 Starting at 12, the first gap occurs at 51. One set achieves $44/51$ versus $34/39$ with separate optimizers. | 🔴 Existence of a set of positive lower density. |
 
 ## #151 results ledger
 
@@ -34,8 +37,8 @@ Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-researc
 
 | Check | Scope and outcome |
 | --- | --- |
-| `lake build` | Lean 4.33.1, 9,001 jobs, exit 0. Inherited open-statement warnings in #137 and #963 remain. |
-| `lake env lean Verify.lean` | 92 distinct declarations, comprising 89 for #151, one for #137 and two for #963. Every dependency is among `propext`, `Classical.choice`, `Quot.sound`. |
+| `lake build` | Lean 4.33.1, 9,008 jobs, exit 0. Inherited open-statement warnings in #137 and #963 remain. |
+| `lake env lean Verify.lean` | 154 distinct declarations across six problems, including 89 for #151. Every dependency is among `propext`, `Classical.choice`, `Quot.sound`. |
 | Separate Palomar audit | Seven declarations, using the pinned upstream project and adapter. See [reproduction](problem151/order50/SOURCES.md). |
 | #151 definition-level controls | 300 graphs, 889 marked cliques, 1,810 caps, 86,176 splits and 784 neighborhood tests at seed 151. |
 | #137 and #963 archive | Independent #137 trial-division and count audits. Fresh #963 C++ parity and exhaustive audits reproduced 24; direct subset-sum checks confirmed all 134,596 witness six-subsets. |

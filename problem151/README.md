@@ -2,7 +2,7 @@
 
 ✅ Structural identities in Lean 4 · 🟡 Computational and analytical progress · ⬜ Written finite-order proofs · 🔴 Unrestricted conjecture open
 
-Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). **Written proofs cover every order through 52, orders 55–60, and order 66. Independent human review of these combined arguments is pending.**
+[Integrated corrections and replay](../INTEGRATION.md) · Research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). **Written proofs cover every order through 52, orders 55–60, and order 66. Independent human review of these combined arguments is pending.**
 
 [Original problem](https://www.erdosproblems.com/151) · [Tracking issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) · [Draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8) · [Reproduce](VERIFICATION.md) · [Campaign index](order50/README.md)
 
@@ -28,7 +28,7 @@ A marked clique's zero fibre $Z$ and the triangle-free exterior $T$ are differen
 | ✅ | Global Coupling Identity. | [Coupling.lean](Coupling.lean), `Erdos151.global_coupling` and `zeroFibre_coupling`. One hitting cost uses each shared zero once. |
 | ✅ | Triangle-Free Exterior Reduction and Mixed-Clique Exclusions. | [Exterior.lean](Exterior.lean), `triangle_free_exterior`, `canonical_exterior` and `CoversTriangles.split`. The core contains every triangle vertex. |
 | ✅ | Exterior Neighborhood Extension Theorem. | [Neighborhood.lean](Neighborhood.lean), `CoversTriangles.neighborhood_gain`, `high_degree_gain`, `neighborhood_exclusion`. Exclusion requires a score strictly above the obstruction cap. |
-| ✅ | Structural, deletion, incidence and arithmetic reductions. | [Exact declaration inventory](../Verify.lean). **92 repository-wide audits, including 89 for #151**; pinned build of 9,001 jobs. |
+| ✅ | Structural, deletion, incidence and arithmetic reductions. | [Exact declaration inventory](../Verify.lean). **154 repository-wide audits, including 89 for #151**; pinned build of 9,008 jobs. |
 | 🟡 | $M(Q)\ge(c_*-o(1))q\log_2q$, with $c_*\in(1.232377608938216418,1.232377608938216419)$. | [Proof](order50/RIGIDITY.md) · [Exact rational certificate](order50/entropy_interval.py). [AnalyticInputs.lean](AnalyticInputs.lean) proves conditional aggregation and threshold conversion. |
 | 🟡 | Shearer dichotomy for the exterior. | [Degree bounds and hypotheses](order50/HARDENING.md). The classical independence and Ramsey estimates remain external inputs. |
 | 🟡 | $\Theta(q\log q)$ rigidity constructions and the single-neighborhood dense-exterior obstruction. | [Constructions](order50/RIGIDITY.md) · [Neighborhood limitation](order50/NEIGHBOR.md). General constructions are written proofs. These expose barriers to the methods and do not refute #151. |
@@ -83,7 +83,7 @@ The [verification guide](VERIFICATION.md) records expected counts, warning prove
 
 ## Earlier order-41 package
 
-The [manuscript](../papers/151/order41.tex), [review brief](../papers/151/REVIEW.md), [audit](AUDIT.md) and [reproduction instructions](../papers/151/REPRODUCE.md) preserve the original 92-profile proof and certificates. Its **92 incidence profiles** are a historical search domain, distinct from the current **92 Lean declaration audits**.
+The [manuscript](../papers/151/order41.tex), [review brief](../papers/151/REVIEW.md), [audit](AUDIT.md) and [reproduction instructions](../papers/151/REPRODUCE.md) preserve the original 92-profile proof and certificates. Its **92 incidence profiles** are a historical search domain, distinct from the current **154 Lean declaration audits**.
 
 | Historical component | Record |
 | --- | --- |

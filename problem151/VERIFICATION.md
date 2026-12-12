@@ -1,14 +1,12 @@
 # Verification and reproduction
 
-This guide describes research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513) and the documentation replay on 2026-12-12. All commands run from the repository root unless specified otherwise. Follow [AGENTS.md](../AGENTS.md) for proof and search requirements.
+The [combined verification guide](../INTEGRATION.md) covers all six problems. This page describes the #151 checks. Run commands from the repository root and follow [AGENTS.md](../AGENTS.md).
 
 ## Setup
 
-Install Git, Python 3 and Elan. The recorded Python runs use 3.13.5. Use the campaign branch to include the current proofs and ledgers.
+Install Git, Python 3 and Elan. The recorded Python runs use 3.13.5. Use the checkout containing this guide.
 
 ```sh
-git clone --origin private-research --branch research/151-order50 https://github.com/twinkevangelism/erdos-research.git
-cd erdos-research
 lake exe cache get
 ```
 
@@ -23,12 +21,12 @@ lake env lean Verify.lean
 
 | Check | Expected outcome |
 | --- | --- |
-| Root build | Exit 0, 9,001 build jobs on the pinned configuration. |
-| Root axiom audit | Exit 0, 92 distinct reports, with no extra axioms or `sorryAx`. |
+| Root build | Exit 0, 9,008 build jobs on the pinned configuration. |
+| Root axiom audit | Exit 0, 154 distinct reports, with no extra axioms or `sorryAx`. |
 | Allowed dependencies | Any subset of `propext`, `Classical.choice`, `Quot.sound`. |
 | New theorem code | No `sorry`, `admit`, custom axioms, `unsafe`, `native_decide` or compiler-trusting shortcuts. |
 
-The [importing audit module](../Verify.lean) checks **89 declarations in `Erdos151`, one in `Erdos137` and two in `Erdos963`**. Its imports include the current modules directly or transitively. In particular it audits `global_coupling`, `zeroFibre_coupling`, `triangle_free_exterior`, `canonical_exterior`, `CoversTriangles.split`, `CoversTriangles.neighborhood_gain`, `high_degree_gain` and `neighborhood_exclusion`.
+The [importing audit module](../Verify.lean) checks **89 declarations in `Erdos151`, 65 across five other namespaces**. Its imports include the current modules directly or transitively. In particular it audits `global_coupling`, `zeroFibre_coupling`, `triangle_free_exterior`, `canonical_exterior`, `CoversTriangles.split`, `CoversTriangles.neighborhood_gain`, `high_degree_gain` and `neighborhood_exclusion`.
 
 The root build is **not warning-free**. It replays seven inherited open-statement placeholder warnings in `137.lean` (lines 37, 140, 152) and `problem963/Parity.lean` (lines 67, 81, 106, 190). Those declarations are outside the audited proved results. In the recorded local checkout Lake also reports a pre-existing `AGENTS.md` change in its Formal Conjectures dependency. A clean dependency checkout need not show that warning. These facts are preserved under the instruction to retain upstream placeholders. The audit of each claimed theorem establishes the proof dependency boundary.
 
@@ -83,7 +81,7 @@ The saved compatible ledgers contain initial edge windows, not fully realized gr
 
 ## External Palomar proof
 
-The seven external declaration checks are separate from the 92 root checks. Use a dedicated checkout at the exact pinned revision.
+The seven external declaration checks are separate from the 154 root checks. Use a dedicated checkout at the exact pinned revision.
 
 ```sh
 git clone https://github.com/SanskarX10/palomar-erdos151.git .scratch/palomar
@@ -97,7 +95,7 @@ The script checks the upstream pin, reproduces the witnesses, builds the upstrea
 
 Use [papers/151/REPRODUCE.md](../papers/151/REPRODUCE.md) and [verify_order41.sh](verify_order41.sh) for the preserved 92-profile package. This is a separate historical certificate domain. It must not be confused with the count of axiom-audited declarations.
 
-## Documentation replay on 2026-12-12
+## Historical fbee513 documentation replay on 2026-12-12
 
 The root build and root axiom audit both exited 0. Parsing the audit output confirmed 92 unique names in exactly the order requested by `Verify.lean`, with no dependencies outside the allowed set. All computational commands in the deterministic-controls and current-profile sections above completed within their individual 60-second limits and reproduced the listed counts. The separate external Palomar build was not repeated during this documentation pass; its seven-check result is the recorded checkpoint verification.
 

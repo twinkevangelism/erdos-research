@@ -1,12 +1,12 @@
 # Erdős Research
 
-Mathematical arguments, Lean 4 proofs and reproducible computation for Erdős problems #137, #151 and #963.
+Mathematical arguments, Lean 4 proofs and reproducible computation for Erdős #137, #151, #272, #864, #963 and #1206(ii) in number theory and combinatorics.
 
-![Lean](https://img.shields.io/badge/Lean-4.33.1-334155) ![Axiom audit](https://img.shields.io/badge/Audited_declarations-92-22863a) ![Conjectures](https://img.shields.io/badge/Unrestricted_conjectures-open-b31d28)
+![Lean](https://img.shields.io/badge/Lean-4.33.1-334155) ![Axiom audit](https://img.shields.io/badge/Audited_declarations-154-22863a) ![Conjectures](https://img.shields.io/badge/Unrestricted_conjectures-open-b31d28)
 
-[Research inventory](RESEARCH.md) · [#151 results](problem151/README.md) · [Verification](problem151/VERIFICATION.md) · [Issues](https://github.com/twinkevangelism/erdos-research/issues) · [Collaboration](COLLABORATION.md)
+[Research inventory](RESEARCH.md) · [#151 results](problem151/README.md) · [Verification](INTEGRATION.md#lean-coverage) · [Issues](https://github.com/twinkevangelism/erdos-research/issues) · [Collaboration](COLLABORATION.md)
 
-This ledger describes research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513) on [`research/151-order50`](https://github.com/twinkevangelism/erdos-research/tree/research/151-order50), under review in [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). All three unrestricted problems remain open in this project.
+This integration includes [pollendreams’ seven contributions](INTEGRATION.md) and the #151 campaign. The results below have different verification scopes. All six general questions remain open in this project.
 
 ## Status legend
 
@@ -25,7 +25,10 @@ Status applies to each stated result. A formal reduction can coexist with an ope
 | --- | --- | --- | --- |
 | [#137 · Powerful products](problem137/README.md) | Criterion for products of exactly three consecutive positive integers. | Exhaustive exclusion for triples with largest member at most $2^{64}-1$, with independent checks. | 🔴 General lengths and values outside the search. |
 | [#151 · Clique transversals](problem151/README.md) | Global coupling, triangle-free exterior and mixed-clique exclusions, neighborhood extension and structural reductions. | Certified entropy coefficient, Ramsey witnesses and deterministic profile exclusions. ⬜ Written proofs cover $n\le52$, $55\le n\le60$ and $n=66$. | 🔴 Orders 53–54, 61–65 and the unrestricted conjecture. |
+| [#272 · Arithmetic intersections](problem272/README.md) | Clique equivalence and structural lemmas. | Without a common point, exact maxima 79 at 13 and 92 at 14. At 15, the maximum is 106 when a member has size at least ten. | 🔴 [Remaining 15-point cases](problem272/FRONTIER.md) and the general formula. |
+| [#864 · Weighted differences](problem864/README.md) | Weighted interval bound and explicit estimate. | The stability argument extends the core fraction threshold to 0.59977… under [extra hypotheses](problem864/DIFFERENCES.md). | 🔴 The conjectured leading constant in general. |
 | [#963 · Dissociated subsets](problem963/README.md) | Parity reductions for dissociated sets. | Exact finite maximum 24 on $[1,64]$, with an independent exhaustive audit. | 🔴 General problem and larger windows. |
+| [#1206(ii) · Cubic sums](problem1206/README.md) | Uniform density criterion and $D(12,51)\le44/51$. | Starting at 12, the first gap occurs at 51. One set achieves $44/51$ versus $34/39$ with separate optimizers. | 🔴 Existence of a set of positive lower density. |
 
 ## Erdős #151 results ledger
 
@@ -40,21 +43,18 @@ Status applies to each stated result. A formal reduction can coexist with an ope
 | ⬜ | Orders 55–60 using the 60-vertex Ramsey witness, and order 66 using the generalized Palomar star-and-square argument. | [Witness and interval](problem151/order50/FRONTIER.md) · [Recurrence](problem151/order50/RECURRENCE.md) |
 | 🔴 | Order 54 has **3** remaining profiles, order 53 has **260**. Orders 61–65 remain open with $K_5$ and larger obstructions excluded in the $H=13$ branch. | [Current frontier](problem151/README.md#remaining-frontier) |
 
-The root audit checks **92 declarations across the repository, including 89 for #151**. The pinned build completes 9,001 jobs. Analytical inputs and finite-order written arguments have the verification boundaries recorded on the [#151 page](problem151/README.md).
+The root audit checks **154 declarations across the repository, including 89 for #151**. The pinned build completes 9,008 jobs. Analytical inputs and finite-order written arguments have the verification boundaries recorded on the [#151 page](problem151/README.md).
 
 ## Reproduce
 
-Install Git and Elan, then run from a checkout of the research branch.
+From this checkout, use Bash, Git, Python 3.11+, a C++20 compiler and Elan.
 
 ```sh
-git clone --origin private-research --branch research/151-order50 https://github.com/twinkevangelism/erdos-research.git
-cd erdos-research
 lake exe cache get
-lake build
-lake env lean Verify.lean
+bash verify.sh
 ```
 
-The [toolchain](lean-toolchain) and [dependencies](lake-manifest.json) are pinned. Both verification commands exit successfully. The build reports inherited placeholder warnings in #137 and #963. The 92 audited declarations have no `sorryAx` dependencies. See the [verification guide](problem151/VERIFICATION.md) for expected output, computational commands and the separate seven-check Palomar audit. See [WINDOWS.md](WINDOWS.md) for platform setup.
+The [toolchain](lean-toolchain) and [dependencies](lake-manifest.json) are pinned. [The verification script](verify.sh) builds the project, checks the [named inventory](problem151/root_axioms.txt), runs the separate module audits and tests verifier failures. [Certificate replay commands](INTEGRATION.md#replay) are separate. The build reports inherited placeholder warnings in #137 and #963. The 154 audited declarations have no `sorryAx` dependencies. See the [verification guide](problem151/VERIFICATION.md) for expected output, computational commands and the separate seven-check Palomar audit. See [WINDOWS.md](WINDOWS.md) for platform setup.
 
 ## Repository guide
 
@@ -64,6 +64,7 @@ The [toolchain](lean-toolchain) and [dependencies](lake-manifest.json) are pinne
 | [problem137/](problem137/) | Powerful-product criterion, search report and checks. |
 | [problem151/](problem151/) | Structural theory, finite-order proofs and profile certificates. |
 | [problem963/](problem963/) | Parity reductions, finite search and independent audit. |
+| [problem272/](problem272/) · [problem864/](problem864/) · [problem1206/](problem1206/) | Arithmetic intersections, weighted differences and prefix density. |
 | [Verify.lean](Verify.lean) | Exact theorem names and import-time axiom checks. |
 | [AGENTS.md](AGENTS.md) · [COLLABORATION.md](COLLABORATION.md) | Proof standards, task ownership and independent review. |
 
