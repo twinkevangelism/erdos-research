@@ -1,0 +1,228 @@
+2026-12-12T12:34:01Z
+Working directory is repository root. One Python thread, deterministic, no random seed.
+export PYTHONHASHSEED=0
+Python 3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+Control inputs prepared with (cd problem1206 && python3 solver.py --controls --output .scratch/solver-controls)
+$ python3 -B  -u problem1206/test_checker.py -v --controls problem1206/.scratch/solver-controls
+test_branch_mutations (__main__.CertificateTests.test_branch_mutations) ... ok
+test_external_bounds_and_duplicates (__main__.CertificateTests.test_external_bounds_and_duplicates) ... ok
+test_header_and_witness_mutations (__main__.CertificateTests.test_header_and_witness_mutations) ... ok
+test_packing_mutations (__main__.CertificateTests.test_packing_mutations) ... ok
+test_plateaus (__main__.CertificateTests.test_plateaus) ... ok
+test_positive (__main__.CertificateTests.test_positive) ... ok
+test_weight_mutations (__main__.CertificateTests.test_weight_mutations) ... ok
+test_every_start (__main__.Controls.test_every_start) ... N=1 subsets=2 valid=2 M=1..1 optima=1
+N=2 subsets=4 valid=4 M=1..2 optima=1,1
+N=3 subsets=8 valid=8 M=1..3 optima=1,1,1
+N=4 subsets=16 valid=16 M=1..4 optima=1,1,1,1
+N=5 subsets=32 valid=32 M=1..5 optima=1,1,1,1,1
+N=6 subsets=64 valid=64 M=1..6 optima=1,1,1,1,1,1
+N=7 subsets=128 valid=128 M=1..7 optima=1,1,1,1,1,1,1
+N=8 subsets=256 valid=256 M=1..8 optima=1,1,1,1,1,1,1,1
+N=9 subsets=512 valid=512 M=1..9 optima=1,1,1,1,1,1,1,1,1
+N=10 subsets=1024 valid=1024 M=1..10 optima=1,1,1,1,1,1,1,1,1,1
+N=11 subsets=2048 valid=2048 M=1..11 optima=1,1,1,1,1,1,1,1,1,1,1
+N=12 subsets=4096 valid=3840 M=1..12 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12
+N=13 subsets=8192 valid=7680 M=1..13 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,12/13
+N=14 subsets=16384 valid=15360 M=1..14 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,12/13,13/14
+N=15 subsets=32768 valid=30720 M=1..15 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,12/13,13/14,14/15
+N=16 subsets=65536 valid=57856 M=1..16 optima=8/9,8/9,8/9,8/9,8/9,8/9,8/9,8/9,8/9,9/10,10/11,11/12,12/13,13/14,14/15,15/16
+Matched 136 solver certificates against all 131070 subsets.
+ok
+test_pairs (__main__.Controls.test_pairs) ... ok
+test_separation (__main__.Controls.test_separation) ... N edges minimal_covers_up_to_9 endpoint min_separate simultaneous
+12 1 4 11/12 11/12 11/12
+13 1 4 12/13 11/12 11/12
+14 1 4 13/14 11/12 11/12
+15 1 4 14/15 11/12 11/12
+16 2 10 15/16 11/12 11/12
+17 2 10 16/17 11/12 11/12
+18 2 10 17/18 11/12 11/12
+19 2 10 18/19 11/12 11/12
+20 2 10 19/20 11/12 11/12
+21 2 10 20/21 11/12 11/12
+22 2 10 21/22 11/12 11/12
+23 2 10 22/23 11/12 11/12
+24 3 25 11/12 11/12 11/12
+25 3 25 23/25 11/12 11/12
+26 3 25 12/13 11/12 11/12
+27 4 42 25/27 11/12 11/12
+28 4 42 13/14 11/12 11/12
+29 4 42 27/29 11/12 11/12
+30 4 42 14/15 11/12 11/12
+31 4 42 29/31 11/12 11/12
+32 5 112 29/32 29/32 29/32
+33 5 112 10/11 29/32 29/32
+34 7 303 15/17 15/17 15/17
+35 7 303 31/35 15/17 15/17
+36 8 550 8/9 15/17 15/17
+37 8 550 33/37 15/17 15/17
+38 8 550 17/19 15/17 15/17
+39 9 1455 34/39 34/39 34/39
+40 10 2455 7/8 34/39 34/39
+41 10 2455 36/41 34/39 34/39
+42 10 2455 37/42 34/39 34/39
+43 10 2455 38/43 34/39 34/39
+44 10 2455 39/44 34/39 34/39
+45 10 2455 8/9 34/39 34/39
+46 10 2455 41/46 34/39 34/39
+47 10 2455 42/47 34/39 34/39
+48 12 5957 43/48 34/39 34/39
+49 12 5957 44/49 34/39 34/39
+50 12 5957 9/10 34/39 34/39
+51 13 11268 15/17 34/39 44/51
+52 13 11268 23/26 34/39 44/51
+53 14 18504 46/53 46/53 31/36
+54 15 16504 47/54 46/53 23/27
+55 16 12096 47/55 47/55 23/27
+56 16 12096 6/7 47/55 23/27
+57 16 12096 49/57 47/55 23/27
+58 17 6824 25/29 47/55 23/27
+59 17 6824 51/59 47/55 23/27
+60 19 1016 17/20 17/20 17/20
+61 19 1016 52/61 17/20 17/20
+62 19 1016 53/62 17/20 17/20
+63 19 1016 6/7 17/20 17/20
+64 20 680 55/64 17/20 17/20
+ok
+test_short_gap_argument (__main__.Controls.test_short_gap_argument) ... collision 1729 [(9, 10), (1, 12)]
+collision 4104 [(9, 15), (2, 16)]
+collision 13832 [(18, 20), (2, 24)]
+collision 20683 [(19, 24), (10, 27)]
+collision 32832 [(18, 30), (4, 32)]
+collision 39312 [(15, 33), (2, 34)]
+collision 40033 [(16, 33), (9, 34)]
+collision 46683 [(27, 30), (3, 36)]
+collision 64232 [(26, 36), (17, 39)]
+collision 65728 [(31, 33), (12, 40)]
+collision 110656 [(36, 40), (4, 48)]
+collision 110808 [(27, 45), (6, 48)]
+collision 134379 [(38, 43), (12, 51)]
+M=12 N=31 omitted=[9, 24] witness minimum=11/12
+M=12 N=33 omitted=[9, 24, 32] witness minimum=29/32
+M=12 N=38 omitted=[9, 24, 30, 34] witness minimum=15/17
+M=12 N=50 omitted=[9, 24, 30, 33, 39, 48] witness minimum=34/39
+M=12 N=51 omitted=[9, 24, 30, 33, 39, 48, 51] witness minimum=44/51
+M=51 N=51 omitted=[9, 18, 27, 33, 36, 51] witness minimum=15/17
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.767s
+
+OK
+
+real	0m6.009s
+user	0m5.280s
+sys	0m0.110s
+$ python3 -B -O -u problem1206/test_checker.py -v --controls problem1206/.scratch/solver-controls
+test_branch_mutations (__main__.CertificateTests.test_branch_mutations) ... ok
+test_external_bounds_and_duplicates (__main__.CertificateTests.test_external_bounds_and_duplicates) ... ok
+test_header_and_witness_mutations (__main__.CertificateTests.test_header_and_witness_mutations) ... ok
+test_packing_mutations (__main__.CertificateTests.test_packing_mutations) ... ok
+test_plateaus (__main__.CertificateTests.test_plateaus) ... ok
+test_positive (__main__.CertificateTests.test_positive) ... ok
+test_weight_mutations (__main__.CertificateTests.test_weight_mutations) ... ok
+test_every_start (__main__.Controls.test_every_start) ... N=1 subsets=2 valid=2 M=1..1 optima=1
+N=2 subsets=4 valid=4 M=1..2 optima=1,1
+N=3 subsets=8 valid=8 M=1..3 optima=1,1,1
+N=4 subsets=16 valid=16 M=1..4 optima=1,1,1,1
+N=5 subsets=32 valid=32 M=1..5 optima=1,1,1,1,1
+N=6 subsets=64 valid=64 M=1..6 optima=1,1,1,1,1,1
+N=7 subsets=128 valid=128 M=1..7 optima=1,1,1,1,1,1,1
+N=8 subsets=256 valid=256 M=1..8 optima=1,1,1,1,1,1,1,1
+N=9 subsets=512 valid=512 M=1..9 optima=1,1,1,1,1,1,1,1,1
+N=10 subsets=1024 valid=1024 M=1..10 optima=1,1,1,1,1,1,1,1,1,1
+N=11 subsets=2048 valid=2048 M=1..11 optima=1,1,1,1,1,1,1,1,1,1,1
+N=12 subsets=4096 valid=3840 M=1..12 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12
+N=13 subsets=8192 valid=7680 M=1..13 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,12/13
+N=14 subsets=16384 valid=15360 M=1..14 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,12/13,13/14
+N=15 subsets=32768 valid=30720 M=1..15 optima=11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,11/12,12/13,13/14,14/15
+N=16 subsets=65536 valid=57856 M=1..16 optima=8/9,8/9,8/9,8/9,8/9,8/9,8/9,8/9,8/9,9/10,10/11,11/12,12/13,13/14,14/15,15/16
+Matched 136 solver certificates against all 131070 subsets.
+ok
+test_pairs (__main__.Controls.test_pairs) ... ok
+test_separation (__main__.Controls.test_separation) ... N edges minimal_covers_up_to_9 endpoint min_separate simultaneous
+12 1 4 11/12 11/12 11/12
+13 1 4 12/13 11/12 11/12
+14 1 4 13/14 11/12 11/12
+15 1 4 14/15 11/12 11/12
+16 2 10 15/16 11/12 11/12
+17 2 10 16/17 11/12 11/12
+18 2 10 17/18 11/12 11/12
+19 2 10 18/19 11/12 11/12
+20 2 10 19/20 11/12 11/12
+21 2 10 20/21 11/12 11/12
+22 2 10 21/22 11/12 11/12
+23 2 10 22/23 11/12 11/12
+24 3 25 11/12 11/12 11/12
+25 3 25 23/25 11/12 11/12
+26 3 25 12/13 11/12 11/12
+27 4 42 25/27 11/12 11/12
+28 4 42 13/14 11/12 11/12
+29 4 42 27/29 11/12 11/12
+30 4 42 14/15 11/12 11/12
+31 4 42 29/31 11/12 11/12
+32 5 112 29/32 29/32 29/32
+33 5 112 10/11 29/32 29/32
+34 7 303 15/17 15/17 15/17
+35 7 303 31/35 15/17 15/17
+36 8 550 8/9 15/17 15/17
+37 8 550 33/37 15/17 15/17
+38 8 550 17/19 15/17 15/17
+39 9 1455 34/39 34/39 34/39
+40 10 2455 7/8 34/39 34/39
+41 10 2455 36/41 34/39 34/39
+42 10 2455 37/42 34/39 34/39
+43 10 2455 38/43 34/39 34/39
+44 10 2455 39/44 34/39 34/39
+45 10 2455 8/9 34/39 34/39
+46 10 2455 41/46 34/39 34/39
+47 10 2455 42/47 34/39 34/39
+48 12 5957 43/48 34/39 34/39
+49 12 5957 44/49 34/39 34/39
+50 12 5957 9/10 34/39 34/39
+51 13 11268 15/17 34/39 44/51
+52 13 11268 23/26 34/39 44/51
+53 14 18504 46/53 46/53 31/36
+54 15 16504 47/54 46/53 23/27
+55 16 12096 47/55 47/55 23/27
+56 16 12096 6/7 47/55 23/27
+57 16 12096 49/57 47/55 23/27
+58 17 6824 25/29 47/55 23/27
+59 17 6824 51/59 47/55 23/27
+60 19 1016 17/20 17/20 17/20
+61 19 1016 52/61 17/20 17/20
+62 19 1016 53/62 17/20 17/20
+63 19 1016 6/7 17/20 17/20
+64 20 680 55/64 17/20 17/20
+ok
+test_short_gap_argument (__main__.Controls.test_short_gap_argument) ... collision 1729 [(9, 10), (1, 12)]
+collision 4104 [(9, 15), (2, 16)]
+collision 13832 [(18, 20), (2, 24)]
+collision 20683 [(19, 24), (10, 27)]
+collision 32832 [(18, 30), (4, 32)]
+collision 39312 [(15, 33), (2, 34)]
+collision 40033 [(16, 33), (9, 34)]
+collision 46683 [(27, 30), (3, 36)]
+collision 64232 [(26, 36), (17, 39)]
+collision 65728 [(31, 33), (12, 40)]
+collision 110656 [(36, 40), (4, 48)]
+collision 110808 [(27, 45), (6, 48)]
+collision 134379 [(38, 43), (12, 51)]
+M=12 N=31 omitted=[9, 24] witness minimum=11/12
+M=12 N=33 omitted=[9, 24, 32] witness minimum=29/32
+M=12 N=38 omitted=[9, 24, 30, 34] witness minimum=15/17
+M=12 N=50 omitted=[9, 24, 30, 33, 39, 48] witness minimum=34/39
+M=12 N=51 omitted=[9, 24, 30, 33, 39, 48, 51] witness minimum=44/51
+M=51 N=51 omitted=[9, 18, 27, 33, 36, 51] witness minimum=15/17
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.178s
+
+OK
+
+real	0m7.241s
+user	0m5.689s
+sys	0m0.181s
+Completed both runs. Exit status 0. No timeouts.

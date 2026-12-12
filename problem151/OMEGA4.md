@@ -187,7 +187,7 @@ at order 25, since a graph with β ≤ 6 has maximum degree at most
 six and a vertex can be adjoined to a free six-set outside its
 closed neighborhood. This raises the required coverage of every
 anchor triple in the K₄ incidence count from 12 to 13.
-[Carvalho's proof of R(3,6) = 18](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf)
+[Cariolaro's proof of R(3,6) = 18](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf)
 
 The same triangle argument shows that a 17-vertex graph with β ≤ 5
 has edge-disjoint triangles, and every vertex in a triangle has

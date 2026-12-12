@@ -199,14 +199,43 @@ private:
 };
 
 int main() {
+    // Reference totals from audit.log. The number surviving the pair
+    // filter is checked separately from the number of actual 25-sets.
+    struct Reference {
+        int size;
+        std::uint64_t count;
+        std::uint64_t pairs;
+    };
+    constexpr Reference expected[] = {{14, 0, 0}, {13, 2, 1}, {12, 56, 21}, {11, 2264, 145}};
+    bool mismatch = false;
+    bool witness = false;
     std::cout << std::unitbuf;
     Enumerator evens(5, false);
-    for (int size : {14, 13, 12, 11}) {
+    for (const auto& [size, expected_count, expected_pairs] : expected) {
         const auto count = evens.count(size);
         std::cout << "even size=" << size << " count=" << count
                   << " compatible with odd pairs=" << evens.pairs_allow
                   << " mixed witnesses=" << evens.witnesses << '\n';
+        if (count != expected_count || evens.pairs_allow != expected_pairs) {
+            mismatch = true;
+        }
+        if (evens.witnesses != 0) {
+            witness = true;
+        }
     }
     Enumerator odds(6, true);
-    std::cout << "odd size=15 count=" << odds.count(15) << '\n';
+    const auto odd_count = odds.count(15);
+    std::cout << "odd size=15 count=" << odd_count << '\n';
+
+    // Match parity.cpp's exit codes. This sequential audit has no timeout.
+    if (witness) {
+        std::cout << "final target=25 result=witness\n";
+        return 3;
+    }
+    if (mismatch || odd_count != 0) {
+        std::cout << "final target=25 result=reference_mismatch\n";
+        return 1;
+    }
+    std::cout << "final target=25 result=excluded\n";
+    return 0;
 }

@@ -1,0 +1,11 @@
+Single thread, deterministic
+$ python3 -B -O problem1206/evidence.py --oeis .scratch/b401479.txt
+Python 3.12.16 optimize=1
+rejected absent extra witnesses: missing lower witness at 36
+rejected unfiltered set: repeated pair sum 1729
+rejected boolean root: bad vertex, order or duplicate
+rejected missing upper record: missing lower witness at 240
+rejected wrong endpoint filename: unrecognized record file /tmp/tmpe1f7ycaa/records/M240_N239.json
+b401479.txt sha256=59bdc4f527be645852057bdcf33ecfbfb8739fc0f5a3c970eeebbeab1242fdfa
+All 245 running minima agree with the 300-term b-file restricted to 12..256.
+PASS seconds=2.5040

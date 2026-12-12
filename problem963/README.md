@@ -1,6 +1,6 @@
 # Parity-Split Reduction and Exact Finite Bound for Erdős Problem 963
 
-Formal Lean 4 verification and exhaustive C++20 search establishing that the maximum size of a subset of $\{1, \dots, 64\}$ containing no dissociated $6$-element subset is **$24$** (ruling out any counterexample witness of size $32$ in $[1, 64]$ for [Erdős Problem 963](https://erdosproblems.com)).
+The maximum size of a subset of $[1,64]$ containing no dissociated six-set is **24**. A [direct witness check](check_witness.py) gives the lower bound. Two exhaustive C++20 computations exclude size 25. Lean verifies the parity reduction. The unrestricted [Erdős problem #963](https://www.erdosproblems.com/963) remains open in this project.
 
 ## Mathematical Criterion & Parity Reduction
 
@@ -12,30 +12,42 @@ A finite set $S$ is **dissociated** (`AddDissociated` in Mathlib) if all $2^{|S|
 
 ## Lean 4 Formalization
 
-The general parity-split reduction is formalized and verified in `963.lean` (submitted upstream in `FormalConjectures/ErdosProblems/963.lean`) with `@[category API, AMS 11]` and zero `sorry`s:
-
-* **Axiom Check:** Verified via `#print axioms` in an independent Lean module to depend strictly on standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
-* **Build Verification:** Passes `lake build FormalConjectures/ErdosProblems/963.lean` with exit code `0`.
+[Parity.lean](Parity.lean) proves `Erdos963.addDissociated_insert_odd` and
+`Erdos963.no_dissociated_subset_filter_even`. The [root audit](../Verify.lean)
+checks both declarations. They depend only on permitted standard axioms.
+The archived open statements retain their upstream placeholders.
+Run `bash verify.sh` from the repository root for the combined checks.
 
 ## Exhaustive Enumeration & Audit
 
 | Computation | Method | Verdict |
 | :--- | :--- | :--- |
-| `search.cpp` (12-minute sweep) | Multi-threaded heuristic & local search ($\approx 2.8\text{M}$ iterations) | Max size $24$: $\{1, \dots, 21, 24, 25, 27\}$ |
+| `search.cpp` (12-minute sweep) | Multi-threaded heuristic & local search ($\approx 2.8\text{M}$ iterations) | Best found $24$ $\{1, \dots, 21, 24, 25, 27\}$ |
 | `parity.cpp` (exact branch-and-bound) | Even-part enumeration + signed-span conflict graph coloring + subset-sum oracle | $0$ valid $25$-sets in $[1, 64]$ |
 | `audit.cpp` (independent enumeration) | Cross-check enumeration of $[1, 64]$ parity splits | Confirms exact upper bound $24 < 32$ |
 
-## Reproduce the Search
+## Reproduce the exact result
+
+Run from the repository root with Python 3 and a C++20 compiler.
 
 ```bash
-cd ~/projects/erdos963-verified
-g++ -std=c++20 -O3 -march=native -pthread search.cpp -o search
-g++ -std=c++20 -O3 -march=native -pthread parity.cpp -o parity
-g++ -std=c++20 -O3 -march=native -pthread audit.cpp -o audit
-
-./search 720
-./parity
-./audit
+python3 -BOO problem963/check_witness.py
+python3 -BOO problem963/test_worker_status.py --full
 ```
 
-Full methodology, bounds, and raw run outputs are archived in `PLAN.md`, `sweep.log`, `parity-tight.log`, and `audit.log`.
+The first command enumerates all 64 subset sums of each of the 134,596
+six-subsets of $\{1,\dots,21,24,25,27\}$. The second compiles both exact
+searches in a temporary directory, tests worker failure handling and compares
+the completed runs with [parity-tight.log](parity-tight.log) and [audit.log](audit.log).
+An interrupted run provides no exclusion.
+
+## Optional exploratory sweep
+
+```bash
+cd problem963
+g++ -std=c++20 -O3 -march=native -pthread search.cpp -o search
+./search 720
+```
+
+See [the plan](PLAN.md) and [original sweep](sweep.log) for the separate
+heuristic results and interrupted windows.

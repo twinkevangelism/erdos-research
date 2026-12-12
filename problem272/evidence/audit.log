@@ -1,0 +1,5 @@
+n=9 k=40 edges=76087 searched=271 reflected=240 trees_replayed=271 visits_replayed=3088 ranks=all
+n=10 k=49 edges=273472 searched=527 reflected=496 trees_replayed=5 visits_replayed=394 ranks=[0, 256, 391, 514, 769]
+n=11 k=59 edges=969167 searched=1055 reflected=992 trees_replayed=5 visits_replayed=1499 ranks=[0, 513, 954, 1024, 1537]
+n=12 k=70 edges=3383114 searched=2079 reflected=2016 trees_replayed=5 visits_replayed=13848 ranks=[0, 1027, 1592, 2048, 3072]
+n=13 k=83 edges=11707547 searched=4159 reflected=4032 trees_replayed=5 visits_replayed=421236 ranks=[0, 2048, 3951, 4096, 6144]

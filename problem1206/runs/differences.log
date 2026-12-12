@@ -1,0 +1,9 @@
+From the repository root, one process, one thread, no random choices
+$ python3 -B -O problem1206/replay_differences.py
+Python 3.12.16 optimize=1
+Negative controls rejected as expected: 9
+Certificates: 35 joint, 18 separate
+Proof nodes: {'branches': 5098, 'weighted': 4857, 'packings': 848}
+CSV checked: 245 rows, 31 joint plateaus
+Strict gaps: 181, first=51, max=501/20792
+PASS in 5.764 seconds

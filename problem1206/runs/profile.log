@@ -1,0 +1,100 @@
+Separate minimum verified 12..256 with 18 levels
+Simultaneous verified 12..256 with 31 levels
+strict=181/245
+first=51 max_gap=501/20792 at [207, 208]
+N=12  D=11/12  separate=11/12  gap=0
+N=16  D=11/12  separate=11/12  gap=0
+N=32  D=29/32  separate=29/32  gap=0
+N=34  D=15/17  separate=15/17  gap=0
+N=39  D=34/39  separate=34/39  gap=0
+N=51  D=44/51  separate=34/39  gap=2/221
+N=53  D=31/36  separate=46/53  gap=13/1908
+N=54  D=23/27  separate=46/53  gap=23/1431
+N=55  D=23/27  separate=47/55  gap=4/1485
+N=60  D=17/20  separate=17/20  gap=0
+N=64  D=17/20  separate=17/20  gap=0
+N=69  D=58/69  separate=58/69  gap=0
+N=80  D=67/80  separate=58/69  gap=17/5520
+N=84  D=5/6  separate=5/6  gap=0
+N=89  D=74/89  separate=5/6  gap=1/534
+N=98  D=81/98  separate=5/6  gap=1/147
+N=102  D=14/17  separate=5/6  gap=1/102
+N=106  D=87/106  separate=5/6  gap=2/159
+N=109  D=89/109  separate=90/109  gap=1/109
+N=110  D=56/69  separate=90/109  gap=106/7521
+N=113  D=56/69  separate=93/113  gap=89/7797
+N=116  D=47/58  separate=93/113  gap=83/6554
+N=117  D=89/110  separate=93/113  gap=173/12430
+N=120  D=97/120  separate=93/113  gap=199/13560
+N=128  D=97/120  separate=93/113  gap=199/13560
+N=165  D=133/165  separate=93/113  gap=316/18645
+N=167  D=45/56  separate=93/113  gap=123/6328
+N=178  D=143/178  separate=93/113  gap=395/20114
+N=179  D=85/106  separate=93/113  gap=253/11978
+N=180  D=97/121  separate=93/113  gap=292/13673
+N=206  D=165/206  separate=93/113  gap=513/23278
+N=207  D=147/184  separate=93/113  gap=501/20792
+N=209  D=147/184  separate=172/209  gap=925/38456
+N=210  D=75/94  separate=86/105  gap=209/9870
+N=224  D=75/94  separate=183/224  gap=201/10528
+N=226  D=90/113  separate=183/224  gap=519/25312
+N=228  D=181/228  separate=31/38  gap=5/228
+N=233  D=181/228  separate=190/233  gap=1147/53124
+N=238  D=181/228  separate=97/119  gap=577/27132
+N=240  D=73/92  separate=13/16  gap=7/368
+N=256  D=73/92  separate=13/16  gap=7/368
+CSV checked, 245 endpoints, seconds=2.2196
+
+real	0m2.622s
+user	0m2.311s
+sys	0m0.133s
+Separate minimum verified 12..256 with 18 levels
+Simultaneous verified 12..256 with 31 levels
+strict=181/245
+first=51 max_gap=501/20792 at [207, 208]
+N=12  D=11/12  separate=11/12  gap=0
+N=16  D=11/12  separate=11/12  gap=0
+N=32  D=29/32  separate=29/32  gap=0
+N=34  D=15/17  separate=15/17  gap=0
+N=39  D=34/39  separate=34/39  gap=0
+N=51  D=44/51  separate=34/39  gap=2/221
+N=53  D=31/36  separate=46/53  gap=13/1908
+N=54  D=23/27  separate=46/53  gap=23/1431
+N=55  D=23/27  separate=47/55  gap=4/1485
+N=60  D=17/20  separate=17/20  gap=0
+N=64  D=17/20  separate=17/20  gap=0
+N=69  D=58/69  separate=58/69  gap=0
+N=80  D=67/80  separate=58/69  gap=17/5520
+N=84  D=5/6  separate=5/6  gap=0
+N=89  D=74/89  separate=5/6  gap=1/534
+N=98  D=81/98  separate=5/6  gap=1/147
+N=102  D=14/17  separate=5/6  gap=1/102
+N=106  D=87/106  separate=5/6  gap=2/159
+N=109  D=89/109  separate=90/109  gap=1/109
+N=110  D=56/69  separate=90/109  gap=106/7521
+N=113  D=56/69  separate=93/113  gap=89/7797
+N=116  D=47/58  separate=93/113  gap=83/6554
+N=117  D=89/110  separate=93/113  gap=173/12430
+N=120  D=97/120  separate=93/113  gap=199/13560
+N=128  D=97/120  separate=93/113  gap=199/13560
+N=165  D=133/165  separate=93/113  gap=316/18645
+N=167  D=45/56  separate=93/113  gap=123/6328
+N=178  D=143/178  separate=93/113  gap=395/20114
+N=179  D=85/106  separate=93/113  gap=253/11978
+N=180  D=97/121  separate=93/113  gap=292/13673
+N=206  D=165/206  separate=93/113  gap=513/23278
+N=207  D=147/184  separate=93/113  gap=501/20792
+N=209  D=147/184  separate=172/209  gap=925/38456
+N=210  D=75/94  separate=86/105  gap=209/9870
+N=224  D=75/94  separate=183/224  gap=201/10528
+N=226  D=90/113  separate=183/224  gap=519/25312
+N=228  D=181/228  separate=31/38  gap=5/228
+N=233  D=181/228  separate=190/233  gap=1147/53124
+N=238  D=181/228  separate=97/119  gap=577/27132
+N=240  D=73/92  separate=13/16  gap=7/368
+N=256  D=73/92  separate=13/16  gap=7/368
+CSV checked, 245 endpoints, seconds=2.2617
+
+real	0m2.566s
+user	0m2.052s
+sys	0m0.167s

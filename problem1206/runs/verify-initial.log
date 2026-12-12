@@ -1,0 +1,35 @@
+Sat Dec 12 12:48:03 UTC 2026
+$ lake env lean Verify.lean
+Verify.lean:1:0: error: unknown module prefix '137'
+
+No directory '137' or file '137.olean' in the search path entries:
+$REPO/.lake/packages/Cli/.lake/build/lib/lean
+$REPO/.lake/packages/batteries/.lake/build/lib/lean
+$REPO/.lake/packages/Qq/.lake/build/lib/lean
+$REPO/.lake/packages/aesop/.lake/build/lib/lean
+$REPO/.lake/packages/proofwidgets/.lake/build/lib/lean
+$REPO/.lake/packages/importGraph/.lake/build/lib/lean
+$REPO/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+$REPO/.lake/packages/plausible/.lake/build/lib/lean
+$REPO/.lake/packages/mathlib/.lake/build/lib/lean
+$REPO/.lake/packages/formal_conjectures/.lake/build/lib/lean
+$REPO/.lake/build/lib/lean
+$REPO/.scratch/elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+$REPO/.scratch/oleans
+/tmp/ep1206.RmuOofsW/warm
+$REPO/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+$REPO/.lake/packages/Qq/.lake/build/lib/lean
+$REPO/.lake/packages/aesop/.lake/build/lib/lean
+$REPO/.lake/packages/batteries/.lake/build/lib/lean
+$REPO/.lake/packages/formal_conjectures/.lake/build/lib/lean
+$REPO/.lake/packages/importGraph/.lake/build/lib/lean
+$REPO/.lake/packages/mathlib/.lake/build/lib/lean
+$REPO/.lake/packages/plausible/.lake/build/lib/lean
+$REPO/.lake/packages/proofwidgets/.lake/build/lib/lean
+$REPO/.lake/build/lib/lean
+$REPO/.scratch/elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+
+real	0m36.631s
+user	0m1.965s
+sys	0m8.996s
+exit=1

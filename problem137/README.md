@@ -20,7 +20,7 @@ two conditions are that all three odd parts are powerful and $c\bmod 4\ne 2$.
 ## Lean 4 theorem
 
 The public theorem `Erdos137.powerful_triple_iff` in
-`FormalConjectures/ErdosProblems/137.lean` is tagged `@[category API, AMS 11]`.
+[137.lean](../137.lean) is tagged `@[category API, AMS 11]`.
 It proves the equivalence for $n,n+1,n+2$ with $n>0$. The notation
 `ordCompl[2] n` means the odd part of $n$.
 
@@ -32,20 +32,12 @@ theorem powerful_triple_iff {n : ℕ} (hn : 0 < n) :
       (ordCompl[2] (n + 2)).Powerful ∧ (n + 1) % 4 ≠ 2
 ```
 
-From the local Formal Conjectures checkout containing the theorem, build the
-file and check the exported declaration from a separate Lean file.
+From the repository root, build the pinned project and check the
+exported declaration in the [importing audit module](../Verify.lean).
 
 ```bash
-cd ~/projects/formal-conjectures
-lake build FormalConjectures/ErdosProblems/137.lean
-axioms_check=$(mktemp --suffix=.lean)
-cat > "$axioms_check" <<'LEAN'
-import FormalConjectures.ErdosProblems.«137»
-
-#check Erdos137.powerful_triple_iff
-#print axioms Erdos137.powerful_triple_iff
-LEAN
-lake env lean "$axioms_check"
+lake build
+lake env lean Verify.lean
 ```
 
 The axiom report lists `propext`, `Classical.choice`, and `Quot.sound`.
@@ -96,7 +88,7 @@ is the thread count.
 
 ```bash
 set -euo pipefail
-cd ~/projects/erdos137-verified
+# Run from the repository root.
 g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -pthread \
   erdos137_triples.cpp -o erdos137_triples
 python3 check_erdos137_triples.py

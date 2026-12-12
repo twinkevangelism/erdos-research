@@ -452,4 +452,384 @@ theorem degree_nine_has_private_clique [DecidableRel G.Adj]
   exact ⟨C, hC, hxC, fun y hy =>
     (mem_insert.mp (hsub (mem_of_mem_erase hy))).resolve_left (ne_of_mem_erase hy)⟩
 
+/-- A sole attachment to a saturated free set is a globally maximal edge. -/
+theorem sole_attachment_maximal (hNo : ¬ ∃ T, IsFree G T ∧ T.card = S.card + 1)
+    (hS : IsFree G S) {x a : Fin n} (hx : x ∉ S)
+    (hUnique : ∀ w ∈ S, G.Adj x w → w = a) : G.IsBigMaximalClique {x, a} := by
+  have h : ¬ IsFree G (insert x S) :=
+    fun hf => hNo ⟨_, hf, card_insert_of_notMem hx⟩
+  unfold IsFree at h
+  push Not at h
+  obtain ⟨C, hC, hsub⟩ := h
+  have hxC : x ∈ C := by
+    by_contra hn
+    apply hS hC
+    intro w hw
+    exact (mem_insert.mp (hsub hw)).resolve_left (ne_of_mem_of_not_mem hw hn)
+  have hp : C ⊆ {x, a} := by
+    intro w hw
+    rcases mem_insert.mp (hsub hw) with rfl | hwS
+    · exact mem_insert_self _ _
+    · have hn : x ≠ w := fun he => hx (he ▸ hwS)
+      have he := hUnique w hwS (hC.1.1 hxC hw hn)
+      simp [he]
+  have hcard : ({x, a} : Finset (Fin n)).card ≤ C.card := by
+    have h2 := hC.2
+    have hp := card_insert_le (s := ({a} : Finset (Fin n))) (a := x)
+    simp only [card_singleton] at hp
+    omega
+  rwa [eq_of_subset_of_card_le hp hcard] at hC
+
+/-- Two different exterior vertices cannot use the same sole attachment. -/
+theorem sole_attachments_injective (hNo : ¬ ∃ T, IsFree G T ∧ T.card = S.card + 1)
+    (hS : IsFree G S) {x y a : Fin n} (hx : x ∉ S) (hy : y ∉ S) (ha : a ∈ S)
+    (hya : G.Adj y a)
+    (hUx : ∀ w ∈ S, G.Adj x w → w = a)
+    (hUy : ∀ w ∈ S, G.Adj y w → w = a) : x = y := by
+  by_contra hxy
+  have hnot : ¬ G.Adj x y := by
+    intro hadj
+    have hC := sole_attachment_maximal hNo hS hx hUx
+    have hI : G.IsClique (↑(insert y ({x, a} : Finset (Fin n))) : Set (Fin n)) := by
+      rw [coe_insert]
+      apply hC.1.1.insert
+      intro w hw _
+      simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff] at hw
+      rcases hw with rfl | rfl
+      · exact hadj.symm
+      · exact hya
+    have hyC := hC.1.le_of_ge hI (subset_insert _ _) (mem_insert_self _ _)
+    exact (mem_insert.mp hyC).elim (fun h => hxy h.symm)
+      (fun h => hy ((mem_singleton.mp h).symm ▸ ha))
+  have hIndep : G.IsIndepSet ↑({x,y} : Finset (Fin n)) := by
+    rw [coe_insert, coe_singleton, isIndepSet_iff]
+    intro a ha b hb hab
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ha hb
+    rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+    · exact (hab rfl).elim
+    · exact hnot
+    · exact fun hedge => hnot hedge.symm
+    · exact (hab rfl).elim
+  have hsep : ∀ v ∈ S.erase a, ∀ w ∈ ({x, y} : Finset (Fin n)), ¬ G.Adj v w := by
+    intro v hv w hw hadj
+    have hvneq : v ≠ a := ne_of_mem_erase hv
+    have hvS := mem_of_mem_erase hv
+    simp only [mem_insert, mem_singleton] at hw
+    rcases hw with hwx | hwy
+    · rw [hwx] at hadj
+      exact hvneq (hUx v hvS hadj.symm)
+    · rw [hwy] at hadj
+      exact hvneq (hUy v hvS hadj.symm)
+  have hdisj : Disjoint (S.erase a) ({x, y} : Finset (Fin n)) := by
+    apply Finset.disjoint_left.mpr
+    intro w hw hh
+    simp only [mem_insert, mem_singleton] at hh
+    rcases hh with rfl | rfl
+    · exact hx (mem_of_mem_erase hw)
+    · exact hy (mem_of_mem_erase hw)
+  apply hNo ⟨_, free_union (hS.mono (erase_subset _ _)) (free_of_indep hIndep) hsep, ?_⟩
+  rw [card_union_of_disjoint hdisj, card_erase_of_mem ha, card_pair hxy]
+  have hpos := card_pos.mpr ⟨a, ha⟩
+  omega
+
+
+/-- Exterior vertices sharing a neighbor and attaching to a saturated free set only
+through `H` number at most `H.card`. -/
+theorem common_neighbor_attachment_card_le [DecidableRel G.Adj]
+    (hNo : ¬ ∃ U, IsFree G U ∧ U.card = S.card + 1)
+    (hS : IsFree G S) {H : Finset (Fin n)} {a : Fin n} (hH : H ⊆ S)
+    (hT : T ⊆ G.neighborFinset a) (hdis : Disjoint S T)
+    (hsep : ∀ v ∈ S \ H, ∀ w ∈ T, ¬ G.Adj v w) :
+    T.card ≤ H.card := by
+  have hfree := free_union (hS.mono sdiff_subset) ((neighborFinset_free G a).mono hT) hsep
+  have hd : Disjoint (S \ H) T := hdis.mono_left sdiff_subset
+  by_contra! hc
+  have hlarge : S.card + 1 ≤ ((S \ H) ∪ T).card := by
+    rw [card_union_of_disjoint hd]
+    have hremoved := card_sdiff_add_card_eq_card hH
+    omega
+  obtain ⟨U, hU, hcard⟩ := exists_subset_card_eq hlarge
+  exact hNo ⟨U, hfree.mono hU, hcard⟩
+
+
+/-- An exterior vertex adjacent to a marked clique has a maximal edge into any
+independent set anticomplete to that clique at the no-free-set threshold. -/
+theorem lone_attachment_to_independent_of_clique [DecidableRel G.Adj]
+    {Q : Finset (Fin n)} {i w : Fin n}
+    (hNo : ¬ ∃ U, IsFree G U ∧ U.card = S.card + Q.card)
+    (hS : G.IsIndepSet (S : Set (Fin n))) (hQ : G.IsClique (Q : Set (Fin n)))
+    (hi : i ∈ Q) (hw : w ∉ S ∪ Q) (hwi : G.Adj w i)
+    (hdis : Disjoint S Q) (hsep : ∀ a ∈ S, ∀ b ∈ Q, ¬ G.Adj a b) :
+    ∃ s ∈ S, G.IsBigMaximalClique {w, s} := by
+  let U := insert w (S ∪ Q.erase i)
+  have hUcard : U.card = S.card + Q.card := by
+    have hd : Disjoint S (Q.erase i) := hdis.mono_right (erase_subset _ _)
+    have hwu : w ∉ S ∪ Q.erase i := fun h => hw (union_subset_union_right
+      (erase_subset i Q) h)
+    change (insert w (S ∪ Q.erase i)).card = _
+    rw [card_insert_of_notMem hwu, card_union_of_disjoint hd, card_erase_of_mem hi]
+    have hpos := card_pos.mpr ⟨i, hi⟩
+    omega
+  have hU : ¬ IsFree G U := fun h => hNo ⟨U, h, hUcard⟩
+  unfold IsFree at hU
+  push Not at hU
+  obtain ⟨C, hC, hCU⟩ := hU
+  have hiS : i ∉ S := fun h => Finset.disjoint_left.mp hdis h hi
+  have hwi' : w ≠ i := fun eq => hw (mem_union_right S (eq ▸ hi))
+  have hiC : i ∉ C := by
+    intro hic
+    rcases mem_insert.mp (hCU hic) with he | he
+    · exact hwi' he.symm
+    · exact (mem_union.mp he).elim hiS (notMem_erase i Q)
+  have hsC : ∃ s ∈ C, s ∈ S := by
+    by_contra! hn
+    have hclique : G.IsClique (↑(insert i C) : Set (Fin n)) := by
+      rw [coe_insert]
+      apply hC.1.1.insert
+      intro a hac _
+      rcases mem_insert.mp (hCU hac) with rfl | ha
+      · exact hwi.symm
+      · obtain haQ := (mem_union.mp ha).resolve_left (hn a hac)
+        exact hQ hi (mem_of_mem_erase haQ) (ne_of_mem_erase haQ).symm
+    exact hiC (hC.1.le_of_ge hclique (subset_insert _ _) (mem_insert_self _ _))
+  obtain ⟨s, hsC, hsS⟩ := hsC
+  have hsmall : C ⊆ {w, s} := by
+    intro a ha
+    rcases mem_insert.mp (hCU ha) with rfl | hu
+    · simp
+    rcases mem_union.mp hu with haS | haQ
+    · by_cases h : a = s
+      · simp [h]
+      · exact False.elim (hS haS hsS h (hC.1.1 ha hsC h))
+    · have hne : s ≠ a := fun h => Finset.disjoint_left.mp hdis hsS
+        (h ▸ mem_of_mem_erase haQ)
+      exact False.elim (hsep s hsS a (mem_of_mem_erase haQ) (hC.1.1 hsC ha hne))
+  have hcard : ({w, s} : Finset (Fin n)).card ≤ C.card := by
+    have htwo := hC.2
+    have hpair := card_insert_le (s := ({s} : Finset (Fin n))) (a := w)
+    simp only [card_singleton] at hpair
+    omega
+  exact ⟨s, hsS, eq_of_subset_of_card_le hsmall hcard ▸ hC⟩
+
+
+/-- Adding selected neighbors of an anchor preserves freeness when each
+original vertex either sees the anchor or misses all selected neighbors. -/
+theorem free_union_anchor_support [DecidableRel G.Adj]
+    {P : Finset (Fin n)} {i : Fin n}
+    (hS : IsFree G S) (hP : P ⊆ G.neighborFinset i)
+    (hs : ∀ x ∈ S, G.Adj x i ∨ ∀ q ∈ P, ¬ G.Adj x q) :
+    IsFree G (S ∪ P) := by
+  intro C hC hsubset
+  obtain ⟨q, hqC, hqS⟩ := not_subset.mp (hS hC)
+  have hq : q ∈ P := (mem_union.mp (hsubset hqC)).resolve_left hqS
+  apply neighborFinset_free G i hC
+  intro x hxC
+  rcases mem_union.mp (hsubset hxC) with hxS | hxP
+  · apply (G.mem_neighborFinset i x).mpr
+    rcases hs x hxS with hxi | hnone
+    · exact hxi.symm
+    · have hne : x ≠ q := fun eq => hqS (eq ▸ hxS)
+      exact False.elim (hnone q hq (hC.1.1 hxC hqC hne))
+  · exact hP hxP
+
+/-- A free set supported by an omitted anchor or anticomplete to the marked
+clique can be enlarged by all the other anchors. -/
+theorem free_union_erase_anchor [DecidableRel G.Adj]
+    {Q : Finset (Fin n)} {i : Fin n}
+    (hS : IsFree G S) (hQ : G.IsClique (Q : Set (Fin n))) (hi : i ∈ Q)
+    (hs : ∀ x ∈ S, G.Adj x i ∨ ∀ q ∈ Q, ¬ G.Adj x q) :
+    IsFree G (S ∪ Q.erase i) := by
+  apply free_union_anchor_support hS
+  · intro x hx
+    exact (G.mem_neighborFinset i x).mpr
+      (hQ hi (mem_of_mem_erase hx) (ne_of_mem_erase hx).symm)
+  · intro x hx
+    exact (hs x hx).imp id (fun h q hq => h q (mem_of_mem_erase hq))
+
+
+/-- A nonfree union of two independent sets contains a globally maximal
+edge crossing between the sets. -/
+theorem lone_crossing_of_nonfree_union_indep
+    (hS : G.IsIndepSet (S : Set (Fin n))) (hT : G.IsIndepSet (T : Set (Fin n)))
+    (h : ¬ IsFree G (S ∪ T)) :
+    ∃ s ∈ S, ∃ t ∈ T, G.IsBigMaximalClique {s, t} := by
+  unfold IsFree at h
+  push Not at h
+  obtain ⟨C, hC, hsubset⟩ := h
+  obtain ⟨s, hsC, hsT⟩ := not_subset.mp (free_of_indep hT hC)
+  obtain ⟨t, htC, htS⟩ := not_subset.mp (free_of_indep hS hC)
+  have hs : s ∈ S := (mem_union.mp (hsubset hsC)).resolve_right hsT
+  have ht : t ∈ T := (mem_union.mp (hsubset htC)).resolve_left htS
+  have hsmall : C ⊆ {s, t} := by
+    intro a ha
+    rcases mem_union.mp (hsubset ha) with haS | haT
+    · by_cases he : a = s
+      · simp [he]
+      · exact False.elim (hS haS hs he (hC.1.1 ha hsC he))
+    · by_cases he : a = t
+      · simp [he]
+      · exact False.elim (hT haT ht he (hC.1.1 ha htC he))
+  have hcard : ({s, t} : Finset (Fin n)).card ≤ C.card := by
+    have htwo := hC.2
+    have hc := card_insert_le (s := ({t} : Finset (Fin n))) (a := s)
+    simp only [card_singleton] at hc
+    omega
+  exact ⟨s, hs, t, ht, eq_of_subset_of_card_le hsmall hcard ▸ hC⟩
+
+
+/-- Two users of a shared slot must have a crossing edge to the other
+owner when a six-vertex free remainder can absorb a free four-set.
+The cardinality hypothesis is stated for an arbitrary free remainder. -/
+theorem cross_edge_of_shared_slot_and_free_remainder [DecidableRel G.Adj]
+    {x y v w a : Fin n}
+    (hNo : ¬ ∃ U, IsFree G U ∧ U.card = T.card + 4)
+    (hT : IsFree G T)
+    (hxa : G.Adj a x) (hya : G.Adj a y) (hvw : ¬ G.Adj v w)
+    (hxy : x ≠ y) (hvwne : v ≠ w)
+    (hpair : Disjoint ({x, y} : Finset (Fin n)) {v, w})
+    (hdis : Disjoint (({x, y} : Finset (Fin n)) ∪ {v, w}) T)
+    (hsep : ∀ p ∈ (({x, y} : Finset (Fin n)) ∪ {v, w}), ∀ q ∈ T, ¬ G.Adj p q)
+    (hxv : ¬ G.Adj x v) (hyw : ¬ G.Adj y w) :
+    G.Adj x w ∨ G.Adj y v := by
+  by_contra! hh
+  obtain ⟨hxw, hyv⟩ := hh
+  have hleft : IsFree G ({x, y} : Finset (Fin n)) := by
+    apply (neighborFinset_free G a).mono
+    intro z hz
+    rcases mem_insert.mp hz with rfl | hz
+    · exact (G.mem_neighborFinset a _).mpr hxa
+    · obtain rfl := mem_singleton.mp hz
+      exact (G.mem_neighborFinset a _).mpr hya
+  have hright : IsFree G ({v, w} : Finset (Fin n)) := by
+    apply free_of_indep
+    rw [coe_insert, coe_singleton, isIndepSet_iff]
+    intro p hp q hq hpq
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp hq
+    rcases hp with rfl | rfl <;> rcases hq with rfl | rfl
+    · exact (hpq rfl).elim
+    · exact hvw
+    · exact fun h => hvw h.symm
+    · exact (hpq rfl).elim
+  have hfour : IsFree G (({x, y} : Finset (Fin n)) ∪ {v, w}) := by
+    apply free_union hleft hright
+    intro p hp q hq
+    simp only [mem_insert, mem_singleton] at hp hq
+    rcases hp with rfl | rfl <;> rcases hq with rfl | rfl
+    · exact hxv
+    · exact hxw
+    · exact hyv
+    · exact hyw
+  apply hNo ⟨_, free_union hfour hT hsep, ?_⟩
+  rw [card_union_of_disjoint hdis, card_union_of_disjoint hpair, card_pair hxy, card_pair hvwne]
+  omega
+
+
+/-- Individually admissible insertions can be made simultaneously if the
+inserted set is free and no original vertex sees two inserted vertices. -/
+theorem free_union_of_single_trace_insertions
+    (hS : IsFree G S) (hP : IsFree G T)
+    (hInsert : ∀ a ∈ T, IsFree G (insert a S))
+    (hOne : ∀ z ∈ S, ∀ a ∈ T, ∀ b ∈ T, a ≠ b → ¬ (G.Adj z a ∧ G.Adj z b)) :
+    IsFree G (S ∪ T) := by
+  intro C hC hsubset
+  obtain ⟨z, hzC, hzT⟩ := not_subset.mp (hP hC)
+  have hzS := (mem_union.mp (hsubset hzC)).resolve_right hzT
+  obtain ⟨a, haC, haS⟩ := not_subset.mp (hS hC)
+  have haT := (mem_union.mp (hsubset haC)).resolve_left haS
+  obtain ⟨b, hbC, hbInsert⟩ := not_subset.mp (hInsert a haT hC)
+  have hbT := (mem_union.mp (hsubset hbC)).resolve_left
+    (fun h => hbInsert (mem_insert_of_mem h))
+  have hab : a ≠ b := fun h => hbInsert (h ▸ mem_insert_self a S)
+  have hza : z ≠ a := fun h => hzT (h ▸ haT)
+  have hzb : z ≠ b := fun h => hzT (h ▸ hbT)
+  exact hOne z hzS a haT b hbT hab ⟨hC.1.1 hzC haC hza, hC.1.1 hzC hbC hzb⟩
+
+/-- The degree deficit bounds simultaneous admissible insertions whenever the
+inserted vertices form a free set and have disjoint traces into the original set. -/
+theorem card_add_le_of_single_trace_insertions {k : ℕ}
+    (hNo : ¬ ∃ F : Finset (Fin n), IsFree G F ∧ k ≤ F.card)
+    (hS : IsFree G S) (hT : IsFree G T) (hDisj : Disjoint S T)
+    (hInsert : ∀ a ∈ T, IsFree G (insert a S))
+    (hOne : ∀ z ∈ S, ∀ a ∈ T, ∀ b ∈ T, a ≠ b → ¬ (G.Adj z a ∧ G.Adj z b)) :
+    S.card + T.card < k := by
+  by_contra! h
+  exact hNo ⟨S ∪ T, free_union_of_single_trace_insertions hS hT hInsert hOne,
+    by rwa [card_union_of_disjoint hDisj]⟩
+
+/-- A set of admissible insertions with distinct sole neighbors can be
+inserted simultaneously when the inserted set is free. -/
+theorem card_add_le_of_distinct_sole_insertions {k : ℕ} {slot : Fin n → Fin n}
+    (hNo : ¬ ∃ F : Finset (Fin n), IsFree G F ∧ k ≤ F.card)
+    (hS : IsFree G S) (hT : IsFree G T) (hDisj : Disjoint S T)
+    (hInsert : ∀ a ∈ T, IsFree G (insert a S))
+    (hSole : ∀ a ∈ T, ∀ z ∈ S, G.Adj z a → z = slot a)
+    (hDistinct : Set.InjOn slot (T : Set (Fin n))) :
+    S.card + T.card < k := by
+  refine card_add_le_of_single_trace_insertions hNo hS hT hDisj hInsert ?_
+  intro z hz a ha b hb hab hadj
+  exact hab (hDistinct ha hb ((hSole a ha z hz hadj.1).symm.trans (hSole b hb z hz hadj.2)))
+
+/-- An exterior vertex with just one possible neighbor in a free set can be
+inserted if its attachment edge extends to a triangle in the ambient graph. -/
+theorem free_insert_of_sole_neighbor_extends
+    {a s w : Fin n} (hS : IsFree G S) (ha : a ∉ S)
+    (hSole : ∀ z ∈ S, G.Adj z a → z = s)
+    (hwa : G.Adj w a) (hws : G.Adj w s) : IsFree G (insert a S) := by
+  intro C hC hsub
+  have haC : a ∈ C := by
+    by_contra hn
+    apply hS hC
+    intro z hz
+    exact (mem_insert.mp (hsub hz)).resolve_left (ne_of_mem_of_not_mem hz hn)
+  have hwC : w ∈ C := by
+    have hext : G.IsClique (↑(insert w C) : Set (Fin n)) := by
+      rw [coe_insert]
+      apply hC.1.1.insert
+      intro z hz _
+      rcases mem_insert.mp (hsub hz) with rfl | hzS
+      · exact hwa
+      · have hza : z ≠ a := ne_of_mem_of_not_mem hzS ha
+        rw [hSole z hzS (hC.1.1 hz haC hza)]
+        exact hws
+    exact hC.1.le_of_ge hext (subset_insert _ _) (mem_insert_self w C)
+  rcases mem_insert.mp (hsub hwC) with hwa' | hwS
+  · exact G.irrefl (hwa' ▸ hwa)
+  · have h := hSole w hwS hwa
+    exact G.irrefl (h ▸ hws)
+
+/-- The representative step of the shared-slot deficit argument, with the
+individual insertions obtained from the actual triangle extenders. -/
+theorem card_add_le_of_distinct_extended_sole_insertions {k : ℕ} {slot : Fin n → Fin n}
+    (hNo : ¬ ∃ F : Finset (Fin n), IsFree G F ∧ k ≤ F.card)
+    (hS : IsFree G S) (hT : IsFree G T) (hDisj : Disjoint S T)
+    (hSole : ∀ a ∈ T, ∀ z ∈ S, G.Adj z a → z = slot a)
+    (hExtend : ∀ a ∈ T, ∃ w, G.Adj w a ∧ G.Adj w (slot a))
+    (hDistinct : Set.InjOn slot (T : Set (Fin n))) :
+    S.card + T.card < k := by
+  refine card_add_le_of_distinct_sole_insertions hNo hS hT hDisj ?_ hSole hDistinct
+  intro a ha
+  obtain ⟨w, hwa, hws⟩ := hExtend a ha
+  exact free_insert_of_sole_neighbor_extends hS (disjoint_left.mp hDisj · ha)
+    (hSole a ha) hwa hws
+
+/-- The all-four correction in the shared-slot bound. The small-deficit
+case is constrained by a proper selection of representatives. -/
+theorem four_group_deficit_bound {groups deficit : ℕ}
+    (hFour : groups ≤ 4) (hSmall : deficit ≤ 2 → groups ≤ deficit) :
+    3 * groups ≤ 4 * deficit := by
+  by_cases h : deficit ≤ 2
+  · have := hSmall h
+    omega
+  · omega
+
+/-- Four local attachment inequalities exceed the combined budget at 14 zero edges. -/
+theorem fourteen_attachment_budget (x y : Fin 4 → ℕ)
+    (hLocal : ∀ i, 45 ≤ y i + 2 * x i)
+    (hCapacity : ∑ i, x i ≤ 89)
+    (hDeficits : (∑ i, y i) + (∑ i, x i) ≤ 90) : False := by
+  have h := Finset.sum_le_sum (s := (univ : Finset (Fin 4))) (fun i _ => hLocal i)
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, sum_add_distrib,
+    ← mul_sum] at h
+  omega
+
 end Erdos151

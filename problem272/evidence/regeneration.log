@@ -1,0 +1,21 @@
+Writing generation logs and raw certificates to <output>
+completed 14 584..584 reverse
+completed 14 585..600 avoid
+completed 14 601..678 reverse
+completed 13 0..299 plain
+completed 14 679..681 avoid
+completed 14 0..583 plain
+completed 14 700..741 reverse
+completed 14 742..742 reverse
+completed 14 682..699 reverse
+completed 14 745..747 plain
+completed 14 748..751 plain
+completed 14 744..744 plain
+completed 14 743..743 plain
+2a3841a82fe8993b9504686e63383fb9ef37669f2ffbd34cd974334227733160  <output>/13.bin
+05e744ee14ff21fe1c9a2e7a41c9cbdee155185b29b639addc7629c1cf4f7af1  <output>/14.bin
+Both complete proof streams match.
+
+real	5m49.684s
+user	17m51.134s
+sys	0m8.787s

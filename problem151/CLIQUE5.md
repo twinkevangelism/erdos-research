@@ -25,7 +25,7 @@ them. The at least nine remaining vertices supply a free
 four-set, giving six in all. If the graph is triangle-free,
 R(3,6) = 18 supplies an independent six-set. So any 18 vertices
 contain a free six-set, using the classical Ramsey bound.
-[Carvalho, R(3,6) = 18](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf)
+[Cariolaro, R(3,6) = 18](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p301.pdf)
 
 If a 17-vertex graph has β ≤ 5, it is triangle-free and has
 minimum degree at least four. Here is the audit route for this

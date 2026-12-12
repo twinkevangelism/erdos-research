@@ -6,8 +6,10 @@ One C++20 process tested all 1,099 labeled graphs on 1 through 5 vertices
 at all 5,405 thresholds. The three controls have maximum free sizes
 4 (edgeless), 3 (triangle with an isolate) and 3 (diamond). A Z3 run on the
 exported CNFs agreed with every bitset decision. Both implementations of the
-decision problem use the C++ maximal-clique list. The separate
-definition-based oracle on issue #3 will check the maximality step.
+decision problem use the C++ maximal-clique list. The Python replay independently enumerates every vertex subset and checks
+each candidate clique against the entire graph using
+[`direct_is_free`](omega4_probe.py). It recomputes each maximum before
+calling Z3 and also validates the returned control witnesses.
 
 The calibration CSV uses one row per graph, sorted by order and then by edge
 mask. Its SHA-256 is

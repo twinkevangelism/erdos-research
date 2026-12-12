@@ -1,0 +1,38 @@
+Output directory runs/replay864.vWTp7EWf
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+Single threaded, no randomized enumeration
+predict
+elapsed_seconds=2.972 user_seconds=2.920 system_seconds=0.038
+compile
+elapsed_seconds=0.579 user_seconds=0.465 system_seconds=0.110
+solve
+elapsed_seconds=0.058 user_seconds=0.045 system_seconds=0.012
+runs/replay864.vWTp7EWf/solve.txt: OK
+check
+elapsed_seconds=2.832 user_seconds=2.789 system_seconds=0.028
+tested=131070 rows=15057 checks=213765 ties=19
+predicted SHA-256 0287f48d54d6967855a7d6812a5046b96887d8a5ec5d703e16f2d27ad881f516
+Certificate matches all predicted rows.
+rejection
+elapsed_seconds=0.242 user_seconds=0.202 system_seconds=0.040
+audit_tests
+elapsed_seconds=0.274 user_seconds=0.258 system_seconds=0.015
+relations
+elapsed_seconds=7.621 user_seconds=7.540 system_seconds=0.035
+total 131070 8781 110 110 110 126525 1088 135306 1766
+completion
+elapsed_seconds=1.037 user_seconds=1.006 system_seconds=0.012
+total 131070 8781 20277 20093 184
+renewal
+elapsed_seconds=1.240 user_seconds=1.199 system_seconds=0.042
+m=1..20 D=0..50 tables=1020 covers=26520
+eligible_masks_0_to_6=89/128 extra_sets=3 kernel_capacity_tests=1840
+box_and_endpoint_tests=726 increment_tests=14520
+All exact checks passed.
+increments
+elapsed_seconds=1.048 user_seconds=1.018 system_seconds=0.024
+B=1..8, endpoints included, sets by exact gamma: {1: 48, 2: 79, 3: 64, 4: 38, 5: 16, 6: 8, 7: 1, 8: 1}
+Passed 1793 window pairs (width=1..B), 2048 projections (m=1..B+1),
+26365 increments (x=-1..T-1), 28413 averaged checks (L=0..T+1).
+All stages passed.

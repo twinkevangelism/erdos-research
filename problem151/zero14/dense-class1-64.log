@@ -1,0 +1,5 @@
+>A .scratch/nauty/unpacked/usr/bin/nauty-geng -X0x3200d0D5 n=13 e=17-18 class=1/64
+>Z 153659 graphs generated in 0.32 sec
+edges,graphs,independent_seven,other_free_seven,no_lone_set,capacity,survivors
+17,25579,11546,10453,0,1237,2343
+18,128080,22523,88875,0,4299,12383

@@ -1,0 +1,264 @@
+{"graph6": "L??CAA_S@OA_X_", "whole": true, "status": "open", "proof": null, "masks": 204, "free_sixes": 20, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.0941887039998619}
+{"graph6": "L??CAA_S@OA_L_", "whole": true, "status": "open", "proof": null, "masks": 188, "free_sixes": 20, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.07763098500026899}
+{"graph6": "L??CAA_S@OA_Ko", "whole": true, "status": "open", "proof": null, "masks": 314, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.1162644440000804}
+{"graph6": "L??CAA_S@OA_Eo", "whole": true, "status": "open", "proof": null, "masks": 280, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.10167178299980151}
+{"graph6": "L??CAA_S@OA_Bo", "whole": true, "status": "weighted", "proof": {"weights": [[38, 1]], "minimum": 0, "budget": -8}, "masks": 245, "free_sixes": 16, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4], "elapsed": 0.1038918030003515}
+{"graph6": "L??CAA_S@OA_cW", "whole": true, "status": "weighted", "proof": {"weights": [[2, 1]], "minimum": 0, "budget": -8}, "masks": 77, "free_sixes": 40, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4], "elapsed": 0.050940029000230425}
+{"graph6": "L??CAA_S@O@_[_", "whole": true, "status": "open", "proof": null, "masks": 202, "free_sixes": 21, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.08129970799973307}
+{"graph6": "L??CAA_S@O@_X_", "whole": true, "status": "open", "proof": null, "masks": 190, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.07663341900024534}
+{"graph6": "L??CAA_S@O@_T_", "whole": true, "status": "open", "proof": null, "masks": 127, "free_sixes": 19, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.061393683000005694}
+{"graph6": "L??CAA_S@O@_L_", "whole": true, "status": "open", "proof": null, "masks": 176, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.07607659399991462}
+{"graph6": "L??CAA_S@O@_F_", "whole": true, "status": "weighted", "proof": {"weights": [[38, 1]], "minimum": 0, "budget": -8}, "masks": 133, "free_sixes": 18, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.06290336600022783}
+{"graph6": "L??CAA_S@O@_dO", "whole": true, "status": "open", "proof": null, "masks": 242, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.09059819599997354}
+{"graph6": "L??CAA_S@O@_LO", "whole": true, "status": "open", "proof": null, "masks": 230, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.08957293499997832}
+{"graph6": "L??CAA_S@O@_FO", "whole": true, "status": "open", "proof": null, "masks": 224, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.08475148800016541}
+{"graph6": "L??CAA_S@O@_Ko", "whole": true, "status": "open", "proof": null, "masks": 328, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.11340890700012096}
+{"graph6": "L??CAA_S@O@_Eo", "whole": true, "status": "open", "proof": null, "masks": 309, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.10847860000012588}
+{"graph6": "L??CAA_S@O@_Do", "whole": true, "status": "open", "proof": null, "masks": 272, "free_sixes": 15, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4], "elapsed": 0.10582185700013724}
+{"graph6": "L??CAA_S@O@_cW", "whole": true, "status": "weighted", "proof": {"weights": [[9, 1], [24, 1], [30, 1]], "minimum": 1, "budget": 20}, "masks": 124, "free_sixes": 34, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.06395043900010933}
+{"graph6": "L??CAA_S@O@_EW", "whole": true, "status": "open", "proof": null, "masks": 349, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.1207606240000132}
+{"graph6": "L??CAA_S@O@_Wc", "whole": true, "status": "weighted", "proof": {"weights": [[9, 1], [30, 1], [36, 1]], "minimum": 1, "budget": 20}, "masks": 100, "free_sixes": 38, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4], "elapsed": 0.052470318999894516}
+{"graph6": "L??CAA_S@O@_Pc", "whole": true, "status": "weighted", "proof": {"weights": [[18, 1], [24, 1], [30, 1]], "minimum": 1, "budget": 21}, "masks": 39, "free_sixes": 32, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.039333057000021654}
+{"graph6": "L??CAA_S@O@_dA", "whole": true, "status": "open", "proof": null, "masks": 257, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.09204253300003984}
+{"graph6": "L??CAA_S@O@_Ha", "whole": true, "status": "weighted", "proof": {"weights": [[6, 1], [9, 1], [30, 1]], "minimum": 1, "budget": 20}, "masks": 101, "free_sixes": 39, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.0525165859999106}
+{"graph6": "L??CAA_S@O@_KQ", "whole": true, "status": "weighted", "proof": {"weights": [[38, 1]], "minimum": 0, "budget": -8}, "masks": 113, "free_sixes": 37, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.05585836999989624}
+{"graph6": "L??CAA_S@OB_K_", "whole": true, "status": "open", "proof": null, "masks": 232, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0820453180003824}
+{"graph6": "L??CAA_S@OB_@o", "whole": true, "status": "open", "proof": null, "masks": 224, "free_sixes": 14, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.08558524399995804}
+{"graph6": "L??CAA_S@OB_@a", "whole": true, "status": "open", "proof": null, "masks": 180, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07375444799981778}
+{"graph6": "L??CAA_S@O@od?", "whole": true, "status": "open", "proof": null, "masks": 250, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.0886402029996134}
+{"graph6": "L??CAA_S@O@oDO", "whole": true, "status": "open", "proof": null, "masks": 399, "free_sixes": 12, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.1290067359996101}
+{"graph6": "L??CAA_S@OBGK_", "whole": true, "status": "open", "proof": null, "masks": 374, "free_sixes": 22, "degree": [0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.11306065300004775}
+{"graph6": "L??CAA_S@OAgb?", "whole": true, "status": "open", "proof": null, "masks": 238, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08543279900004563}
+{"graph6": "L??CAA_S@OAgK_", "whole": true, "status": "open", "proof": null, "masks": 367, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.11458304300003874}
+{"graph6": "L??CAA_S@OAgPC", "whole": true, "status": "weighted", "proof": {"weights": [[32, 1]], "minimum": 0, "budget": -8}, "masks": 165, "free_sixes": 40, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06604609799978789}
+{"graph6": "L??CAA_S?WF?P_", "whole": true, "status": "open", "proof": null, "masks": 162, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06438249800021367}
+{"graph6": "L??CAA_S?WF?@o", "whole": true, "status": "open", "proof": null, "masks": 177, "free_sixes": 13, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.07470724499989956}
+{"graph6": "L??CAA_S?WF?@g", "whole": true, "status": "open", "proof": null, "masks": 135, "free_sixes": 18, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06126369799994791}
+{"graph6": "L??CAA_S?WF?@W", "whole": true, "status": "open", "proof": null, "masks": 183, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07406612700015103}
+{"graph6": "L??CAA_S?WEOi?", "whole": true, "status": "open", "proof": null, "masks": 227, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08160496399978001}
+{"graph6": "L??CAA_S?WEOe?", "whole": true, "status": "open", "proof": null, "masks": 258, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08754503199997998}
+{"graph6": "L??CAA_S?WEOM?", "whole": true, "status": "open", "proof": null, "masks": 242, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08365931100024682}
+{"graph6": "L??CAA_S?WEOaO", "whole": true, "status": "open", "proof": null, "masks": 266, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09073625500013804}
+{"graph6": "L??CAA_S?WEOQC", "whole": true, "status": "weighted", "proof": {"weights": [[5, 1]], "minimum": 0, "budget": -8}, "masks": 85, "free_sixes": 38, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.048459451000326226}
+{"graph6": "L??CAA_S?WEOIC", "whole": true, "status": "open", "proof": null, "masks": 295, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09467930300024818}
+{"graph6": "L??CAA_S?WEOAS", "whole": true, "status": "open", "proof": null, "masks": 218, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08371199800012619}
+{"graph6": "L??CAA_S?WDOh?", "whole": true, "status": "open", "proof": null, "masks": 219, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08125565599993934}
+{"graph6": "L??CAA_S?WDOd?", "whole": true, "status": "open", "proof": null, "masks": 285, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09672115200010012}
+{"graph6": "L??CAA_S?WDOT?", "whole": true, "status": "open", "proof": null, "masks": 224, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07925806899993404}
+{"graph6": "L??CAA_S?WDOK_", "whole": true, "status": "open", "proof": null, "masks": 282, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09353134999992108}
+{"graph6": "L??CAA_S?WDOH_", "whole": true, "status": "open", "proof": null, "masks": 190, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0796676469999511}
+{"graph6": "L??CAA_S?WDODO", "whole": true, "status": "open", "proof": null, "masks": 564, "free_sixes": 9, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.1695040429999608}
+{"graph6": "L??CAA_S?WDOaG", "whole": true, "status": "weighted", "proof": {"weights": [[9, 1], [33, 1]], "minimum": 1, "budget": 14}, "masks": 107, "free_sixes": 48, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.0550529289998849}
+{"graph6": "L??CAA_S?WDO`G", "whole": true, "status": "weighted", "proof": {"weights": [[9, 1]], "minimum": 1, "budget": 8}, "masks": 87, "free_sixes": 42, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.049495491000016045}
+{"graph6": "L??CAA_S?WDOPC", "whole": true, "status": "weighted", "proof": {"weights": [[6, 1], [12, 1], [15, 1]], "minimum": 1, "budget": 21}, "masks": 86, "free_sixes": 36, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.05200146600009248}
+{"graph6": "L??CAA_K?o@_Y_", "whole": true, "status": "open", "proof": null, "masks": 203, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.07834517800029062}
+{"graph6": "L??CAA_K?o@_U_", "whole": true, "status": "open", "proof": null, "masks": 151, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.06563685399987662}
+{"graph6": "L??CAA_K?o@_X_", "whole": true, "status": "open", "proof": null, "masks": 191, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.07637820699983422}
+{"graph6": "L??CAA_K?o@_T_", "whole": true, "status": "open", "proof": null, "masks": 139, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.06410576300004323}
+{"graph6": "L??CAA_K?o@_L_", "whole": true, "status": "open", "proof": null, "masks": 138, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.06266539799980819}
+{"graph6": "L??CAA_K?o@_R_", "whole": true, "status": "open", "proof": null, "masks": 106, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.055753337999703945}
+{"graph6": "L??CAA_K?o@_J_", "whole": true, "status": "open", "proof": null, "masks": 123, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.060544687999936286}
+{"graph6": "L??CAA_K?o@_TG", "whole": true, "status": "open", "proof": null, "masks": 164, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.06950546999996732}
+{"graph6": "L??CAA_K?o@_Ic", "whole": true, "status": "weighted", "proof": {"weights": [[11, 1]], "minimum": 0, "budget": -8}, "masks": 51, "free_sixes": 40, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4], "elapsed": 0.04146542499984207}
+{"graph6": "L??CAA_K?o@_Hc", "whole": true, "status": "weighted", "proof": {"weights": [[26, 1]], "minimum": 0, "budget": -8}, "masks": 39, "free_sixes": 34, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.03754168499972366}
+{"graph6": "L??CAA_K?o@_pA", "whole": true, "status": "open", "proof": null, "masks": 255, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.09180618499976845}
+{"graph6": "L??CAA_K?o@_XA", "whole": true, "status": "open", "proof": null, "masks": 271, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.08992765100038014}
+{"graph6": "L??CAA_K?o@_Ha", "whole": true, "status": "open", "proof": null, "masks": 321, "free_sixes": 12, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.10740056299982825}
+{"graph6": "L??CAA_K?o@Ox?", "whole": true, "status": "open", "proof": null, "masks": 144, "free_sixes": 22, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.06327073099964764}
+{"graph6": "L??CAA_K?o@Ot?", "whole": true, "status": "open", "proof": null, "masks": 160, "free_sixes": 21, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.06467143700001543}
+{"graph6": "L??CAA_K?o@Or?", "whole": true, "status": "open", "proof": null, "masks": 179, "free_sixes": 20, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.07050732600009724}
+{"graph6": "L??CAA_K?o@ObC", "whole": true, "status": "open", "proof": null, "masks": 249, "free_sixes": 18, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4], "elapsed": 0.0852188799999567}
+{"graph6": "L??CAA_K?oW_Go", "whole": true, "status": "open", "proof": null, "masks": 232, "free_sixes": 20, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08117536100007783}
+{"graph6": "L??CAA_K?oW_AS", "whole": true, "status": "open", "proof": null, "masks": 240, "free_sixes": 20, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08369371599974329}
+{"graph6": "L??CAA_K?oP_W_", "whole": true, "status": "open", "proof": null, "masks": 233, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0852458510003089}
+{"graph6": "L??CAA_K?oP_QG", "whole": true, "status": "weighted", "proof": {"weights": [[15, 3333], [18, 3333], [21, 6667], [30, 3333], [36, 3333]], "minimum": 6666, "budget": 149993}, "masks": 184, "free_sixes": 21, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.07350939600019046}
+{"graph6": "L??CAA_K?oH_W_", "whole": true, "status": "open", "proof": null, "masks": 242, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08926252399987789}
+{"graph6": "L??CAA_K?oH_Q_", "whole": true, "status": "open", "proof": null, "masks": 148, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0653608190000341}
+{"graph6": "L??CAA_K?oH_I_", "whole": true, "status": "open", "proof": null, "masks": 218, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08242208799993023}
+{"graph6": "L??CAA_K?oH_`O", "whole": true, "status": "open", "proof": null, "masks": 266, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09026132700000744}
+{"graph6": "L??CAA_K?oH_Go", "whole": true, "status": "open", "proof": null, "masks": 269, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09360173200002464}
+{"graph6": "L??CAA_K?oH_@o", "whole": true, "status": "open", "proof": null, "masks": 264, "free_sixes": 12, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.09449914400011039}
+{"graph6": "L??CAA_K?oH_PG", "whole": true, "status": "open", "proof": null, "masks": 136, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06052934899980755}
+{"graph6": "L??CAA_K?oH_DG", "whole": true, "status": "open", "proof": null, "masks": 189, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0762210339999001}
+{"graph6": "L??CAA_K?oH_AS", "whole": true, "status": "open", "proof": null, "masks": 295, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09614157800024259}
+{"graph6": "L??CAA_K?oH_PA", "whole": true, "status": "open", "proof": null, "masks": 237, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08812886800023989}
+{"graph6": "L??CAA_K?oH_@a", "whole": true, "status": "open", "proof": null, "masks": 195, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07635392500014859}
+{"graph6": "L??CAA_K?oH_@Q", "whole": true, "status": "open", "proof": null, "masks": 291, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.10020928300036758}
+{"graph6": "L??CAA_K?oKODA", "whole": true, "status": "weighted", "proof": {"weights": [[6, 1], [9, 1], [15, 1]], "minimum": 1, "budget": 20}, "masks": 68, "free_sixes": 40, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.045670026000152575}
+{"graph6": "L??CAA_K?oHOp?", "whole": true, "status": "open", "proof": null, "masks": 164, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06958507799981817}
+{"graph6": "L??CAA_K?oHOX?", "whole": true, "status": "open", "proof": null, "masks": 160, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06774822499983202}
+{"graph6": "L??CAA_K?oHOT?", "whole": true, "status": "open", "proof": null, "masks": 157, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0658346039999742}
+{"graph6": "L??CAA_K?oHO`O", "whole": true, "status": "open", "proof": null, "masks": 142, "free_sixes": 18, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06355949199996758}
+{"graph6": "L??CAA_K?oHOGo", "whole": true, "status": "open", "proof": null, "masks": 281, "free_sixes": 22, "degree": [0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08852292399978978}
+{"graph6": "L??CAA_K?oHOAo", "whole": true, "status": "open", "proof": null, "masks": 277, "free_sixes": 22, "degree": [0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09174985199979346}
+{"graph6": "L??CAA_K?oHODG", "whole": true, "status": "open", "proof": null, "masks": 199, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07412470200006283}
+{"graph6": "L??CAA_K?oDOp?", "whole": true, "status": "open", "proof": null, "masks": 193, "free_sixes": 19, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07994071900020572}
+{"graph6": "L??CAA_K?o@op?", "whole": true, "status": "open", "proof": null, "masks": 242, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08967903500024477}
+{"graph6": "L??CAA_K?o@oF?", "whole": true, "status": "open", "proof": null, "masks": 60, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.04596442499996556}
+{"graph6": "L??CAA_K?o@oW_", "whole": true, "status": "open", "proof": null, "masks": 244, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08778534300017782}
+{"graph6": "L??CAA_K?o@oQ_", "whole": true, "status": "open", "proof": null, "masks": 147, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0625042809997467}
+{"graph6": "L??CAA_K?o@oDG", "whole": true, "status": "open", "proof": null, "masks": 117, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06352755499983687}
+{"graph6": "L??CAA_K?WL?EG", "whole": true, "status": "open", "proof": null, "masks": 245, "free_sixes": 16, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.09311562099992443}
+{"graph6": "L??CAA_K?WR?SG", "whole": true, "status": "open", "proof": null, "masks": 220, "free_sixes": 20, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.08005285199988066}
+{"graph6": "L??CAA_K?WR?QG", "whole": true, "status": "open", "proof": null, "masks": 184, "free_sixes": 20, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.07231365300003745}
+{"graph6": "L??CAA_K?WJ?W_", "whole": true, "status": "open", "proof": null, "masks": 242, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08594504299981054}
+{"graph6": "L??CAA_K?WJ?E_", "whole": true, "status": "open", "proof": null, "masks": 176, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07302811799991105}
+{"graph6": "L??CAA_K?WJ?H_", "whole": true, "status": "open", "proof": null, "masks": 229, "free_sixes": 12, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08641960799968729}
+{"graph6": "L??CAA_K?WJ?Go", "whole": true, "status": "open", "proof": null, "masks": 299, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.10099579099960465}
+{"graph6": "L??CAA_K?WJ?@o", "whole": true, "status": "open", "proof": null, "masks": 196, "free_sixes": 12, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.07941183399998408}
+{"graph6": "L??CAA_K?WJ?PG", "whole": true, "status": "open", "proof": null, "masks": 157, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06718307700020887}
+{"graph6": "L??CAA_K?WJ?@g", "whole": true, "status": "open", "proof": null, "masks": 102, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.056424523000259796}
+{"graph6": "L??CAA_K?WJ?CW", "whole": true, "status": "open", "proof": null, "masks": 306, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09958514300024035}
+{"graph6": "L??CAA_K?WJ?AW", "whole": true, "status": "open", "proof": null, "masks": 239, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09255054699997345}
+{"graph6": "L??CAA_K?WJ?@c", "whole": true, "status": "open", "proof": null, "masks": 138, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.061933074000080524}
+{"graph6": "L??CAA_K?WJ?@S", "whole": true, "status": "open", "proof": null, "masks": 198, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.0805239160004021}
+{"graph6": "L??CAA_K?WF?SG", "whole": true, "status": "open", "proof": null, "masks": 199, "free_sixes": 20, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.07567685499998333}
+{"graph6": "L??CAA_K?WKOe?", "whole": true, "status": "open", "proof": null, "masks": 231, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08571254199978284}
+{"graph6": "L??CAA_K?WDOp?", "whole": true, "status": "open", "proof": null, "masks": 263, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09214771200004179}
+{"graph6": "L??CAA_K?WDOd?", "whole": true, "status": "open", "proof": null, "masks": 216, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08460199799992552}
+{"graph6": "L??CAA_K?WBOq?", "whole": true, "status": "open", "proof": null, "masks": 255, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09230595200006064}
+{"graph6": "L??CAA_K?WBOp?", "whole": true, "status": "open", "proof": null, "masks": 243, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08994425699984276}
+{"graph6": "L??CAA_K?WBOX?", "whole": true, "status": "open", "proof": null, "masks": 202, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08270919699998558}
+{"graph6": "L??CAA_K?WBOd?", "whole": true, "status": "open", "proof": null, "masks": 201, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08080958800019289}
+{"graph6": "L??CAA_K?WBOW_", "whole": true, "status": "open", "proof": null, "masks": 258, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08952285299983487}
+{"graph6": "L??CA?oI?oO_X_", "whole": true, "status": "open", "proof": null, "masks": 149, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4], "elapsed": 0.07091320999961681}
+{"graph6": "L??CA?oI?oO_RG", "whole": true, "status": "open", "proof": null, "masks": 172, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.07051511600002414}
+{"graph6": "L??CA?oI?oO_Hg", "whole": true, "status": "weighted", "proof": {"weights": [[38, 1]], "minimum": 0, "budget": -8}, "masks": 51, "free_sixes": 32, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.04469050799980323}
+{"graph6": "L??CA?oI?oO_Bg", "whole": true, "status": "open", "proof": null, "masks": 234, "free_sixes": 12, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.09627021999995122}
+{"graph6": "L??CA?oI?oW_@o", "whole": true, "status": "open", "proof": null, "masks": 183, "free_sixes": 12, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.08195577000014964}
+{"graph6": "L??CA?oI?oW_BG", "whole": true, "status": "open", "proof": null, "masks": 229, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08895275899976696}
+{"graph6": "L??CA?oICGY?BG", "whole": true, "status": "open", "proof": null, "masks": 275, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09376314199971603}
+{"graph6": "L??CA?oICGY?AW", "whole": true, "status": "open", "proof": null, "masks": 210, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08037656799979231}
+{"graph6": "L??CA?oICGY?CQ", "whole": true, "status": "open", "proof": null, "masks": 230, "free_sixes": 21, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.0823903870000322}
+{"graph6": "L??CA?oICGJ?H_", "whole": true, "status": "open", "proof": null, "masks": 259, "free_sixes": 11, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09986184999979741}
+{"graph6": "L??CA?oICGJ?cO", "whole": true, "status": "open", "proof": null, "masks": 188, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07710968099991078}
+{"graph6": "L??CA?oICGJ?HO", "whole": true, "status": "open", "proof": null, "masks": 176, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07167972599972927}
+{"graph6": "L??CA?oICGJ?@o", "whole": true, "status": "open", "proof": null, "masks": 229, "free_sixes": 11, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.09068687999979375}
+{"graph6": "L??CA?oICGJ?AW", "whole": true, "status": "open", "proof": null, "masks": 239, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09176875000002838}
+{"graph6": "L??CA?oICGK_EA", "whole": true, "status": "open", "proof": null, "masks": 145, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0649215200000981}
+{"graph6": "L??CA?oICGK_CQ", "whole": true, "status": "open", "proof": null, "masks": 180, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07596469800000705}
+{"graph6": "L??CA?oICGQ_QG", "whole": true, "status": "open", "proof": null, "masks": 198, "free_sixes": 20, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07596268599991163}
+{"graph6": "L??CA?oICGQ_SA", "whole": true, "status": "open", "proof": null, "masks": 207, "free_sixes": 21, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.0804547369998545}
+{"graph6": "L??CA?oICGQ_EA", "whole": true, "status": "open", "proof": null, "masks": 150, "free_sixes": 18, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.06566932199984876}
+{"graph6": "L??CA?oICGI_W_", "whole": true, "status": "open", "proof": null, "masks": 172, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07082592599999771}
+{"graph6": "L??CA?oICGI_H_", "whole": true, "status": "open", "proof": null, "masks": 260, "free_sixes": 13, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09231197799999791}
+{"graph6": "L??CA?oICGI_cO", "whole": true, "status": "open", "proof": null, "masks": 260, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09186683300004006}
+{"graph6": "L??CA?oICGI_aO", "whole": true, "status": "open", "proof": null, "masks": 183, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07082577399978618}
+{"graph6": "L??CA?oICGI_Go", "whole": true, "status": "open", "proof": null, "masks": 174, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07527661499989335}
+{"graph6": "L??CA?oICGI_Ao", "whole": true, "status": "open", "proof": null, "masks": 143, "free_sixes": 12, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.06628082599991103}
+{"graph6": "L??CA?oICGI_QG", "whole": true, "status": "open", "proof": null, "masks": 281, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09607957700018233}
+{"graph6": "L??CA?oICGI_Ag", "whole": true, "status": "open", "proof": null, "masks": 213, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08400159999973766}
+{"graph6": "L??CA?oICGI_AW", "whole": true, "status": "open", "proof": null, "masks": 204, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07797912300020471}
+{"graph6": "L??CA?oICGI_QA", "whole": true, "status": "open", "proof": null, "masks": 180, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0730835589997696}
+{"graph6": "L??CA?oICGI_EA", "whole": true, "status": "open", "proof": null, "masks": 150, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06521427200004837}
+{"graph6": "L??CA?oICGI_Aa", "whole": true, "status": "open", "proof": null, "masks": 102, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.056715349000114657}
+{"graph6": "L??CA?oICGI_CQ", "whole": true, "status": "open", "proof": null, "masks": 239, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08722078200025862}
+{"graph6": "L??CA?oICGI_AQ", "whole": true, "status": "open", "proof": null, "masks": 143, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06699271299976317}
+{"graph6": "L??CA?oICGB_W_", "whole": true, "status": "open", "proof": null, "masks": 125, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06107710100013719}
+{"graph6": "L??CA?oICGB_H_", "whole": true, "status": "open", "proof": null, "masks": 123, "free_sixes": 12, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06884555199985698}
+{"graph6": "L??CA?oICGB_QG", "whole": true, "status": "open", "proof": null, "masks": 231, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08575676200007365}
+{"graph6": "L??CA?oICGB_SA", "whole": true, "status": "open", "proof": null, "masks": 156, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07125136300010126}
+{"graph6": "L??CA?oICGGos?", "whole": true, "status": "open", "proof": null, "masks": 268, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09501186599982248}
+{"graph6": "L??CA?oICGGoe?", "whole": true, "status": "open", "proof": null, "masks": 175, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07683578700016369}
+{"graph6": "L??CA?oICGGod?", "whole": true, "status": "open", "proof": null, "masks": 240, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08799235100013902}
+{"graph6": "L??CA?oICGGoT?", "whole": true, "status": "open", "proof": null, "masks": 250, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08700799200005349}
+{"graph6": "L??CA?oICGGoD_", "whole": true, "status": "open", "proof": null, "masks": 282, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09736054099994362}
+{"graph6": "L??CA?oICGGocO", "whole": true, "status": "open", "proof": null, "masks": 276, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09500383200020224}
+{"graph6": "L??CA?oICGGoHO", "whole": true, "status": "open", "proof": null, "masks": 341, "free_sixes": 12, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.10694292399966798}
+{"graph6": "L??CA?oICGGoEG", "whole": true, "status": "weighted", "proof": {"weights": [[9, 1], [15, 1]], "minimum": 1, "budget": 14}, "masks": 56, "free_sixes": 48, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.044936047999726725}
+{"graph6": "L??CA?oICGGoAW", "whole": true, "status": "open", "proof": null, "masks": 389, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.12171624599977804}
+{"graph6": "L??CA?oICGCos?", "whole": true, "status": "open", "proof": null, "masks": 309, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.10603614000001471}
+{"graph6": "L??CA?oICGCoBG", "whole": true, "status": "open", "proof": null, "masks": 348, "free_sixes": 14, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.11087848399984068}
+{"graph6": "L??CA?oICGCocA", "whole": true, "status": "weighted", "proof": {"weights": [[12, 1]], "minimum": 1, "budget": 8}, "masks": 39, "free_sixes": 42, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.0407483530002537}
+{"graph6": "L??CA?oICGAos?", "whole": true, "status": "open", "proof": null, "masks": 304, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.10433228500005498}
+{"graph6": "L??CA?oICGAoq?", "whole": true, "status": "open", "proof": null, "masks": 284, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09835439000016777}
+{"graph6": "L??CA?oICGAoX?", "whole": true, "status": "open", "proof": null, "masks": 239, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08725802699973428}
+{"graph6": "L??CA?oICGAob?", "whole": true, "status": "open", "proof": null, "masks": 201, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07986604699999589}
+{"graph6": "L??CA?oICGAoF?", "whole": true, "status": "open", "proof": null, "masks": 117, "free_sixes": 12, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0675071749997187}
+{"graph6": "L??CA?oICGAoB_", "whole": true, "status": "open", "proof": null, "masks": 210, "free_sixes": 10, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0874191940001765}
+{"graph6": "L??CA?oICGAoQG", "whole": true, "status": "open", "proof": null, "masks": 441, "free_sixes": 12, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.1405399860000216}
+{"graph6": "L??CA?oICGAoBG", "whole": true, "status": "open", "proof": null, "masks": 426, "free_sixes": 10, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.13570087700009026}
+{"graph6": "L??CA?oICGAocA", "whole": true, "status": "weighted", "proof": {"weights": [[29, 1]], "minimum": 0, "budget": -8}, "masks": 81, "free_sixes": 44, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.05178108700010853}
+{"graph6": "L??CA?oICGAoaA", "whole": true, "status": "weighted", "proof": {"weights": [[9, 1], [12, 1], [33, 1]], "minimum": 1, "budget": 20}, "masks": 21, "free_sixes": 36, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.03413710799986802}
+{"graph6": "L??CA?oICGHCCS", "whole": true, "status": "open", "proof": null, "masks": 238, "free_sixes": 18, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0895946030000232}
+{"graph6": "L??CA?oICG@cSC", "whole": true, "status": "open", "proof": null, "masks": 271, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0953267249997225}
+{"graph6": "L??CA?oICG@cCc", "whole": true, "status": "open", "proof": null, "masks": 231, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08805673000006209}
+{"graph6": "L??CA?oICG@ccA", "whole": true, "status": "weighted", "proof": {"weights": [[2, 1]], "minimum": 0, "budget": -8}, "masks": 27, "free_sixes": 38, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.03718825399982961}
+{"graph6": "L??CA?oICG@cSA", "whole": true, "status": "open", "proof": null, "masks": 213, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08320891900029892}
+{"graph6": "L??CA?oICG@cCa", "whole": true, "status": "open", "proof": null, "masks": 129, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.06250712199971531}
+{"graph6": "L??CA?oI?g@_qG", "whole": true, "status": "open", "proof": null, "masks": 180, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4], "elapsed": 0.07772979999981544}
+{"graph6": "L??CA?oI?gX?S_", "whole": true, "status": "open", "proof": null, "masks": 194, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07568843700028083}
+{"graph6": "L??CA?oI?gX?Q_", "whole": true, "status": "open", "proof": null, "masks": 288, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09567044699997496}
+{"graph6": "L??CA?oI?gX?E_", "whole": true, "status": "open", "proof": null, "masks": 201, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07683595300022716}
+{"graph6": "L??CA?oI?gX?H_", "whole": true, "status": "open", "proof": null, "masks": 142, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06701615100018898}
+{"graph6": "L??CA?oI?gX?@o", "whole": true, "status": "open", "proof": null, "masks": 110, "free_sixes": 12, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.05727437399991686}
+{"graph6": "L??CA?oI?gX?`G", "whole": true, "status": "open", "proof": null, "masks": 289, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0984797190003519}
+{"graph6": "L??CA?oI?gX?@c", "whole": true, "status": "open", "proof": null, "masks": 156, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06717057500009105}
+{"graph6": "L??CA?oI?gX?Aa", "whole": true, "status": "open", "proof": null, "masks": 275, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.09287837499960006}
+{"graph6": "L??CA?oI?gR?BG", "whole": true, "status": "open", "proof": null, "masks": 279, "free_sixes": 12, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.09884339200016257}
+{"graph6": "L??CA?oI?gP_E_", "whole": true, "status": "open", "proof": null, "masks": 159, "free_sixes": 12, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07728088700014268}
+{"graph6": "L??CA?oI?gP_Ag", "whole": true, "status": "open", "proof": null, "masks": 264, "free_sixes": 10, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.10288783799978773}
+{"graph6": "L??CA?oI?gP_PC", "whole": true, "status": "open", "proof": null, "masks": 222, "free_sixes": 15, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08564810400002898}
+{"graph6": "L??CA?oI?gP_@c", "whole": true, "status": "open", "proof": null, "masks": 201, "free_sixes": 12, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.08453907699959018}
+{"graph6": "L??CA?oI?gD_aG", "whole": true, "status": "open", "proof": null, "masks": 144, "free_sixes": 16, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.06874986100001479}
+{"graph6": "L??CA?oI?g@cEC", "whole": true, "status": "weighted", "proof": {"weights": [[24, 1]], "minimum": 1, "budget": 6}, "masks": 18, "free_sixes": 48, "degree": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 3], "elapsed": 0.034782181000082346}
+{"graph6": "L??CA?oI?gOaH_", "whole": true, "status": "open", "proof": null, "masks": 219, "free_sixes": 16, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.083445132000179}
+{"graph6": "L??CA?oI?gOaQA", "whole": true, "status": "open", "proof": null, "masks": 198, "free_sixes": 17, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.07608194400017965}
+{"graph6": "L??CA?oI?gOaAa", "whole": true, "status": "open", "proof": null, "masks": 126, "free_sixes": 16, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.0643544340000517}
+{"graph6": "L??CE@_K?o@_S_", "whole": true, "status": "open", "proof": null, "masks": 234, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08587617100010903}
+{"graph6": "L??CE@_K?o@_K_", "whole": true, "status": "open", "proof": null, "masks": 157, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06829779200006669}
+{"graph6": "L??CE@_K?o@_Q_", "whole": true, "status": "open", "proof": null, "masks": 245, "free_sixes": 11, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08791556699998182}
+{"graph6": "L??CE@_K?o@_I_", "whole": true, "status": "open", "proof": null, "masks": 169, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06854201699979967}
+{"graph6": "L??CE@_K?o@_E_", "whole": true, "status": "open", "proof": null, "masks": 118, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.05520994500011511}
+{"graph6": "L??CE@_K?o@_P_", "whole": true, "status": "open", "proof": null, "masks": 240, "free_sixes": 9, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.08722906899993177}
+{"graph6": "L??CE@_K?o@_H_", "whole": true, "status": "open", "proof": null, "masks": 171, "free_sixes": 10, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.0687975469995763}
+{"graph6": "L??CE@_K?o@_D_", "whole": true, "status": "open", "proof": null, "masks": 122, "free_sixes": 11, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.0585212250002769}
+{"graph6": "L??CE@_K?o@_B_", "whole": true, "status": "open", "proof": null, "masks": 91, "free_sixes": 12, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.0507276000003003}
+{"graph6": "L??CE@_K?o@_HO", "whole": true, "status": "open", "proof": null, "masks": 198, "free_sixes": 11, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.0749439659998643}
+{"graph6": "L??CE@_K?o@_DO", "whole": true, "status": "open", "proof": null, "masks": 134, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06255290099988997}
+{"graph6": "L??CE@_K?o@_`G", "whole": true, "status": "open", "proof": null, "masks": 202, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07376287300030526}
+{"graph6": "L??CE@_K?o@_DG", "whole": true, "status": "open", "proof": null, "masks": 180, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.0715236390001337}
+{"graph6": "L??CE@_K?o@_Oc", "whole": true, "status": "open", "proof": null, "masks": 338, "free_sixes": 11, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.10674836099997265}
+{"graph6": "L??CE@_K?o@_`A", "whole": true, "status": "open", "proof": null, "masks": 287, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09591439099995114}
+{"graph6": "L??CE@_K?o@_PA", "whole": true, "status": "open", "proof": null, "masks": 307, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09871236300023156}
+{"graph6": "L??CE@_K?o@Op?", "whole": true, "status": "open", "proof": null, "masks": 120, "free_sixes": 16, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.05477788300004249}
+{"graph6": "L??CE@_K?o@Oh?", "whole": true, "status": "open", "proof": null, "masks": 137, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06045478199985155}
+{"graph6": "L??CE@_K?o@Od?", "whole": true, "status": "open", "proof": null, "masks": 154, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06286363499975778}
+{"graph6": "L??CE@_K?o@Ob?", "whole": true, "status": "open", "proof": null, "masks": 172, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06697907100033262}
+{"graph6": "L??CE@_K?c@_q?", "whole": true, "status": "open", "proof": null, "masks": 139, "free_sixes": 17, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.061669159999837575}
+{"graph6": "L??CE@_K?c@_i?", "whole": true, "status": "open", "proof": null, "masks": 169, "free_sixes": 15, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06650679200038212}
+{"graph6": "L??CE@_K?c@_e?", "whole": true, "status": "open", "proof": null, "masks": 201, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.078253266000047}
+{"graph6": "L??CE@AK@OB?p?", "whole": true, "status": "open", "proof": null, "masks": 198, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08605403299998216}
+{"graph6": "L??CE@AK@OB?h?", "whole": true, "status": "open", "proof": null, "masks": 251, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09516611399976682}
+{"graph6": "L??CE@AK@OB?BC", "whole": true, "status": "open", "proof": null, "masks": 473, "free_sixes": 10, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.14156166599968856}
+{"graph6": "L??CE@AK@OA_q?", "whole": true, "status": "open", "proof": null, "masks": 282, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09436766599992552}
+{"graph6": "L??CE@AK@OA_e?", "whole": true, "status": "open", "proof": null, "masks": 256, "free_sixes": 11, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.09215292399994723}
+{"graph6": "L??CE@AK@OA_b?", "whole": true, "status": "open", "proof": null, "masks": 288, "free_sixes": 8, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.101860552999824}
+{"graph6": "L??CE@AK@OA_J?", "whole": true, "status": "open", "proof": null, "masks": 198, "free_sixes": 10, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.08676159099968572}
+{"graph6": "L??CE@AK@OA_aC", "whole": true, "status": "open", "proof": null, "masks": 480, "free_sixes": 11, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.14390661500010538}
+{"graph6": "L??CE@AK@OA_EC", "whole": true, "status": "weighted", "proof": {"weights": [[35, 1]], "minimum": 0, "budget": -8}, "masks": 143, "free_sixes": 35, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06229691799990178}
+{"graph6": "L??CE@AK@OA_BC", "whole": true, "status": "open", "proof": null, "masks": 737, "free_sixes": 5, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.20474863800018284}
+{"graph6": "L??CE@AK@OA_EA", "whole": true, "status": "weighted", "proof": {"weights": [[27, 1]], "minimum": 1, "budget": 7}, "masks": 55, "free_sixes": 50, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.04203149100021619}
+{"graph6": "L??CE@AK@OA_`A", "whole": true, "status": "open", "proof": null, "masks": 367, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.11244527900043977}
+{"graph6": "L??CE@AK@OA_HA", "whole": true, "status": "weighted", "proof": {"weights": [[32, 1]], "minimum": 0, "budget": -8}, "masks": 55, "free_sixes": 30, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.042560100999708084}
+{"graph6": "L??CE@AK@OA_BA", "whole": true, "status": "weighted", "proof": {"weights": [[12, 1]], "minimum": 1, "budget": 7}, "masks": 55, "free_sixes": 40, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.04099438799994459}
+{"graph6": "L??CB@OKCO@_Q_", "whole": true, "status": "open", "proof": null, "masks": 179, "free_sixes": 12, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.07678092800006198}
+{"graph6": "L??CB@OKCO@_DO", "whole": true, "status": "open", "proof": null, "masks": 238, "free_sixes": 12, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08663792300012574}
+{"graph6": "L??CB@OI?oO_DO", "whole": true, "status": "open", "proof": null, "masks": 235, "free_sixes": 12, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08505751699976827}
+{"graph6": "L??CB@OI?g@_cO", "whole": true, "status": "open", "proof": null, "masks": 233, "free_sixes": 12, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08656302100007451}
+{"graph6": "L??CB@OI?g@_`O", "whole": true, "status": "open", "proof": null, "masks": 217, "free_sixes": 13, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.08326930000021093}
+{"graph6": "L?AA@?OAF?B_c_", "whole": true, "status": "open", "proof": null, "masks": 282, "free_sixes": 18, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.09545345600008659}
+{"graph6": "L?AA@?OAF?B_?w", "whole": true, "status": "open", "proof": null, "masks": 133, "free_sixes": 14, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.06268275499996889}
+{"graph6": "L?AA@?OAF?AoR?", "whole": true, "status": "open", "proof": null, "masks": 236, "free_sixes": 17, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.0899848409999322}
+{"graph6": "L?AA@?OAF?AocO", "whole": true, "status": "open", "proof": null, "masks": 234, "free_sixes": 16, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.0879581879999023}
+{"graph6": "L?AA@?OAF?AoPO", "whole": true, "status": "open", "proof": null, "masks": 204, "free_sixes": 14, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.08105814800001099}
+{"graph6": "L?AA@?OAF??wT?", "whole": true, "status": "open", "proof": null, "masks": 156, "free_sixes": 16, "degree": [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3], "elapsed": 0.07051863200013031}
+{"graph6": "L?AA@?Oa?WM?g_", "whole": true, "status": "open", "proof": null, "masks": 401, "free_sixes": 14, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.12499587899992548}
+{"graph6": "L?AA@?Oa?WM??w", "whole": true, "status": "open", "proof": null, "masks": 209, "free_sixes": 10, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.09619342999985747}
+{"graph6": "L?AA@?Oa?WKOoO", "whole": true, "status": "weighted", "proof": {"weights": [[21, 1]], "minimum": 1, "budget": 7}, "masks": 39, "free_sixes": 52, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.03917651700021452}
+{"graph6": "L?AA@?O`AODOAo", "whole": true, "status": "no-attachment", "proof": null, "masks": 0, "free_sixes": 72, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.029690817999835417}
+{"graph6": "L?AA@AODAO@Ow?", "whole": true, "status": "open", "proof": null, "masks": 618, "free_sixes": 9, "degree": [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "elapsed": 0.18300111000007746}
+{"graph6": "L?AA@AODAO@Op?", "whole": true, "status": "weighted", "proof": {"weights": [[5, 1]], "minimum": 0, "budget": -8}, "masks": 57, "free_sixes": 40, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.04232647700018788}
+{"graph6": "L?AA@AODAO@OcG", "whole": true, "status": "no-attachment", "proof": null, "masks": 0, "free_sixes": 80, "degree": [1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3], "elapsed": 0.029954571000416763}
+{"graph6": "L?AA@ACS?cD?aO", "whole": true, "status": "weighted", "proof": {"weights": [[21, 1]], "minimum": 1, "budget": 7}, "masks": 33, "free_sixes": 55, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.037898886000220955}
+{"graph6": "L?AA@ACS?cD?QO", "whole": true, "status": "weighted", "proof": {"weights": [[27, 1]], "minimum": 1, "budget": 7}, "masks": 7, "free_sixes": 63, "degree": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "elapsed": 0.0324399370001629}

@@ -1,0 +1,10 @@
+Sat Dec 12 12:51:27 UTC 2026
+$ lake build
+✔ [8733/8742] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (39s)
+✔ [8739/8742] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (95s)
+✔ [8740/8743] Built FormalConjecturesForMathlib.Analysis.HasGaps (40s)
+
+real	6m0.075s
+user	0m29.347s
+sys	1m3.070s
+exit=124

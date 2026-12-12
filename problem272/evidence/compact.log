@@ -1,0 +1,28 @@
+.lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/272.lean: OK
+Writing compact check inputs to <work>
+73d6c3145538e088b640ec7739faceb41a52e1b12d29b05a6304561ab676c4cc  <work>/Test.lean
+6199a36034bfa27dbbd9bc4a886745b21e2bff76ce963143713c7c9f69a9ee57  <work>/VerifyTest.lean
+'Erdos272.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.card_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.arithGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.eq_singleton_of_empty_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.empty_notMem_of_one_lt_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.isClique_iff_isArithInterSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.exists_clique_of_empty_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.exists_family_iff_exists_isNClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.maxArithInterCard_eq_cliqueNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.maxArithInterCard_lt_iff_cliqueFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.isAP_of_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.inter_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.pair_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.common_of_singleton_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.insert_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.pair_mem_iff_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.two_le_card_of_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.pair_or_min_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.IsArithInterSet.exists_subfamily_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked all 19 named declarations, including nested names.
+
+real	0m11.075s
+user	0m4.928s
+sys	0m3.274s
