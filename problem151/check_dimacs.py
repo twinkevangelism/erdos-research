@@ -9,6 +9,13 @@ from math import comb
 import subprocess
 import sys
 
+if __package__:
+    from .audit_r36_catalogue import rows_of
+    from .omega4_probe import direct_is_free, mask_of
+else:
+    from audit_r36_catalogue import rows_of
+    from omega4_probe import direct_is_free, mask_of
+
 
 def read_calibration(file):
     """Require every labeled graph of orders 1 through 5 exactly once."""
@@ -33,6 +40,19 @@ def read_calibration(file):
     if missing:
         raise ValueError(f"missing graph {min(missing)} ({len(missing)} missing in total)")
     return graphs
+
+
+def check_free_numbers(graphs):
+    """Cross-check the shared C++ clique enumeration from the definition."""
+    for (n, edge_mask), beta in graphs.items():
+        edges = (pair for bit, pair in enumerate(combinations(range(n), 2))
+                 if edge_mask & (1 << bit))
+        rows = rows_of(n, edges)
+        expected = max(mask.bit_count() for mask in range(1 << n)
+                       if direct_is_free(rows, mask))
+        if beta != expected:
+            raise ValueError(f"free-number mismatch: n={n} edge_mask={edge_mask} "
+                             f"beta={beta} expected={expected}")
 
 
 def load_z3():
@@ -110,6 +130,12 @@ def check_controls(binary, decide):
             witness = [int(v) for v in result[1:]]
             if len(witness) != k or len(set(witness)) != k or any(v < 0 or v >= n for v in witness):
                 raise ValueError(f"control {label}, k={k}: invalid witness {witness}")
+            rows = rows_of(n, (map(int, line.split()) for line in edges.splitlines()))
+            # Isolates cannot belong to a forbidden clique of size at least two.
+            # Skipping them keeps the 64-vertex control a two-vertex check.
+            selected = mask_of(v for v in witness if rows[v])
+            if not direct_is_free(rows, selected):
+                raise ValueError(f"control {label}, k={k}: witness contains a maximal clique")
         elif result != ["NO", "FREE", "SET"]:
             raise ValueError(f"control {label}, k={k}: expected no free set")
         verdict = "free set" if expected else "no free set"
@@ -120,6 +146,7 @@ def main():
     binary, calibration = sys.argv[1:]
     with open(calibration, newline="", encoding="ascii") as file:
         graphs = read_calibration(file)
+    check_free_numbers(graphs)
     z3 = load_z3()
     cfg = z3.Z3_mk_config()
     context = z3.Z3_mk_context(cfg)

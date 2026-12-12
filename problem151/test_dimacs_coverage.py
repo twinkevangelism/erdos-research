@@ -1,13 +1,15 @@
 """Regression tests for the calibration CSV and threshold replay, without Z3."""
 
 import csv
+from contextlib import redirect_stdout
 from io import StringIO
 import unittest
+from unittest.mock import Mock, patch
 
 if __package__:
-    from .check_dimacs import read_calibration, replay
+    from .check_dimacs import check_controls, check_free_numbers, read_calibration, replay
 else:
-    from check_dimacs import read_calibration, replay
+    from check_dimacs import check_controls, check_free_numbers, read_calibration, replay
 
 
 HEADER = "n,edge_mask,beta\n"
@@ -74,6 +76,32 @@ class CalibrationTests(unittest.TestCase):
         graphs[2, 0] = 1
         with self.assertRaisesRegex(ValueError, "mismatch: n=2 edge_mask=0 k=2 beta=1"):
             replay(graphs, lambda n, k, edges: True)
+
+    def test_wrong_beta_even_if_solver_agrees(self):
+        # Edges 01, 02, 12 form one maximal triangle. Vertex 3 is isolated.
+        check_free_numbers({(4, 11): 3, (4, 0): 4, (4, 31): 3})
+        with self.assertRaisesRegex(ValueError, "beta=2 expected=3"):
+            check_free_numbers({(4, 11): 2})
+
+    def test_query_witness_must_be_free(self):
+        def decide(n, k, edges):
+            return not edges or k < n
+
+        def check(triangle, diamond, bit63):
+            no = "NO FREE SET"
+            replies = ["FREE", "FREE 0 1 2 3", triangle, no, diamond, no, bit63, no]
+            with patch("subprocess.run", side_effect=[Mock(stdout=s) for s in replies]), \
+                    redirect_stdout(StringIO()):
+                check_controls("stub", decide)
+
+        valid = ["FREE 0 2 3", "FREE 0 2 3", "FREE " + " ".join(map(str, range(63)))]
+        check(*valid)
+        for i, bad in enumerate(("FREE 0 1 2", "FREE 0 1 2",
+                                 "FREE 0 " + " ".join(map(str, range(2, 64))))):
+            replies = valid.copy()
+            replies[i] = bad
+            with self.subTest(control=i), self.assertRaisesRegex(ValueError, "maximal clique"):
+                check(*replies)
 
 
 if __name__ == "__main__":

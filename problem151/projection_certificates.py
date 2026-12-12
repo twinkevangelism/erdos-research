@@ -160,10 +160,15 @@ def generate(inputs, milliseconds, seed, lone_linear):
 
 def replay(reports, lone_linear=False):
     tally = Counter()
+    seen = set()
     for row in reports:
         p = row["profile"]
         if len(p) != len(MASKS) or any(type(n) is not int or n < 0 for n in p):
             raise AssertionError("invalid profile counts")
+        key = tuple(p)
+        if key in seen:
+            raise AssertionError("duplicate projection profile")
+        seen.add(key)
         _, todo = arithmetic(p)
         calculated = {item["edges"] for item in row["proved"]}
         pending = set(row["unresolved"])
@@ -195,7 +200,10 @@ def main():
     parser.add_argument("--milliseconds", type=int, default=250)
     args = parser.parse_args()
     if args.replay:
-        print(dict(replay(json.loads(args.input.read_text()), args.lone_linear)))
+        reports = json.loads(args.input.read_text())
+        if not isinstance(reports, list) or not reports:
+            parser.error("expected a nonempty list of projection profiles")
+        print(dict(replay(reports, args.lone_linear)))
     else:
         entries = [json.loads(l) for l in args.input.read_text().splitlines()]
         seed = {}

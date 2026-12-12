@@ -2,6 +2,9 @@
 
 import json
 from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from projection_certificates import check, replay
@@ -44,10 +47,33 @@ class ProjectionCertificateTests(unittest.TestCase):
                          (w - 3, w - 4))
 
     def test_original_integer_corpus(self):
-        self.assertEqual(replay(json.loads(CORPUS.read_text())), {
+        reports = json.loads(CORPUS.read_text())
+        checkpoint = CORPUS.with_name("profile_rows.jsonl")
+        rows = map(json.loads, checkpoint.read_text().splitlines())
+        expected = [tuple(r["profile"]) for r in rows if r["status"] == "unsat"]
+        self.assertEqual(len(set(expected)), 14)
+        self.assertCountEqual([tuple(r["profile"]) for r in reports], expected)
+        self.assertEqual(replay(reports), {
             "verified_edge_counts": 27, "excluded_profiles": 9,
             "unresolved_edge_counts": 9, "unresolved_profiles": 5,
         })
+
+    def test_duplicate_profile_preserving_totals(self):
+        reports = json.loads(CORPUS.read_text())
+        self.assertEqual(replay(reports[:1])["excluded_profiles"], 1)
+        reports[2] = reports[0]  # Both rows prove one edge count with none pending.
+        with self.assertRaisesRegex(AssertionError, "duplicate projection profile"):
+            replay(reports)
+
+    def test_empty_replay_cli(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "empty.json"
+            path.write_text("[]")
+            script = CORPUS.with_name("projection_certificates.py")
+            result = subprocess.run([sys.executable, "-BOO", script, "--replay", path],
+                                    text=True, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("nonempty list", result.stderr)
 
     def test_tampered_replay(self):
         for field in ("weights", "minimum", "budget", "edges", "coverage", "profile"):

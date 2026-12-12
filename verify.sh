@@ -20,5 +20,6 @@ python3 -BOO problem151/test_dimacs_coverage.py
 python3 -BOO problem151/test_projection_certificates.py
 python3 -BOO problem151/order50/test_swap_cap.py
 python3 -B test_python_verifiers.py
+python3 -BOO problem963/check_witness.py
 python3 -BOO problem963/test_worker_status.py > "$run/workers.log"
 echo "Lean audits and verifier regression checks passed."
