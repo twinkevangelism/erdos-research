@@ -1,0 +1,66 @@
+1642150 bytes SHA-256 2a3841a82fe8993b9504686e63383fb9ef37669f2ffbd34cd974334227733160
+verified n=13, target=80 nonstar all roots 0..299 (300 tested, 0 reflected, count leaves 0, color leaves 873438, branches 163372, common-point leaves 6264)
+
+real 1m2.844s
+user 0m25.221s
+sys 0m1.592s
+
+13 [300, 0, 0, 873438, 163372, 6264] nodes 1043074 raw 1642150 2a3841a82fe8993b9504686e63383fb9ef37669f2ffbd34cd974334227733160
+
+3491729 bytes SHA-256 f76e8f64e60929c8ea909363dbd5f522b44013256d9accfaa416c0c5199be77d
+verified n=14, target=93 nonstar partial roots 0..583 (322 tested, 262 reflected, count leaves 0, color leaves 944803, branches 1688358, common-point leaves 26318)
+
+real 1m12.284s
+user 0m36.088s
+sys 0m0.420s
+
+925873 bytes SHA-256 ef7cc0bc0f1ec370fcff408aaefd285e6891fc715a18f851c3bd10041b6e290f
+verified n=14, target=93 nonstar partial roots 584..681 (24 tested, 74 reflected, count leaves 0, color leaves 633940, branches 177846, common-point leaves 277)
+
+real 0m37.734s
+user 0m24.503s
+sys 0m0.493s
+
+3657544 bytes SHA-256 7479e2589969f1fa1fad2d1792d0c821ebd55ddad6333a77a2ae74d256d119ca
+verified n=14, target=93 nonstar partial roots 682..689 (8 tested, 0 reflected, count leaves 0, color leaves 2241337, branches 1356228, common-point leaves 407)
+
+real 2m25.439s
+user 1m35.320s
+sys 0m1.942s
+
+887850 bytes SHA-256 7f8d9a16c29ac047d424752ef6e4fab3c7b5837de53b23b15084ed27915b0af0
+verified n=14, target=93 nonstar partial roots 690..699 (9 tested, 1 reflected, count leaves 0, color leaves 656040, branches 166113, common-point leaves 319)
+
+real 0m46.833s
+user 0m28.803s
+sys 0m1.024s
+
+831512 bytes SHA-256 0277639b6ed68aca412fcd37bb58d9d9dc4ebca9a02d42ddd52f182e44b4e703
+verified n=14, target=93 nonstar partial roots 700..741 (12 tested, 30 reflected, count leaves 0, color leaves 673269, branches 73383, common-point leaves 152)
+
+real 0m27.300s
+user 0m21.908s
+sys 0m0.271s
+
+1223970 bytes SHA-256 b8a9749717129497873912086e7359f253f74848a4d033266e8e83021029c173
+verified n=14, target=93 nonstar partial roots 742..742 (1 tested, 0 reflected, count leaves 0, color leaves 1085089, branches 126975, common-point leaves 292)
+
+real 1m49.818s
+user 1m12.194s
+sys 0m1.993s
+
+4921308 bytes SHA-256 c3a7f2bc51923485bd294eb49d3abe1be6445c86d29c41f1732c4d5bb403cc25
+verified n=14, target=93 nonstar partial roots 743..743 (1 tested, 0 reflected, count leaves 0, color leaves 2831599, branches 1879476, common-point leaves 198673)
+
+real 4m50.746s
+user 3m49.922s
+sys 0m4.267s
+
+5705278 bytes SHA-256 436b2c7d43d20258e70d5a7701482c0fb221e13727620b14a437f7b8df566d45
+verified n=14, target=93 nonstar partial roots 744..751 (3 tested, 5 reflected, count leaves 0, color leaves 4076557, branches 1495901, common-point leaves 98314)
+
+real 6m4.275s
+user 4m48.986s
+sys 0m5.034s
+
+14 [380, 372, 0, 13142634, 6964280, 324752] nodes 20431666 raw 21645064 05e744ee14ff21fe1c9a2e7a41c9cbdee155185b29b639addc7629c1cf4f7af1

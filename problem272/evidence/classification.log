@@ -1,0 +1,40 @@
+n=5 large sets over eligible centres=5
+n=6 large sets over eligible centres=32
+n=7 large sets over eligible centres=126
+n=8 large sets over eligible centres=396
+n=9 large sets over eligible centres=219
+n=10 large sets over eligible centres=932
+n=11 large sets over eligible centres=2904
+n=12 large sets over eligible centres=7924
+n=13 large sets over eligible centres=4017
+n=14 large sets over eligible centres=16200
+n=15 large sets over eligible centres=48834
+
+real	0m12.357s
+user	0m3.348s
+sys	0m0.200s
+Prime table verified, full-rectangle excesses {(2, 2): 1, (2, 4): 0, (3, 3): 0, (4, 4): 1, (4, 6): 0, (5, 5): -4, (5, 7): -7, (6, 6): 1}
+
+real	0m0.275s
+user	0m0.118s
+sys	0m0.046s
+n=5 size=12 distinct=1 intersections=66 {3: 1}
+n=6 size=17 distinct=2 intersections=272 {3: 1, 4: 1}
+n=7 size=23 distinct=9 intersections=2277 {3: 4, 4: 1, 5: 4}
+n=8 size=30 distinct=16 intersections=6960 {3: 4, 4: 4, 5: 4, 6: 4}
+n=9 size=39 distinct=5 intersections=3705 {5: 5}
+n=10 size=48 distinct=10 intersections=11280 {5: 5, 6: 5}
+n=11 size=58 distinct=25 intersections=41325 {5: 10, 6: 5, 7: 10}
+n=12 size=69 distinct=40 intersections=93840 {5: 10, 6: 10, 7: 10, 8: 10}
+n=13 size=82 distinct=5 intersections=16605 {7: 5}
+n=14 size=95 distinct=10 intersections=44650 {7: 5, 8: 5}
+n=15 size=109 distinct=45 intersections=264870 {7: 20, 8: 5, 9: 20}
+n=16 size=124 distinct=80 intersections=610080 {7: 20, 8: 20, 9: 20, 10: 20}
+n=17 size=141 distinct=29 intersections=286230 {9: 29}
+n=18 size=158 distinct=58 intersections=719374 {9: 29, 10: 29}
+n=19 size=176 distinct=145 intersections=2233000 {9: 58, 10: 29, 11: 58}
+n=20 size=195 distinct=232 intersections=4388280 {9: 58, 10: 58, 11: 58, 12: 58}
+
+real	0m5.328s
+user	0m5.113s
+sys	0m0.039s

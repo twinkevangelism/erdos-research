@@ -1,0 +1,50 @@
+star9.json {'n': 9, 'size': 39, 'pairs_checked': 741, 'valid': True} common mask 16
+star10.json {'n': 10, 'size': 48, 'pairs_checked': 1128, 'valid': True} common mask 16
+star11.json {'n': 11, 'size': 58, 'pairs_checked': 1653, 'valid': True} common mask 32
+star12.json {'n': 12, 'size': 69, 'pairs_checked': 2346, 'valid': True} common mask 32
+star13.json {'n': 13, 'size': 82, 'pairs_checked': 3321, 'valid': True} common mask 64
+star14.json {'n': 14, 'size': 95, 'pairs_checked': 4465, 'valid': True} common mask 64
+nonstar13.json {'n': 13, 'size': 79, 'pairs_checked': 3081, 'valid': True} common mask 0
+nonstar14.json {'n': 14, 'size': 92, 'pairs_checked': 4186, 'valid': True} common mask 0
+n=13 progs_7=8 checked=7891 AP_zero=175 non_AP_positive=7716
+n=14 progs_7=10 checked=15631 AP_zero=204 non_AP_positive=15427
+test_gap_test (__main__.DefinitionTests.test_gap_test) ... ok
+test_graph_by_intersection_multiplicities (__main__.DefinitionTests.test_graph_by_intersection_multiplicities) ... ok
+test_large_valid_family (__main__.DefinitionTests.test_large_valid_family) ... ok
+test_literal_powerset (__main__.DefinitionTests.test_literal_powerset) ... ok
+test_no_self_pair_and_no_common_point_required (__main__.DefinitionTests.test_no_self_pair_and_no_common_point_required) ... ok
+test_small_optima (__main__.DefinitionTests.test_small_optima) ... ok
+test_bad_witnesses (__main__.MalformedTests.test_bad_witnesses) ... ok
+test_boolean_metadata_and_invalid_expectations (__main__.MalformedTests.test_boolean_metadata_and_invalid_expectations) ... ok
+test_cli_optimized (__main__.MalformedTests.test_cli_optimized) ... ok
+test_late_bad_pair (__main__.MalformedTests.test_late_bad_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 16.028s
+
+OK
+test_bad_trace (__main__.ReplayTests.test_bad_trace) ... ok
+test_invalid_headers (__main__.ReplayTests.test_invalid_headers) ... ok
+test_invalid_range (__main__.ReplayTests.test_invalid_range) ... ok
+test_nonstar (__main__.ReplayTests.test_nonstar) ... ok
+test_order14_modes (__main__.ReplayTests.test_order14_modes) ... ok
+test_order14_reflection_boundary (__main__.ReplayTests.test_order14_reflection_boundary) ... ok
+test_partial_and_multiple_roots (__main__.ReplayTests.test_partial_and_multiple_roots) ... ok
+test_point_branches (__main__.ReplayTests.test_point_branches) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.996s
+
+OK
+{'n': 9, 'size': 39, 'pairs_checked': 741, 'valid': True}
+{'n': 10, 'size': 48, 'pairs_checked': 1128, 'valid': True}
+{'n': 11, 'size': 58, 'pairs_checked': 1653, 'valid': True}
+{'n': 12, 'size': 69, 'pairs_checked': 2346, 'valid': True}
+{'n': 13, 'size': 82, 'pairs_checked': 3321, 'valid': True}
+{"ap_counts_by_length": [13, 78, 36, 22, 15, 11, 8, 6, 5, 4, 3, 2, 1], "disjoint": 788970, "edges": 11707547, "n": 13, "nonempty_non_ap": 21045628, "vertices": 8191}
+{"counts_by_size": [1, 1], "maximum": 1, "witness": {"masks": [1], "n": 1, "size": 1}}
+{"counts_by_size": [1, 3, 2], "maximum": 2, "witness": {"masks": [1, 3], "n": 2, "size": 2}}
+{"counts_by_size": [1, 7, 15, 13, 4], "maximum": 4, "witness": {"masks": [1, 3, 5, 7], "n": 3, "size": 4}}
+{"counts_by_size": [1, 15, 78, 199, 279, 218, 88, 14], "maximum": 7, "witness": {"masks": [1, 3, 5, 7, 9, 11, 13], "n": 4, "size": 7}}
+{"counts_by_size": [1, 31, 348, 1975, 6586, 13858, 18977, 16972, 9692, 3339, 619, 49, 1], "maximum": 12, "witness": {"masks": [4, 5, 6, 7, 12, 14, 15, 20, 21, 28, 30, 31], "n": 5, "size": 12}}
+{"counts_by_size": [1, 63, 1418, 15752, 102253, 423562, 1177532, 2264248, 3062198, 2933042, 1990083, 953908, 322790, 77404, 13072, 1460, 90, 2], "maximum": 17, "witness": {"masks": [4, 5, 6, 7, 12, 14, 15, 20, 21, 28, 30, 31, 36, 37, 38, 44, 52], "n": 6, "size": 17}}

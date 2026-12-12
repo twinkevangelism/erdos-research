@@ -1,0 +1,37 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Initial cache failure (excerpt)
+error: resource exhausted (error code: 28, no space left on device)
+lake exe cache get (retry, tail)
+Decompressed 8690 file(s)
+Already decompressed 8690 file(s)
+
+real	1m12.281s
+user	1m8.138s
+sys	0m54.723s
+lake env lean Verify.lean (before build finished, first line)
+Verify.lean:1:0: error: unknown module prefix '137'
+lake build (first successful build, tail)
+✔ [8993/8995] Built FormalConjectures.ErdosProblems.«272» (6.6s)
+✔ [8994/8995] Built problem272.Graph (131s)
+Build completed successfully (8995 jobs).
+
+real	31m10.661s
+user	10m2.636s
+sys	17m12.380s
+lake build (final module roots)
+⚠ [8988/8996] Replayed «137»
+warning: 137.lean:37:8: declaration uses `sorry`
+warning: 137.lean:140:8: declaration uses `sorry`
+warning: 137.lean:152:8: declaration uses `sorry`
+⚠ [8989/8996] Replayed problem963.Parity
+warning: problem963/Parity.lean:67:4: declaration uses `sorry`
+warning: problem963/Parity.lean:81:8: declaration uses `sorry`
+warning: problem963/Parity.lean:106:8: declaration uses `sorry`
+warning: problem963/Parity.lean:190:8: declaration uses `sorry`
+✔ [8995/8996] Built problem272.Structural (131s)
+Build completed successfully (8996 jobs).
+
+real	2m23.103s
+user	0m21.095s
+sys	0m46.176s

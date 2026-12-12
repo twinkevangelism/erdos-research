@@ -1,0 +1,16 @@
+n=13 roots=300 nodes=1043074 count=0 color=873438 split=163372 common=6264 point=0
+n=14 roots=752 nodes=20431666 count=0 color=13142634 split=6956136 common=324752 point=8144
+verified n=14, target=93 nonstar partial roots 0..583 (322 tested, 262 reflected, count leaves 0, color leaves 944803, branches 1688358, common-point leaves 26318) 34.745s
+verified n=13, target=80 nonstar all roots 0..299 (300 tested, 0 reflected, count leaves 0, color leaves 873438, branches 163372, common-point leaves 6264) 23.895s
+verified n=14, target=93 nonstar partial roots 682..689 (8 tested, 0 reflected, count leaves 0, color leaves 2241337, branches 1356228, common-point leaves 407) 106.966s
+verified n=14, target=93 nonstar partial roots 584..681 (24 tested, 74 reflected, count leaves 0, color leaves 633940, branches 177846, common-point leaves 277) 26.380s
+verified n=14, target=93 nonstar partial roots 742..742 (1 tested, 0 reflected, count leaves 0, color leaves 1085089, branches 126975, common-point leaves 292) 84.831s
+verified n=14, target=93 nonstar partial roots 690..699 (9 tested, 1 reflected, count leaves 0, color leaves 656040, branches 166113, common-point leaves 319) 29.477s
+verified n=14, target=93 nonstar partial roots 700..741 (12 tested, 30 reflected, count leaves 0, color leaves 673269, branches 73383, common-point leaves 152) 26.352s
+verified n=14, target=93 nonstar partial roots 743..743 (1 tested, 0 reflected, count leaves 0, color leaves 2831599, branches 1879476, common-point leaves 198673) 240.981s
+verified n=14, target=93 nonstar partial roots 744..751 (3 tested, 5 reflected, count leaves 0, color leaves 4076557, branches 1495901, common-point leaves 98314) 330.201s
+Complete coverage of both nonstarred exclusions.
+
+real	5m32.754s
+user	13m50.170s
+sys	0m5.488s

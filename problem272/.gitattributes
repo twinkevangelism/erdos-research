@@ -1,0 +1,3 @@
+# Keep the SHA-256 manifest reproducible across Git checkout settings.
+evidence/* text eol=lf
+evidence/*.gz binary !eol

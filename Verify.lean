@@ -1,6 +1,8 @@
 import «137»
 import problem963.Parity
 import problem151.FourExtensions
+import problem272.Graph
+import problem272.Structural
 
 /-! Audit the axioms of the proved reduction lemmas from an importing module. -/
 
@@ -29,3 +31,24 @@ import problem151.FourExtensions
 #print axioms Erdos151.six_supports_of_four_extensions
 #print axioms Erdos151.six_supporting_neighbors
 #print axioms Erdos151.order41_degree_eight_six_supports
+
+#print axioms Erdos272.vertices
+#print axioms Erdos272.card_vertices
+#print axioms Erdos272.arithGraph
+#print axioms Erdos272.IsArithInterSet.eq_singleton_of_empty_mem
+#print axioms Erdos272.IsArithInterSet.empty_notMem_of_one_lt_card
+#print axioms Erdos272.isClique_iff_isArithInterSet
+#print axioms Erdos272.IsArithInterSet.exists_clique_of_empty_notMem
+#print axioms Erdos272.exists_family_iff_exists_isNClique
+#print axioms Erdos272.maxArithInterCard_eq_cliqueNum
+#print axioms Erdos272.maxArithInterCard_lt_iff_cliqueFree
+
+#print axioms Erdos272.isAP_of_card_le_two
+#print axioms Erdos272.IsArithInterSet.inter_nonempty
+#print axioms Erdos272.IsArithInterSet.pair_hits
+#print axioms Erdos272.IsArithInterSet.common_of_singleton_mem
+#print axioms Erdos272.IsArithInterSet.insert_pair_iff
+#print axioms Erdos272.IsArithInterSet.pair_mem_iff_of_max
+#print axioms Erdos272.IsArithInterSet.two_le_card_of_no_common
+#print axioms Erdos272.IsArithInterSet.pair_or_min_three
+#print axioms Erdos272.IsArithInterSet.exists_subfamily_no_common
