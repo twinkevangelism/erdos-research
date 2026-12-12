@@ -64,11 +64,31 @@ def values(rows, constraints):
 
 
 def check(z, m, costs, budgets, weights):
-    assert weights and len({i for i, _ in weights}) == len(weights)
-    assert all(0 <= i < len(costs) and w > 0 for i, w in weights)
+    """Verify a strict integer obstruction, including when Python runs with -O."""
+    # CLP.find_weights retries after AssertionError on a rounded candidate.
+    if type(z) is not int or z < 0 or type(m) is not int or m <= 0:
+        raise AssertionError("invalid projection dimensions")
+    if len(costs) != len(budgets):
+        raise AssertionError("mismatched cost and budget counts")
+    if not isinstance(weights, (list, tuple)) or not weights:
+        raise AssertionError("expected a nonempty sequence of weights")
+    seen = set()
+    for pair in weights:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise AssertionError("expected an index and a weight")
+        i, w = pair
+        if type(i) is not int or not 0 <= i < len(costs) or i in seen:
+            raise AssertionError("expected distinct in-range integer indices")
+        if type(w) is not int or w <= 0:
+            raise AssertionError("expected positive integer weights")
+        if (type(budgets[i]) is not int or len(costs[i]) != m or
+                any(type(c) is not int for c in costs[i])):
+            raise AssertionError("expected one integer budget and m integer costs")
+        seen.add(i)
     minimum = min(sum(w * costs[i][j] for i, w in weights) for j in range(m))
     budget = sum(w * budgets[i] for i, w in weights)
-    assert z * minimum > budget
+    if z * minimum <= budget:
+        raise AssertionError("weighted minimum does not exceed the budget")
     return minimum, budget
 
 
@@ -142,18 +162,24 @@ def replay(reports, lone_linear=False):
     tally = Counter()
     for row in reports:
         p = row["profile"]
+        if len(p) != len(MASKS) or any(type(n) is not int or n < 0 for n in p):
+            raise AssertionError("invalid profile counts")
         _, todo = arithmetic(p)
         calculated = {item["edges"] for item in row["proved"]}
         pending = set(row["unresolved"])
-        assert not (calculated & pending) and calculated | pending == set(todo)
-        assert len(calculated) == len(row["proved"]) and len(pending) == len(row["unresolved"])
+        if (any(type(e) is not int for e in calculated | pending) or
+                calculated & pending or calculated | pending != set(todo) or
+                len(calculated) != len(row["proved"]) or len(pending) != len(row["unresolved"])):
+            raise AssertionError("proved and unresolved edges must partition the edge counts")
         z, resources, patterns = rows_and_bounds(p)
         rows = list(patterns)
         for item in row["proved"]:
             constraints = inequalities(p, item["edges"], z, resources, rows, lone_linear)
             minimum, budget = check(z, len(rows), values(rows, constraints),
                                     [b for _, b in constraints], item["weights"])
-            assert (minimum, budget) == (item["minimum"], item["budget"])
+            if (type(item["minimum"]) is not int or type(item["budget"]) is not int or
+                    (minimum, budget) != (item["minimum"], item["budget"])):
+                raise AssertionError("incorrect recorded minimum or budget")
             tally["verified_edge_counts"] += 1
         tally["excluded_profiles" if not pending else "unresolved_profiles"] += 1
         tally["unresolved_edge_counts"] += len(pending)
