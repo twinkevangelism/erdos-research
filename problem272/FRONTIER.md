@@ -72,9 +72,10 @@ python3 -OB check_omissions.py
 python3 -OB check_cover.py
 python3 -OB residual/verify.py --regenerate
 node check-rank.cjs
+python3 -OB check_score.py
 ~~~
 
-The additional finite score test runs in a fresh PowerShell 7 session
+[The independent Python test](check_score.py) counts progression starts by intersecting shifted bit masks. It checks all 4,106,771 eligible sets at order 22. The original finite score test runs in a fresh PowerShell 7 session
 with a modern .NET runtime.
 
 ~~~powershell
