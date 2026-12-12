@@ -19,6 +19,18 @@ on a nonstarred family exceeding $H(n)$.
   AP members. The [common-point case](../TRANSVERSALS.md) is a step
   in this argument.
 
+## Further exclusions
+
+* [Prime gaps](../PRIME_GAP.md) rule out two transversals through one
+  point with other endpoints a prime distance apart for $n\ge12$.
+  There are also results for [chains of steps](../ALIGNED_CHAIN.md)
+  and [one additional step](../ONE_UNALIGNED.md).
+* [At order 15](../PAIR8.md), a nonstarred family exceeding 106 with a
+  two-point transversal cannot contain an eight-term AP in any member.
+* [At order 16](../LARGE16.md), any family of size 125 would have
+  maximum member size at most 11, no covered eleven-term AP and no
+  intersection of length ten or more. The case of 125 remains open here.
+
 ## The simplest useful example
 
 Take the numbers 1 through 5, centre 3 and a set $\{2,5\}$ missing
