@@ -1,6 +1,6 @@
 # Erdős #151 campaign index
 
-Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513), tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). This directory's historical name reflects the original order-50 target. It now includes the unrestricted structural campaign and the finite frontier through order 66.
+Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513), tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [PR #8](https://github.com/twinkevangelism/erdos-research/pull/8), integrated via [PR #16](https://github.com/twinkevangelism/erdos-research/pull/16). This directory's historical name reflects the original order-50 target. It now includes the unrestricted structural campaign and the finite frontier through order 66.
 
 [Current results ledger](../README.md) · [Verification guide](../VERIFICATION.md) · [Root audit](../../Verify.lean)
 
@@ -15,7 +15,8 @@ Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-researc
 | 🟡 | Shearer dichotomy and obstruction constructions. | [HARDENING.md](HARDENING.md) · [RIGIDITY.md](RIGIDITY.md) · [NEIGHBOR.md](NEIGHBOR.md). General existence arguments remain written mathematics. |
 | ⬜ | #151 through order 52 and exact maxima on 41–46 and 50–52. | [Main proof](PROOF.md) · [Attribution and sources](SOURCES.md) |
 | ⬜ | Orders 55–60 and order 66. | [H=12 extension](NEXT.md) · [Witness and interval](FRONTIER.md) · [Generalized Palomar recurrence](RECURRENCE.md) |
-| 🔴 | Order 53 has 260 remaining marked profiles; order 54 has three. Orders 61–65 remain open with $K_5+$ excluded in the $H=13$ branch. | [Current frontier proof and counts](NEIGHBOR.md) |
+| ⬜ | Order 54 proof candidate, independent of the archived profile census. | [Proof](ORDER54.md) · [Mixed cost](MIXED_COST.md) · [Six pairs](PRISM.md) · [Controls](check_order54.py) |
+| 🔴 | Order 53 has 260 marked profiles after the archived filters. Orders 61–65 remain open with $K_5+$ excluded in the $H=13$ branch. | [Current frontier proof and counts](NEIGHBOR.md) |
 
 Independent human review of the combined written proofs is pending. The badge meanings and exact finite maxima appear on the [#151 results page](../README.md).
 
@@ -35,7 +36,7 @@ Independent human review of the combined written proofs is pending. The badge me
 | Check definitions on small graphs | [controls.py](controls.py), [coupling_controls.py](coupling_controls.py) |
 | Reproduce the external Palomar proof | [SOURCES.md](SOURCES.md), [replay_external.sh](replay_external.sh), [VerifyExternal.lean](VerifyExternal.lean) |
 
-The compatible ledger at 54 has ten rows. The subsequent pair budget leaves three, so the ledger's row count alone is not the final result. Each ledger retains its initial edge windows. None supplies a realized counterexample.
+The archived compatible ledger at 54 has ten rows. The subsequent pair budget leaves three, so the ledger's row count alone is not the final result. Each ledger retains its initial edge windows. None supplies a realized counterexample.
 
 ## Verification boundary
 

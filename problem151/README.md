@@ -2,7 +2,7 @@
 
 ✅ Structural identities in Lean 4 · 🟡 Computational and analytical progress · ⬜ Written finite-order proofs · 🔴 Unrestricted conjecture open
 
-[Integrated corrections and replay](../INTEGRATION.md) · Research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). **Written proofs cover every order through 52, orders 55–60, and order 66. Independent human review of these combined arguments is pending.**
+[Integrated corrections and replay](../INTEGRATION.md) · Research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). **Written proofs cover every order through 52, orders 55–60, and order 66. Independent human review of these combined arguments is pending.** A [new proof candidate at 54](order50/ORDER54.md) is ready for review.
 
 [Original problem](https://www.erdosproblems.com/151) · [Tracking issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) · [PR #8](https://github.com/twinkevangelism/erdos-research/pull/8) · [Reproduce](VERIFICATION.md) · [Campaign index](order50/README.md)
 
@@ -33,6 +33,7 @@ A marked clique's zero fibre $Z$ and the triangle-free exterior $T$ are differen
 | 🟡 | Shearer dichotomy for the exterior. | [Degree bounds and hypotheses](order50/HARDENING.md). The classical independence and Ramsey estimates remain external inputs. |
 | 🟡 | $\Theta(q\log q)$ rigidity constructions and the single-neighborhood dense-exterior obstruction. | [Constructions](order50/RIGIDITY.md) · [Neighborhood limitation](order50/NEIGHBOR.md). General constructions are written proofs. These expose barriers to the methods and do not refute #151. |
 | ⬜ | #151 for every $n\le52$. | [Safe-deletion proof](order50/PROOF.md) · [Published inputs and attribution](order50/SOURCES.md). Exact maxima below. |
+| ⬜ | Proposed proof at 54, yielding a sharp maximum of $54-H(54)$ without evaluating $H(54)$. | [Proof](order50/ORDER54.md) · [Residual edge bound](order50/MIXED_COST.md) · [Six-pair case](order50/PRISM.md) |
 | ⬜ | #151 at orders 55–60. | [Extension](order50/NEXT.md) · [60-vertex Ramsey witness and interval](order50/FRONTIER.md). The value $H(n)=12$ is a conditional regime, not an unbounded plateau. |
 | ⬜ | #151 at order 66. | [Generalized Palomar star-and-square argument](order50/RECURRENCE.md). |
 
@@ -51,11 +52,11 @@ The formal labels apply to the listed declarations. The complete finite-order th
 | Order or scope | Remaining obligation at `fbee513` | Evidence |
 | --- | --- | --- |
 | 53 | **260** marked-four-clique profiles, representing 4,666 labels. The four-clique-free exception remains a separate obligation. | [compatible53.txt](order50/compatible53.txt) |
-| 54 | **3** profiles, representing 11 labels. | [Joint budget and proof](order50/NEIGHBOR.md) · [pair_budget.py](order50/pair_budget.py) |
+| 54 | The archived filters leave **3** profiles representing 11 labels. The [proof candidate](order50/ORDER54.md) addresses all three independently of the census. | [Joint budget and proof](order50/NEIGHBOR.md) · [pair_budget.py](order50/pair_budget.py) |
 | 61–65 | Four-clique and four-clique-free cases remain in the $H=13$ branch. $K_5$ and larger obstructions are excluded in that branch. | [Five-clique argument](order50/NEIGHBOR.md#five-clique-exclusion-at-6165) |
 | All orders | Unrestricted #151, including the dense-exterior and dominant-core regimes. | [Coupled core formulation](order50/COUPLING.md) |
 
-The order-54 survivors are indexed by $(W,z,d_0d_1d_2d_3)$, where $W$ is repeated exterior incidence, $z$ is zero-fibre size and $d_i=8-|B_i|$ is the support deficit.
+The three profiles in the archived order-54 calculation are indexed by $(W,z,d_0d_1d_2d_3)$, where $W$ is repeated exterior incidence, $z$ is zero-fibre size and $d_i=8-|B_i|$ is the support deficit.
 
 | Profile | Shared trace masks | Labelled multiplicity |
 | --- | --- | --- |
@@ -76,6 +77,7 @@ python3 problem151/order50/entropy_interval.py
 python3 problem151/order50/coupling_controls.py 300
 python3 problem151/order50/compatible.py 54 53
 python3 problem151/order50/pair_budget.py
+python3 -BOO problem151/order50/check_order54.py
 python3 problem151/order50/five_jump.py 10
 ```
 
