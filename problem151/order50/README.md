@@ -1,24 +1,46 @@
-# Erdős 151 • order 50 research log
+# Erdős #151 campaign index
 
-Private [issue 7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR 8](https://github.com/twinkevangelism/erdos-research/pull/8). The branch is stacked on a01ffd4 to isolate the review diff from PR 6. No newer independent result was posted on the parent issue during this pass. Human review is pending.
+Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513), tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). This directory's historical name reflects the original order-50 target. It now includes the unrestricted structural campaign and the finite frontier through order 66.
 
-## Unrestricted reduction and verification
+[Current results ledger](../README.md) · [Verification guide](../VERIFICATION.md) · [Root audit](../../Verify.lean)
 
-The [verification report](HARDENING.md) covers the [common hitting costs and triangle core](COUPLING.md), the [entropy estimate](RIGIDITY.md) and the new Lean proofs. The earlier 66-declaration audit below is the baseline for this extension.
+## Results and evidence
 
-## Reading order
+| Status | Component | Read or run |
+| --- | --- | --- |
+| ✅ | Global coupling and exact common hitting costs. | [Coupling.lean](../Coupling.lean) · [Written formulation](COUPLING.md) |
+| ✅ | Triangle-free exterior and mixed-clique exclusions. | [Exterior.lean](../Exterior.lean) · [Audit and hypotheses](HARDENING.md) |
+| ✅ | Exterior neighborhood extension. | [Neighborhood.lean](../Neighborhood.lean) · [Degree argument and limitations](NEIGHBOR.md) |
+| 🟡 | Certified entropy coefficient and conditional analytical interfaces. | [Rigidity and entropy](RIGIDITY.md) · [Rational certificate](entropy_interval.py) · [AnalyticInputs.lean](../AnalyticInputs.lean) |
+| 🟡 | Shearer dichotomy and obstruction constructions. | [HARDENING.md](HARDENING.md) · [RIGIDITY.md](RIGIDITY.md) · [NEIGHBOR.md](NEIGHBOR.md). General existence arguments remain written mathematics. |
+| ⬜ | #151 through order 52 and exact maxima on 41–46 and 50–52. | [Main proof](PROOF.md) · [Attribution and sources](SOURCES.md) |
+| ⬜ | Orders 55–60 and order 66. | [H=12 extension](NEXT.md) · [Witness and interval](FRONTIER.md) · [Generalized Palomar recurrence](RECURRENCE.md) |
+| 🔴 | Order 53 has 260 remaining marked profiles; order 54 has three. Orders 61–65 remain open with $K_5+$ excluded in the $H=13$ branch. | [Current frontier proof and counts](NEIGHBOR.md) |
 
-1. [Main proof](PROOF.md). A deletion-minimal graph forces distinct exterior signatures at every anchor. The resulting lower bound on repeated incidences contradicts the full-support bound for every higher clique in a minimal counterexample through order 52. The maximum at 50 is 39. The two uncertain jumps are handled without determining the Ramsey numbers.
-2. [Evidence and commands](SOURCES.md). The direct checks and [two censuses](CENSUS.md) were checkpointed at 9b309a7. The main written proof and the separate Palomar replay were checkpointed at 3cf0c4c.
-3. [Aggregate inequalities](AGGREGATE.md) and [residual density](DENSITY.md). These give a separate five-clique exclusion and handle the overlooked matching at order 28. The proposed 72-edge bound fails at order 25. The exact values at 25–27 are 65, 73 and 85.
-4. [Sparse extension](SPARSE.md) and [next jump](NEXT.md). Additional written claims for review are equality of the two edge minima for every free cap through seven, and the conjectured inequality whenever H(n)=12 and n≥55. The latter uses the six-repeat classification, the residual prices at 33–35 and the individual slot bound. Check the shared-slot savings and active ownerships in the 25-zero case independently. Orders 53–54 with H=12 and the unrestricted problem remain unresolved here.
+Independent human review of the combined written proofs is pending. The badge meanings and exact finite maxima appear on the [#151 results page](../README.md).
+
+## Proof and data map
+
+| Task | Files and scope |
+| --- | --- |
+| Start with the mathematical reduction | [PROOF.md](PROOF.md), [COUPLING.md](COUPLING.md) |
+| Check residual density dependencies | [AGGREGATE.md](AGGREGATE.md), [DENSITY.md](DENSITY.md), [SPARSE.md](SPARSE.md) |
+| Reproduce the order-50 census | [CENSUS.md](CENSUS.md), [census.py](census.py), [census.tsv](census.tsv) |
+| Reproduce the old 53–54 swap checkpoint | [FRONTIER.md](FRONTIER.md), [swaps.py](swaps.py), [iterated53.txt](iterated53.txt), [iterated54.txt](iterated54.txt) |
+| Reproduce the current overlap filters | [compatible.py](compatible.py), [compatible53.txt](compatible53.txt), [compatible54.txt](compatible54.txt) |
+| Reduce ten order-54 profiles to three | [pair_budget.py](pair_budget.py) and its argument in [NEIGHBOR.md](NEIGHBOR.md) |
+| Reproduce the five-clique trace domain at 61–65 | [five_jump.py](five_jump.py) and the concluding density argument in [NEIGHBOR.md](NEIGHBOR.md) |
+| Check the entropy interval | [entropy_interval.py](entropy_interval.py) |
+| Check the 60-vertex witness | [frontier.py](frontier.py), [ramsey60.txt](ramsey60.txt) |
+| Check definitions on small graphs | [controls.py](controls.py), [coupling_controls.py](coupling_controls.py) |
+| Reproduce the external Palomar proof | [SOURCES.md](SOURCES.md), [replay_external.sh](replay_external.sh), [VerifyExternal.lean](VerifyExternal.lean) |
+
+The compatible ledger at 54 has ten rows. The subsequent pair budget leaves three, so the ledger's row count alone is not the final result. Each ledger retains its initial edge windows. None supplies a realized counterexample.
 
 ## Verification boundary
 
-The root build passed under 4.33.1 with the committed dependency pins. The cached Formal Conjectures checkout at f606af1 had a local change only to AGENTS.md. Archived placeholders in unrelated files still generate warnings. The import audit in [Verify.lean](../../Verify.lean) lists every exact name. All 66 reports had only permitted dependencies. The seven [external reports](VerifyExternal.lean) passed separately.
+At `fbee513`, `lake build` completed 9,001 jobs and `Verify.lean` audited 92 repository-wide declarations, including 89 for #151. Every audited proof uses a subset of `propext`, `Classical.choice`, `Quot.sound`. The seven Palomar adapter declarations are checked separately. Inherited open-statement warnings remain in the root build.
 
-* [Order50](../Order50.lean) proves induced monotonicity, the full-support bound, the exterior and link reductions, the unconditional six-clique exclusion, the transfer from free ten at 41 and the Ramsey upper bound at 50, and sharp interval propagation with witness hypotheses.
-* [Deletion](../Deletion.lean) proves the exact safe-edge criterion and the two sufficient tests. [Excess](../Excess.lean) proves minimizer existence, signature injectivity, the uncovered-pair condition, propagation from a seed, the upper excess bound and the conditional numerical obstruction. The seed and pair-only arguments, logarithmic refinement and table composition are written mathematics.
-* [Aggregate](../Aggregate.lean) checks the arithmetic elimination and repeated-crossing correction with explicit input inequalities. The identification of graph quantities, profile classification and the density proofs are written. No Lean declaration here claims an unconditional proof of the full paper.
+The declarations in [Order50](../Order50.lean), [Deletion](../Deletion.lean), [Excess](../Excess.lean) and [Aggregate](../Aggregate.lean) establish the stated structural and arithmetic lemmas with their explicit hypotheses. The full profile classifications, graph-density conclusions and combined finite-order results retain written or computational steps. The [verification guide](../VERIFICATION.md) supplies commands, expected output and the precise analytical boundary.
 
-The order-41 certificate package remains available for independent reproduction. The shorter proof uses its basic free-set reductions and replaces the computational high-clique argument.
+The original order-41 package and its review history remain intact in [papers/151](../../papers/151/README.md) and [problem151/AUDIT.md](../AUDIT.md). Earlier checkpoints and notes describe their own domains; the current frontier is recorded above.

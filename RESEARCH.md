@@ -1,29 +1,50 @@
 # Erdős research inventory and status
 
-| Problem | Completed work | Open work |
+Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). The current campaign is tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). Independent review of the written #151 claims is pending.
+
+## Status legend
+
+| Status | Meaning |
+| --- | --- |
+| ✅ Formal theorem | Proved in Lean 4 and audited through `Verify.lean`. Dependencies are a subset of `propext`, `Classical.choice`, `Quot.sound`, with no `sorry` in the audited proof or its dependencies. |
+| 🟡 Computational / Partial | A Lean framework with explicit hypotheses, deterministic computational evidence or certified interval arithmetic. The full accompanying claim is not a Lean theorem. |
+| ⬜ Written argument | Complete human-readable proof with stated dependencies. Lean formalisation of the full claim and independent human peer review are pending. |
+| 🔴 Open | An unresolved statement or active research frontier. |
+
+## Portfolio
+
+| Problem | Formal and computational results | Open work |
 | --- | --- | --- |
-| #137 | Lean proves the powerful-product criterion for exactly three consecutive positive integers in `Erdos137.powerful_triple_iff`. The archived C++20 enumeration found zero powerful triples with largest member at most $2^{64}-1$. Independent trial division checked all 199,998 triples through endpoint 200,000, and a separate calculation checked the full generation count. | The wider existential question over all lengths $k \ge 3$, triples above the tested bound, and the stated variants are unresolved in this project. |
-| #963 | Lean proves `Erdos963.addDissociated_insert_odd` and `Erdos963.no_dissociated_subset_filter_even`. The archived exact search and independent audit exclude every 25-element six-free set in $[1,64]$. The witness $\{1,\ldots,21,24,25,27\}$ attains 24, so this window contains no size-32 witness of the targeted form. | The general problem and larger search windows remain open in this project. The time-limited heuristic sweep has interrupted subcases, recorded in `problem963/sweep.log`. |
-| #151 | The [order-41 proof audit](problem151/AUDIT.md) combines the [92-profile clique-four exclusion](problem151/CLIQUE4.md), the written [clique-five proof](problem151/CLIQUE5.md), the Lean K₆-free reduction and the public Palomar K₄-free theorem. Published Ramsey bounds give H(41)=10 and the exact maximum clique transversal number is 31 at order 41. | The unrestricted conjecture remains open. The combined order-41 result uses written mathematics and external certificates and awaits independent human review. See the [private manuscript and review package](papers/151/README.md). |
+| [#137](problem137/README.md) | ✅ `Erdos137.powerful_triple_iff` proves the criterion for exactly three positive consecutive integers. 🟡 Archived C++20 exclusion through endpoint $2^{64}-1$. Independent trial division checked all 199,998 triples through endpoint 200,000, and a separate calculation checked the full generation count. | 🔴 General lengths, values above the bound and remaining variants. |
+| [#151](problem151/README.md) | ✅ Coupling, triangle-free exterior, mixed-clique exclusions and neighborhood extension. 🟡 Entropy interval, witnesses and finite profile filters. ⬜ Written arguments cover $n\le52$, $55\le n\le60$ and $n=66$. | 🔴 260 profiles at 53 and 3 at 54. Orders 61–65 remain open with $K_5+$ excluded in the $H=13$ branch. Unrestricted conjecture open. |
+| [#963](problem963/README.md) | ✅ `addDissociated_insert_odd` and `no_dissociated_subset_filter_even`. 🟡 Exact finite maximum 24 on $[1,64]$. The witness is $\{1,\ldots,21,24,25,27\}$; no size-32 witness exists in this window. | 🔴 General problem and larger windows. Interrupted heuristic runs remain recorded in [sweep.log](problem963/sweep.log). |
 
-Lean checks the reduction lemmas. The numerical bounds come from the
-documented searches, arithmetic certificates, and stated published inputs.
-The open statements in the two Lean files are inherited from Formal Conjectures.
-See the [#137 report](problem137/README.md), [#963 report](problem963/README.md),
-the [#151 research page](problem151/README.md),
-and [#963 search plan](problem963/PLAN.md) for the arguments, run outputs and
-reproduction commands.
+## #151 results ledger
 
-## Reproduction during collaboration setup
+| Status | Claim | Proof or verification record |
+| --- | --- | --- |
+| ✅ | Global Coupling Identity, Triangle-Free Exterior Reduction, Mixed-Clique Exclusions and Exterior Neighborhood Extension Theorem. | [Coupling](problem151/Coupling.lean) · [Exterior](problem151/Exterior.lean) · [Neighborhood](problem151/Neighborhood.lean) |
+| 🟡 | Strengthened entropy bound $M(Q)\ge(c_*-o(1))q\log_2q$, $c_*\in(1.232377608938216418,1.232377608938216419)$. | [Rigidity proof](problem151/order50/RIGIDITY.md) · [Rational certificate](problem151/order50/entropy_interval.py) |
+| 🟡 | Shearer dichotomy, $\Theta(q\log q)$ rigidity families and the single-neighborhood dense-exterior obstruction. | [Analytical scope](problem151/order50/HARDENING.md) · [Neighborhood scope](problem151/order50/NEIGHBOR.md). The constructions are written arguments; their general existence proofs are not Lean theorems. |
+| ⬜ | #151 for $n\le52$, exact maximum $n-10$ on 41–46 and $n-11$ on 50–52. | [Main proof](problem151/order50/PROOF.md) · [Sources and witnesses](problem151/order50/SOURCES.md) |
+| ⬜ | #151 on 55–60 using the 60-vertex Ramsey witness; #151 at 66 using the generalized Palomar argument. | [Frontier proof](problem151/order50/FRONTIER.md) · [Recurrence](problem151/order50/RECURRENCE.md) |
+| 🔴 | At 54 the profiles $(6,24,0000)$, $(6,25,0001)$ and $(7,25,0000)$ survive. At 53, 260 profiles survive. Orders 61–65 and the unrestricted conjecture remain unresolved. | [Current exclusions and counts](problem151/order50/NEIGHBOR.md) |
 
-- Both Lean modules built with Lean 4.33.1. The three declarations examined by
-  `Verify.lean` each depended on `propext`, `Classical.choice` and `Quot.sound`.
-- For #137, the independent trial-division checks and full generation-count
-  audit reproduced the archived results. The full endpoint exclusion is backed
-  by the original run log.
-- For #963, fresh builds of `parity.cpp` and `audit.cpp` reproduced the upper
-  bound of 24. A direct Python subset-sum check independently confirmed the
-  witness across all 134,596 six-element subsets.
+## Verification at this checkpoint
+
+| Check | Scope and outcome |
+| --- | --- |
+| `lake build` | Lean 4.33.1, 9,001 jobs, exit 0. Inherited open-statement warnings in #137 and #963 remain. |
+| `lake env lean Verify.lean` | 92 distinct declarations, comprising 89 for #151, one for #137 and two for #963. Every dependency is among `propext`, `Classical.choice`, `Quot.sound`. |
+| Separate Palomar audit | Seven declarations, using the pinned upstream project and adapter. See [reproduction](problem151/order50/SOURCES.md). |
+| #151 definition-level controls | 300 graphs, 889 marked cliques, 1,810 caps, 86,176 splits and 784 neighborhood tests at seed 151. |
+| #137 and #963 archive | Independent #137 trial-division and count audits. Fresh #963 C++ parity and exhaustive audits reproduced 24; direct subset-sum checks confirmed all 134,596 witness six-subsets. |
+
+[Verification commands and limitations](problem151/VERIFICATION.md) distinguish formal theorems, conditional analytical interfaces, deterministic tests and written proofs. A successful build does not certify the unrestricted conjectures or every accompanying computational claim. Preserve the archived upstream placeholders under [AGENTS.md](AGENTS.md).
+
+## Research navigation
+
+[Current #151 report](problem151/README.md) · [Campaign index](problem151/order50/README.md) · [Historical order-41 review](papers/151/README.md) · [#137 report](problem137/README.md) · [#963 report](problem963/README.md)
 
 ## Sources and local archives
 
