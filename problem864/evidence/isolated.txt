@@ -1,0 +1,34 @@
+new=20 project=42
+upstream daf645019ab16c5d48d2c699dac2583ad21755c010062ba4547c667149818c74 proof body 5d1fa39f81370f882254cb823107a9685dee7892068218c42c75527f5388388a
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o Isolated864.olean Isolated864.lean
+elapsed=46.224s exit=0
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false Verify864.lean
+'Erdos864.sumRepresentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.HasAtMostOneRepeatedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.differenceStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.repeatedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.repeated_sum_of_distinct_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.reflection_of_distinct_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.card_differenceStarts_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.differenceStarts_eq_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.mem_repeatedEndpoints_of_multiple_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.endpointWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.weighted_difference_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.sum_on_repeatedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.sum_endpointWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.sum_sq_endpointWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.shiftedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.sum_shiftedWeight_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.shiftedWeight_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.shiftedWeight_inner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.sum_sq_shiftedWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.weighted_translate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.weighted_interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos864.weighted_interval_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=292.191s exit=0
+PASS: 22 reports, each within ['Classical.choice', 'Quot.sound', 'propext']
+
+real	5m39.102s
+user	0m16.551s
+sys	1m39.600s

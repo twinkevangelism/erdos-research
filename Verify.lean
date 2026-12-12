@@ -1,3 +1,4 @@
+import problem864.Reflection
 import problem272.Graph
 import problem272.Structural
 import problem151.Neighborhood
@@ -137,3 +138,24 @@ import problem151.Order50
 #print axioms Erdos272.IsArithInterSet.two_le_card_of_no_common
 #print axioms Erdos272.IsArithInterSet.pair_or_min_three
 #print axioms Erdos272.IsArithInterSet.exists_subfamily_no_common
+
+#print axioms Erdos864.differenceStarts
+#print axioms Erdos864.repeatedEndpoints
+#print axioms Erdos864.repeated_sum_of_distinct_starts
+#print axioms Erdos864.reflection_of_distinct_starts
+#print axioms Erdos864.card_differenceStarts_le_two
+#print axioms Erdos864.differenceStarts_eq_singleton_iff
+#print axioms Erdos864.mem_repeatedEndpoints_of_multiple_starts
+#print axioms Erdos864.endpointWeight
+#print axioms Erdos864.weighted_difference_le_one
+#print axioms Erdos864.sum_on_repeatedEndpoints
+#print axioms Erdos864.sum_endpointWeight
+#print axioms Erdos864.sum_sq_endpointWeight
+#print axioms Erdos864.shiftedWeight
+#print axioms Erdos864.sum_shiftedWeight_mul
+#print axioms Erdos864.shiftedWeight_inner
+#print axioms Erdos864.shiftedWeight_inner_le
+#print axioms Erdos864.sum_sq_shiftedWeight_le
+#print axioms Erdos864.weighted_translate_bound
+#print axioms Erdos864.weighted_interval_bound
+#print axioms Erdos864.weighted_interval_explicit
