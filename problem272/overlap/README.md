@@ -12,7 +12,8 @@ on a nonstarred family exceeding $H(n)$.
 
 * Its [two-point transversals](DISJOINT.md), if any, all share one
   point. This follows by ruling out disjoint pairs and
-  [triangles](TRIANGLE.md) at every order.
+  [triangles](TRIANGLE.md) at every order. At orders 14 through 17,
+  [there can be at most one such pair](LEAVES.md).
 * For $n\ge14$, at least one [non-AP must have four or more
   points](../TRIPLES.md). More generally one cannot choose a defective
   triple in each non-AP so that the triples meet pairwise and meet all
@@ -24,12 +25,20 @@ on a nonstarred family exceeding $H(n)$.
 * [Prime gaps](../PRIME_GAP.md) rule out two transversals through one
   point with other endpoints a prime distance apart for $n\ge12$.
   There are also results for [chains of steps](../ALIGNED_CHAIN.md)
-  and [one additional step](../ONE_UNALIGNED.md).
+  with [one additional unaligned step](../ONE_UNALIGNED.md), including
+  [the case without any aligned non-unit step](../ONLY_UNALIGNED.md).
 * [At order 15](../PAIR8.md), a nonstarred family exceeding 106 with a
   two-point transversal cannot contain an eight-term AP in any member.
 * [At order 16](../LARGE16.md), any family of size 125 would have
-  maximum member size at most 11, no covered eleven-term AP and no
-  intersection of length ten or more. The case of 125 remains open here.
+  [maximum member size at most ten](../ELEVEN.md), hence no intersection
+  of length ten or more. The case of 125 remains open here.
+
+* [Aligned avoiders](../MAXIMAL_GCD.md) suffice for $H(n)$ for $n\ge14$
+  even when the sets through the chosen point are arbitrary.
+* In a least counterexample at $n\ge15$, two members covering all
+  points [overlap in fewer than five sixths of them](../COVER-SIX.md).
+  The members of size at least $15n/16$ must
+  [collectively miss a point](../COVER-UNION.md).
 
 ## The simplest useful example
 

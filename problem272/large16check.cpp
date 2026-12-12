@@ -6,6 +6,7 @@
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
+#include <string_view>
 #include <tuple>
 #include <vector>
 
@@ -112,14 +113,14 @@ struct Search {
         return false;
     }
 
-    bool check(int a, int b, int stage) {
+    bool check(int a, int b, int stage, bool all_eleven = false) {
         v.clear();
         chosen = {a};
         if (b) chosen.push_back(b);
         for (int m = 1; m <= all; ++m) {
             if (m == a || m == b || size_of(m) < 2) continue;
             if (!ap[m & a] || (b && !ap[m & b])) continue;
-            if (stage >= 12) {
+            if (stage >= 12 || all_eleven) {
                 if (size_of(m) > stage) continue;
                 if (size_of(m) == stage && min(m, reflect(m)) < a) continue;
             } else {
@@ -158,8 +159,26 @@ struct Search {
 };
 } // namespace
 
-int main() {
+int main(int argc, char **argv) {
     init();
+    if (argc == 2 && string_view(argv[1]) == "--eleven") {
+        Search search;
+        int roots = 0;
+        for (int a = 1; a <= all; ++a) {
+            if (size_of(a) != 11 || a > reflect(a)) continue;
+            ++roots;
+            if (search.check(a, 0, 11, true)) {
+                cerr << "Unresolved root " << a << '\n';
+                return 1;
+            }
+        }
+        if (roots != 2184) throw runtime_error("root count");
+        cout << "All size-11 roots excluded, " << roots << " roots, "
+             << search.calls << " nodes, at most " << search.max_candidates
+             << " candidates per root" << endl;
+        return 0;
+    }
+    if (argc != 1) throw invalid_argument("usage: large16check [--eleven]");
     for (int k = 16; k >= 10; --k) {
         Search search;
         int roots = 0;
