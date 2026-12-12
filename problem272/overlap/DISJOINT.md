@@ -9,7 +9,7 @@ $$
 $$
 This holds even with a common point. Neither pair needs to belong to $F$.
 
-**Consequence.** In any counterexample to this bound, the graph of
+**Consequence.** In any family exceeding $H(n)$, the graph of
 all two-point transversals is empty or a star, with isolated vertices
 allowed. Indeed any two edges must meet. If two meet at $c$, any edge
 avoiding $c$ would complete a triangle, ruled out by the

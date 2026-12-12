@@ -18,6 +18,9 @@ for length in range(2, 11):
                   for start in range(N - (length - 1) * step)]
 COLUMNS = [0, *chain.from_iterable(AP[j] for j in (1, 2, 3, 4))]
 ALL_COLUMNS = COLUMNS + AP[6] + AP[7] + AP[8]
+# Reserve the ten alternate-point columns for cancellation in the rank bound.
+SPARSE = {interval(s, 4, 2) for s in range(10)}
+COLUMNS = [m for m in COLUMNS if m not in SPARSE]
 
 
 def insert(basis, mask):
@@ -45,7 +48,7 @@ def relation(positive, negative):
 def main():
     if any(PRIME % k == 0 for k in range(2, 32)):
         raise ValueError("modulus")
-    if len(COLUMNS) != 228 or len(ALL_COLUMNS) != 271:
+    if len(COLUMNS) != 218 or len(ALL_COLUMNS) != 271:
         raise ValueError("column count")
     basis = {}
     for j in (3, 4, 5, 6, 7, 8, 10):
@@ -70,7 +73,7 @@ def main():
                   interval(u, 9), interval(u + 1, 9)],
                  [interval(u, 3, 3), interval(u + 3, 3, 3),
                   interval(u, 10), interval(u + 1, 8)])
-    print("165 independent rows in 228 columns modulo 1013")
+    print("165 independent rows in 218 columns modulo 1013")
     print("8 integer nine-term relations")
     print("120 pair extensions, 7 exceptional with integer relations")
 

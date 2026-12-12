@@ -55,12 +55,15 @@ $I(s,k,d)$ also denotes the corresponding formal row.
 ## The full relation space
 
 The [integer and modular check](kernel16.py) verifies the following.
-There are 271 columns of $M$. Even restricting to the 228 columns
-$M_0=[\mathbf1,T_1,T_2,T_3,T_4]$, its 165 rows of lengths three through
-eight and ten are independent modulo 1013 and hence over the reals.
+There are 271 columns of $M$. To form $M_0$, start with the 228
+columns of $[\mathbf1,T_1,T_2,T_3,T_4]$ and delete the ten columns
+$I(s,4,2)$ for $0\le s\le9$. Even in the remaining 218 columns the
+165 rows of lengths three through eight and ten are independent
+modulo 1013 and hence over the reals.
 The modular checks below use this smaller matrix. All integer identities
 are checked on the larger one. Consequently the same argument about
-row relations applies even if some columns of $T_6,T_7,T_8$ are omitted.
+row relations applies whenever we retain at least $M_0$ and use
+only columns of $M$.
 There are eight further rows of length nine. For each $0\le s\le7$,
 the following signed combination vanishes in every column over the
 integers.
@@ -133,28 +136,51 @@ the profile count.
 
 No root extends. The kernel is therefore zero.
 
-## What equality requires
+## Which seven-term progressions count toward the bound
 
-Write $b$ for the number of pairs covered by at least one member.
-Counting the nonzero columns gives $|F|\le1+b+|P|$. If
-$|F|=121+|P|$, every pair is covered. Moreover, for every $Q\in P$
-and either six-term endpoint trim $U$ there must be a member whose
-intersection with $Q$ is exactly $U$. Otherwise, every member
-containing $U$ contains $Q$. The two containment columns coincide
-and can be deleted from opposite sides of the signed identity.
-The remaining left matrix still has independent rows, since the
-smaller $M_0$ suffices for the relation proof. This costs a column
-and contradicts equality.
+Let $b$ be the number of pairs covered by at least one member.
+For each covered seven-term AP $Q$ require the following traces,
+where a trace means $R\cap Q$ for some member $R$.
 
-More generally, match covered seven-term APs to distinct endpoint
-trims for which the corresponding trace is absent. A matching of
-size $m$ allows all these cancellations at once, so
-$
- |F|\le 1+b+|P|-m .
-$
-Each matched trim is an actual column and has nonempty support
-because its owner contains the seven-term AP. The distinctness
-restriction prevents a double subtraction.
+* Both six-term APs obtained by deleting one endpoint of $Q$.
+* If $Q=I(s,7)$, also the four alternate points $I(s,4,2)$.
+
+Write $P_*$ for those $Q\in P$ having every required trace. Then
+
+$$
+ |F|\le 1+b+|P_*|.
+$$
+
+In particular any 125-member family must have at least four such
+progressions. Equality in the earlier bound $121+|P|$ requires
+every pair to be covered and $P_*=P$.
+
+**Proof.** Fix an owner $A$ containing $Q$. Every nonempty trace
+on $Q$ is an AP. This is immediate for $R=A$, and otherwise follows
+by intersecting the AP $R\cap A$ with $Q$. For any required trace
+$U$, the only APs between $U$ and $Q$ inclusive are $U$ and $Q$.
+For the four alternate points this follows because the endpoints
+are present and the step must divide two. If the trace $U$ is
+absent, the containment columns of $U$ and $Q$ therefore coincide.
+
+Choose one absent trace for each $Q\in P\setminus P_*$. A four-point
+choice determines its interval uniquely. A six-point choice can be
+shared by at most two progressions, one extending at each end. In
+that case every member containing the six points contains both
+progressions. The containment column of their eight-term union also
+equals that of the six points. Use the six-point column for one
+progression and the eight-point column for the other. Different
+collisions give different unions, since removing both endpoints
+recovers the shared six points.
+
+Thus each discarded seven-term column can be paired with a distinct
+identical column on the other side of the signed matrix identity in
+[PROFILES.md](PROFILES.md). Cancel their outer products simultaneously.
+No column of $M_0$ was used. A left kernel vector of the reduced $B$
+still vanishes on the non-AP rows by the diagonal term and annihilates
+all of $M_0$ by the remaining identity. The relation calculation and
+configuration exclusions above force it to be zero. Counting the
+remaining nonzero columns proves the bound.
 
 ## Replay
 
@@ -168,7 +194,7 @@ python3 -OB kernel16.py
 The expected output is
 
 ~~~text
-165 independent rows in 228 columns modulo 1013
+165 independent rows in 218 columns modulo 1013
 8 integer nine-term relations
 120 pair extensions, 7 exceptional with integer relations
 ~~~

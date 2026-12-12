@@ -36,7 +36,9 @@ on a nonstarred family exceeding $H(n)$.
 * [At order 16](../LARGE16.md), any family of size 125 would have
   [maximum member size at most ten](../ELEVEN.md), hence no intersection
   of length ten or more. It must also [cover at least four seven-term
-  progressions](../KERNEL16.md). The case of 125 remains open here.
+  progressions](../KERNEL16.md) with both endpoint trims as traces
+  and, for intervals, the four alternate points as a trace.
+  The case of 125 remains open here.
 * For $n\ge14$, if all members missing one point are APs, the stronger
   bound holds when their grids are [all aligned](../MAXIMAL_GCD.md)
   or [all unaligned](../UNALIGNED.md) with that point. A
