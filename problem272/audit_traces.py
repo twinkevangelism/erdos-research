@@ -1,5 +1,6 @@
 """Independent coverage audit for completed --traces runs at order 16."""
 from argparse import ArgumentParser
+from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
 
@@ -33,10 +34,11 @@ def profiles(m, centre):
     return sorted(out)
 
 
-def audit(target, paths, mode):
+def audit(target, paths, mode, reference=False):
     check(mode != "centre" or target == 125, "invalid centre target")
     masks = profiles(target, mode == "centre")
     done, partial = {}, {}
+    records = set()
     index = {p: i for i, p in enumerate(masks)}
     for path in paths:
         for line in path.read_text(encoding="utf-8-sig").splitlines():
@@ -45,6 +47,7 @@ def audit(target, paths, mode):
                 m, p, q, nodes, vertices = map(int, line.split()[2:])
                 check(m == target and p in index and q > 0 and q & p == q, line)
                 check(q.bit_count() == m-121 and nodes > 0 and 0 <= vertices <= 16384, line)
+                records.add(line)
                 bucket = partial.setdefault(p, {})
                 check(q not in bucket or bucket[q] == (nodes, vertices), ("conflict", line))
                 bucket[q] = nodes, vertices
@@ -57,6 +60,7 @@ def audit(target, paths, mode):
             check(m == target and 0 <= i < len(masks) and masks[i] == mask, line)
             check(nodes > 0 and 0 <= vertices <= 16384, line)
             check(i not in done or done[i] == (nodes, vertices), ("conflict", line))
+            records.add(line)
             done[i] = nodes, vertices
     for p, bucket in partial.items():
         required = {sum(1 << i for i in sub)
@@ -77,6 +81,12 @@ def audit(target, paths, mode):
             elif start is None:
                 start = i
         raise SystemExit(1)
+    if reference:
+        check((mode, target) == ("four", 125), "reference requires --mode four 125")
+        digest = sha256("".join(row+"\n" for row in sorted(records)).encode("ascii")).hexdigest()
+        check(digest == "49a7d89cb10f16679af27857bedfb4269efc688a94ecb19d9338357b8775e189",
+              ("different case partition or counts", digest))
+        print("Reference records match:", digest)
     print("Complete coverage. Nodes", sum(n for n, _ in done.values()),
           "largest list", max(v for _, v in done.values()))
 
@@ -86,5 +96,7 @@ if __name__ == "__main__":
     parser.add_argument("target", type=int, choices=[125, 126])
     parser.add_argument("logs", nargs="+", type=Path)
     parser.add_argument("--mode", choices=["profile", "centre", "four"], default="profile")
+    parser.add_argument("--reference", action="store_true",
+                        help="compare all case records with the published 125 replay")
     args = parser.parse_args()
-    audit(args.target, args.logs, args.mode)
+    audit(args.target, args.logs, args.mode, args.reference)

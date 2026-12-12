@@ -6,16 +6,16 @@ nonempty arithmetic progressions (APs), including one or two terms,
 the maximum satisfies
 
 $$
-124\le t(16)\le 125 .
+t(16)=124 .
 $$
 
-The [trace search](TRACE_SEARCH.md) excludes 126. The earlier profile
+The [trace search](TRACE_SEARCH.md) excludes 125. The earlier profile
 runs documented below, on their own, give
 $$
 124\le t(16)\le 126 .
 $$
 
-This does not decide whether 125 is attainable. We make no priority
+The earlier runs alone do not decide attainability of 125. We make no priority
 claim. The argument builds on the seven-term profiles and signed
 rank of [Cameron-Lyons](https://github.com/Cameron-Lyons/formal-math-lab/blob/38106d72c9812c4edcfb8de714539c71d40d2506/erdos/272-ap-intersections/sixteen/notes/signed-rank.md),
 and the [fixed-centre bound](STAR.md).

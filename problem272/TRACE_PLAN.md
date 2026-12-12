@@ -19,3 +19,11 @@ completed selections individually and separate any unfinished cases.
 Check the selection counts independently and test candidate and trace
 logic on the 124-member example where applicable. These are external
 calculations. Keep the mathematical scope separate from Lean proofs.
+
+## Outcome
+
+The first subprofile pilot was stopped with many overlapping cases.
+The [completed approach](TRACE_SEARCH.md) uses exact profiles with
+minimality, a four-trace rank estimate and explicit subdivisions for
+expensive profiles. The size-125 exclusion suffices for the unrestricted
+answer at order 16.

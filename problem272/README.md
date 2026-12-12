@@ -2,6 +2,14 @@
 
 [General deletion bound](FOLLOWUP.md) · [Order 15 and structural results](FRONTIER.md) · [Remaining cases](residual/README.md) | [Joint counts and order 16](overlap/README.md)
 
+**On 16 points the unrestricted maximum is 124**, by a
+[computer-assisted argument for review](TRACE_SEARCH.md). This
+determines the value without classifying the maximizing families.
+For $n\ge50$ the [exception bound](EXCEPTIONS.md) proves the proposed
+upper bound if all but at most $\lfloor(n-1)/4\rfloor$ of the
+non-AP members share a point. The all-order question remains open
+in this work.
+
 **On 14 points, every valid family of 93 or more members has a common
 point. There is a 92-member family with no common point.** This is a
 computer-assisted finite result. The analogous threshold at 13 is 80.

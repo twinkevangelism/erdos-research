@@ -6,8 +6,9 @@ nonempty arithmetic progression (AP) intersections. Singleton and
 two-point intersections are allowed. Then $t(16)\le131$.
 
 The [lower construction and further profile checks](PROFILE_REFINEMENT.md)
-include a 124-member witness. The unrestricted conjecture
-$t(16)=124$ is still open in this work. The seven-term profile idea
+include a 124-member witness. The subsequent
+[trace calculation](TRACE_SEARCH.md) gives $t(16)=124$.
+The seven-term profile idea
 and the signed-rank input are due to
 [Cameron-Lyons](https://github.com/Cameron-Lyons/formal-math-lab/blob/38106d72c9812c4edcfb8de714539c71d40d2506/erdos/272-ap-intersections/sixteen/notes/signed-rank.md).
 Here the [large-member and intersection calculation](LARGE16.md)

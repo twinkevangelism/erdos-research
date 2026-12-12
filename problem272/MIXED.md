@@ -7,6 +7,9 @@ $$
 
 The all-aligned and all-unaligned cases follow from [MAXIMAL_GCD.md](MAXIMAL_GCD.md) and [UNALIGNED.md](UNALIGNED.md). We prove the mixed case here. Both kinds of avoiders can occur at arbitrarily many steps as far as the hypotheses are concerned. The proof uses integer checks in [mixed.cpp](mixed.cpp). There is no claim of an unrestricted upper bound.
 
+The [finite supplement](MIXED50.md) extends the result to $n\ge50$.
+The [exception bound](EXCEPTIONS.md) treats additional non-AP avoiders.
+
 ## Two counts and a forbidden prime power
 
 Assume a counterexample. There are no empty sets or singleton members. Translate $c$ to zero in $[-A,B]$, putting $m=A+B=n-1$. Rooted members contain zero. The other members, called avoiders, are APs by hypothesis. Let $k$ be their minimum length. An aligned avoider of step $d$ is on the multiples of $d$. It lies to one side of zero. Reflect so all aligned avoiders are positive, possible by intersection. The other avoiders are unaligned.

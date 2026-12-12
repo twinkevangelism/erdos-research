@@ -8,8 +8,8 @@ verification. See [the earlier index](../FRONTIER.md) for context.
 
 **At order 16** the [unrestricted profile calculation](../PROFILE_REFINEMENT.md)
 and the [trace search](../TRACE_SEARCH.md) give
-$124\le t(16)\le 125$. The construction has 124 members.
-Only the existence of 125 remains undecided at this order.
+$t(16)=124$. The construction has a common point.
+The search excludes 125 without assuming a common point.
 
 **Main results.** The count can be combined exactly when the sets
 missing a chosen point are prescribed. We also obtain these restrictions
@@ -41,9 +41,12 @@ on a nonstarred family exceeding $H(n)$.
   [all four required traces](../SPARSE16.md). A separate
   [adjacent pair bound](../ADJACENT16.md) limits further losses.
   No ten-term progression may itself be a member.
-  The case of 125 remains open here.
-* For $n\ge74$, if all members missing one point are APs, the stronger
-  bound holds [for every mixture of residues](../MIXED.md). For
+  These restrictions are intermediate steps in the exclusion of 125.
+* For $n\ge50$, if all members missing one point are APs, the stronger
+  bound holds [for every mixture of residues](../MIXED.md), with
+  [a supplementary check for 50 to 73](../MIXED50.md). The proposed
+  unrestricted bound [allows a further $\lfloor(n-1)/4\rfloor$
+  exceptions](../EXCEPTIONS.md). For
   $n\ge14$ the [all aligned](../MAXIMAL_GCD.md) and
   [all unaligned](../UNALIGNED.md) cases already suffice. See also
   [the previous mixed case](../MIXED_WITNESSES.md).

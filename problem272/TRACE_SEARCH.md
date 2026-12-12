@@ -1,16 +1,44 @@
-# Trace search at order 16
+# The unrestricted maximum on 16 points
 
-**Computer-assisted result for review.** For the unrestricted problem
-on $[16]$ the maximum satisfies
+**Computer-assisted proof for review.** For a family of distinct
+subsets of $[16]$ require the intersection of each two different
+members to be a nonempty arithmetic progression (AP), allowing one
+or two terms. The largest possible size is
 
 $$
-124\le t(16)\le 125.
+\boxed{t(16)=124}.
 $$
 
-The [124-member example and previous exclusions](PROFILE_REFINEMENT.md)
-give the lower bound and context. This note excludes 126. A separate
-run at 125 excludes a specified ten-term AP member. This does not settle
-the general question or prove an unrestricted upper bound of 124.
+The [lower construction](PROFILE_REFINEMENT.md) has 124 members
+through point 8. The direct check verifies every one of the 7,626
+intersections. For the upper bound it suffices to exclude a family
+of size 125, since any larger family contains one. We do so below
+using the signed-rank profile method of
+[Cameron-Lyons](https://github.com/Cameron-Lyons/formal-math-lab/blob/38106d72c9812c4edcfb8de714539c71d40d2506/erdos/272-ap-intersections/sixteen/notes/signed-rank.md),
+the [four-trace bound](SPARSE16.md) and a finite clique search.
+
+This gives one value of the function. It leaves open here whether
+**every** maximizing family at 16 has a common point, as well as
+the general formula. No priority claim or Lean verification of the
+exact value is intended.
+
+## Proof dependencies
+
+1. [STAR.md](STAR.md) bounds families with a common point.
+   [LARGE16.md](LARGE16.md) and the eleven-point stage in
+   [ELEVEN.md](ELEVEN.md) restrict the member sizes to at most ten.
+   The intersecting-pair case of [LEAVES.md](overlap/LEAVES.md),
+   including [INTERVAL.md](INTERVAL.md), rules out two pair members.
+   Pair members must intersect each other, so the disjoint case is
+   unnecessary for this application.
+2. [PROFILES.md](PROFILES.md) gives the signed identity. The
+   configuration tests in [KERNEL16.md](KERNEL16.md), the **outer**
+   ten-term starts in ELEVEN.md, and [SPARSE16.md](SPARSE16.md)
+   suffice for the four-trace estimate. The centred ten-term result
+   and the adjacent-pair estimates are unnecessary for the exact value.
+3. The unrestricted 125 search below uses those necessary conditions
+   and minimality. The 126 run is recorded as a separate intermediate
+   result. Neither run assumes the conclusion of the other.
 
 ## Choosing a minimal family
 
@@ -92,8 +120,9 @@ all completions satisfying the conditions above.
    $W_Q\cap V_Q$ over the choices is a mandatory branching set.
    Taking the smallest lists is only a heuristic.
 
-The search refuses unresolved leaves, bitset overflow or incomplete
-job counts. All reported exclusions are for minimal families, which
+A surviving clique stops verification even if a final witness is
+missing. This conservative check cannot cause a false exclusion.
+Bitset overflow or incomplete job counts are errors. All reported exclusions are for minimal families, which
 suffices by the preceding argument. No completion is inferred from
 reaching a timeout.
 
@@ -114,6 +143,91 @@ degree is less than $2^{14}$. The packed unsigned ordering key uses
 Tie-breaking agrees with increasing mask order. The order never
 decides whether two sets are compatible.
 
+## Excluding 125
+
+There are fourteen seven-term APs, ten intervals and four of step
+two. Index them in increasing order of their sixteen-bit masks. The
+reflection $x\mapsto15-x$ on zero-based points exchanges seven pairs
+of progressions. Of $2^{14}$ profiles, $2^7$ are fixed. Counting one
+representative per orbit gives 8,256 cases. Those with at most three
+progressions cannot reach 125 by the four-trace bound. The remaining
+8,017 are exhausted as follows.
+
+| Calculation | Profiles | Search nodes | Largest list |
+| --- | ---: | ---: | ---: |
+| Direct four-trace search | 8,005 | 21,610,249 | 10,040 |
+| Split into 606 selections | 12 | 1,356,533 | 8,027 |
+| Total | 8,017 | 22,966,782 | 10,040 |
+
+The twelve split profile masks are
+$31,62,63,188,190,191,700,702,703,2750,2751,10943$.
+For each we check every choice of four good progressions. These
+choices may overlap, but cover every counterexample. The other
+profiles use the failure budget directly. Each job ended in an
+exclusion. The Python checker enumerates the masks independently
+and requires every direct record or every selection in its place.
+This excludes a minimal family of size 125 and thus any family of
+that size.
+
+The original 23-thread sweep and parallel splits were combined by
+taking exactly the partition above. Unfinished direct attempts were
+discarded. The split runs used 9 to 12 threads. The complete partition
+is specified in [replay16.cpp](replay16.cpp). It checks all 65,536
+AP flags and every associated profile restriction against direct
+gap comparisons before searching. An earlier unpartitioned pilot
+selected four or five good progressions while allowing arbitrary
+additional covered progressions. This left large overlapping search
+trees. The completed calculation uses the exact covered profile instead.
+
+### Reproduce the exact result
+
+From this directory first run the following prerequisites. Use
+Python 3.10+ and a C++20 compiler. The timings and counts refer to
+MinGW GCC 16.2.0 on Windows x86-64. The searches are deterministic,
+with no node limits. Check command success before continuing and
+compare with the tables in the linked notes.
+
+~~~sh
+python3 -OB audit_profiles.py
+python3 -OB profile_rank.py
+python3 -OB kernel16.py
+g++ -std=c++20 -O3 -Wall -Wextra -pedantic -D_GLIBCXX_ASSERTIONS overlap/leaves.cpp -o leaves
+./leaves
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic large16check.cpp -o large16check
+./large16check
+./large16check --eleven
+./large16check --kernel
+./large16check --outer
+python3 -OB sparse16.py
+g++ -std=c++20 -O3 -march=native -pthread -Wall -Wextra -pedantic sparse16.cpp -o sparse16
+./sparse16
+~~~
+
+For the main search and coverage check run
+
+~~~sh
+g++ -std=c++20 -O3 -march=native -pthread -Wall -Wextra -pedantic replay16.cpp -o replay16
+./replay16 125 24 > exact.log
+python3 -OB audit_traces.py --mode four --reference 125 exact.log
+~~~
+
+The last argument to the executable is the thread count, from 1 to 32.
+Require successful exit and the line **All 8017 profiles excluded**.
+The audit requires the exact recorded counts in addition to checking
+coverage when the reference flag is supplied. The reference digest is
+SHA-256 of the sorted distinct direct and split record lines, each
+terminated by one LF. It compares reruns of this particular calculation.
+It cannot validate the underlying mathematical argument or replace
+review of the verifier.
+
+The complete replay on 24 threads took 201 seconds after compilation.
+All 8,611 records, including node counts, matched the selected original
+runs. This repeats the same clique engine. The separate Python check
+of the profile list does not reimplement that search. The earlier
+132 control reproduced 3,825,471 nodes. As a rank control, a separate
+calculation with a gap-based AP catalogue also found no surviving
+kernel support in any of the 121 pair cases modulo 1009.
+
 ## Ten-term AP at the centre
 
 The remaining interval after starts 0, 1 and 2 and their reflections
@@ -129,7 +243,7 @@ The search excluded all 528 profiles in 1,325,640 nodes, with at most
 Together with the other starts this excludes a ten-term AP **member**
 at size 125 or larger. It allows arbitrary non-AP ten-element members.
 
-## Unrestricted exclusion of 126
+## Earlier unrestricted exclusion of 126
 
 Of the 8,256 reflection classes, 750 fail $|P|\ge5$. For the remaining
 7,506 use the basic mode except for the three six-window profiles
@@ -151,7 +265,7 @@ The direct unpartitioned search for the centred interval was also
 stopped and is unnecessary. These elapsed times are specific to the
 Windows x86-64 runs with MinGW GCC 16.2.0. There are no random seeds.
 
-## Replay and interruption
+## Replaying the intermediate runs
 
 First reproduce the prerequisites of PROFILE_REFINEMENT.md, including
 KERNEL16.md, the size-eleven stage and the first three ten-term starts.
