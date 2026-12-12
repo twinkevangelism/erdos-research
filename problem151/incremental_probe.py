@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from audit_r36_catalogue import read_graph6, rows_of
+from audit_r36_catalogue import read_graph6, require, rows_of
 from omega4_probe import direct_is_free, mask_of, maximal_cliques, vertices
 
 
@@ -124,6 +124,12 @@ def separation_formula(edge_terms, order, kind, subset):
     return OR(maximal)
 
 
+def check_selection(selection, size, order):
+    require(len(selection) == len(set(selection)) == size, f"expected {size} distinct vertices")
+    require(all(type(v) is int and 0 <= v < order for v in selection),
+            "selection contains an invalid vertex")
+
+
 def find_free_set(solver, order, edges):
     text = "".join(f"{a} {b}\n" for a, b in sorted(edges))
     result = subprocess.run([solver, "query", str(order), "10"], input=text,
@@ -131,55 +137,67 @@ def find_free_set(solver, order, edges):
     words = result.stdout.split()
     if words == ["NO", "FREE", "SET"]:
         return None
-    assert words[0] == "FREE"
+    require(words and words[0] == "FREE", "unexpected fixed-graph solver output")
     selection = tuple(map(int, words[1:]))
-    assert len(selection) == len(set(selection)) == 10
-    assert direct_is_free(rows_of(order, edges), mask_of(selection))
+    check_selection(selection, 10, order)
+    require(direct_is_free(rows_of(order, edges), mask_of(selection)),
+            "solver selection contains a maximal clique")
     return selection
 
 
+def read_base(record):
+    order, base = read_graph6(record)
+    require(order == 41 and all(e in base for e in combinations(range(4), 2)),
+            "expected an order-41 graph with a marked K4")
+    return order, base
+
+
 def replay(family):
-    order, base = read_graph6(family["base"])
+    order, base = read_base(family["base"])
     switches = family["switches"]
-    assert order == 41 and all(x in base for x in combinations(range(4), 2))
-    assert len(switches) <= 8
+    require(len(switches) <= 8, "too many switches")
     seen = set()
     for raw_removed, raw_added in switches:
         removed, added = set(map(tuple, raw_removed)), set(map(tuple, raw_added))
-        assert len(removed) == len(added) == 2
-        assert removed <= base and not (added & base)
-        assert sorted(v for e in removed for v in e) == sorted(v for e in added for v in e)
+        require(len(raw_removed) == len(removed) == len(raw_added) == len(added) == 2,
+                "switch must remove and add two distinct edges")
+        require(removed <= base and not (added & base), "switch disagrees with base")
+        require(sorted(v for e in removed for v in e) == sorted(v for e in added for v in e),
+                "switch changes degrees")
         changes = removed | added
-        assert all(0 <= a < b < order and b >= 4 for a, b in changes)
-        assert not (seen & changes)
+        require(all(type(a) is int and type(b) is int and 0 <= a < b < order and b >= 4
+                    for a, b in changes), "invalid or marked edge in switch")
+        require(not (seen & changes), "switches share an edge")
         seen |= changes
     uncovered = set(range(1 << len(switches)))
     rows = {m: rows_of(order, realize(base, switches, m)) for m in uncovered}
     for cut in family["cuts"]:
         kind, subset, witness = cut["kind"], cut["set"], cut["model"]
-        assert kind in ("K5", "free10")
-        assert len(subset) == len(set(subset)) == (5 if kind == "K5" else 10)
-        assert all(0 <= v < order for v in subset)
+        require(kind in ("K5", "free10"), "unknown cut kind")
+        check_selection(subset, 5 if kind == "K5" else 10, order)
         if kind == "K5":
             rejects = {m for m in uncovered if all(rows[m][a] & (1 << b)
                         for a, b in combinations(subset, 2))}
         else:
             mask = mask_of(subset)
             rejects = {m for m in uncovered if direct_is_free(rows[m], mask)}
-        assert witness in rejects
+        require(type(witness) is int and witness in rejects,
+                f"cut does not reject a previously uncovered model {witness}")
         uncovered -= rejects
         cut["replay_removed"] = len(rejects)
     family["replay_remaining"] = len(uncovered)
     if family["status"] == "unsat":
-        assert not uncovered
+        require(not uncovered, f"unsat claim leaves {len(uncovered)} uncovered assignments")
+    else:
+        require(family["status"] in ("unknown", "model-cap", "fixed-graph-timeout",
+                                     "candidate-needs-independent-check"), "unknown probe status")
     return family
 
 
 def solve_family(record, solver):
-    order, base = read_graph6(record)
-    assert order == 41 and all(e in base for e in combinations(range(4), 2))
+    order, base = read_base(record)
     control = find_free_set(solver, order, base)
-    assert control is not None
+    require(control is not None, "missing free ten-set in control graph")
     switches = choose_switches(base, set(control))
     names = [f"x{i}" for i in range(len(switches))]
     terms = {e: ("true" if e in base else "false") for e in combinations(range(order), 2)}
@@ -190,17 +208,18 @@ def solve_family(record, solver):
     family = {"base": record, "switches": switches, "z3": session.z3.Z3_get_full_version().decode(),
               "cuts": [], "status": "model-cap"}
     try:
-        session.evaluate("(set-option :timeout 5000)\n(set-option :parallel.enable false)\n" +
-                         "\n".join(f"(declare-const {name} Bool)" for name in names))
+        response = session.evaluate("(set-option :timeout 5000)\n(set-option :parallel.enable false)\n" +
+                                    "\n".join(f"(declare-const {name} Bool)" for name in names))
+        require(not response, f"Z3 setup failed: {response}")
         for _ in range(16):
             status = session.evaluate("(check-sat)")
             if status != "sat":
-                assert status in ("unsat", "unknown"), status
+                require(status in ("unsat", "unknown"), f"unexpected Z3 status: {status}")
                 family["status"] = status
                 break
             model = dict(re.findall(r"\((x\d+) (true|false)\)",
                                     session.evaluate(f"(get-value ({' '.join(names)}))")))
-            assert model.keys() == set(names)
+            require(model.keys() == set(names), "unexpected Z3 switch model")
             bits = sum(1 << i for i, name in enumerate(names) if model[name] == "true")
             edges = realize(base, switches, bits)
             rows = rows_of(order, edges)
@@ -221,7 +240,8 @@ def solve_family(record, solver):
                 kind, cut_set = "free10", free
             family["cuts"].append({"kind": kind, "set": cut_set, "model": bits})
             formula = separation_formula(terms, order, kind, cut_set)
-            assert session.evaluate(f"(assert {formula})") == ""
+            response = session.evaluate(f"(assert {formula})")
+            require(not response, f"Z3 rejected the cut: {response}")
     finally:
         session.close()
     return replay(family)
@@ -234,11 +254,13 @@ def main():
     parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
     if args.replay:
-        print(json.dumps([replay(family) for family in json.loads(args.replay.read_text())], indent=2))
+        families = json.loads(args.replay.read_text())
+        require(isinstance(families, list) and families, "expected a nonempty family list")
+        print(json.dumps([replay(family) for family in families], indent=2))
     elif args.solver:
         records = [line.split("=", 1)[1] for line in Path(args.seeds).read_text().splitlines()
                    if line.startswith("best_graph6=")]
-        assert len(records) == 2
+        require(len(records) == 2, "expected two seed records")
         print(json.dumps([solve_family(record, args.solver) for record in records], indent=2))
     else:
         parser.error("provide --solver or --replay")

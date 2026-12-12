@@ -6,13 +6,21 @@ from pathlib import Path
 import sys
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def read_graph6(record):
+    require(record and all("?" <= ch <= "~" for ch in record), "invalid graph6 characters")
     order = ord(record[0]) - 63
-    assert 0 <= order < 63
+    require(order < 63, "expected a single-byte graph6 order")
+    edge_count = order * (order - 1) // 2
+    require(len(record) == 1 + (edge_count + 5) // 6, "incorrect graph6 length")
     payload = [ord(ch) - 63 for ch in record[1:]]
     bits = [(value >> shift) & 1 for value in payload for shift in range(5, -1, -1)]
     pairs = [(a, b) for b in range(order) for a in range(b)]
-    assert 0 <= len(bits) - len(pairs) < 6 and not any(bits[len(pairs):])
+    require(not any(bits[edge_count:]), "nonzero graph6 padding")
     return order, {edge for edge, bit in zip(pairs, bits) if bit}
 
 
@@ -50,13 +58,18 @@ def independent_masks(order, edges, sizes):
             for size in sizes}
 
 
+def check_triangle_free(order, edges):
+    for triple in combinations(range(order), 3):
+        require(not all(e in edges for e in combinations(triple, 2)), f"triangle {triple}")
+
+
 def check_base(record):
     order, edges = read_graph6(record)
-    assert order == 13 and all(r.bit_count() == 4 for r in rows_of(order, edges))
-    assert not any(all(e in edges for e in combinations(triple, 2))
-                   for triple in combinations(range(order), 3))
+    require(order == 13 and all(r.bit_count() == 4 for r in rows_of(order, edges)),
+            "expected a 4-regular order-13 base")
+    check_triangle_free(order, edges)
     masks = independent_masks(order, edges, range(6))
-    assert masks[4] and not masks[5]
+    require(masks[4] and not masks[5], "order-13 independence number must be 4")
     choices = sorted(mask for size in range(5) for mask in masks[size])
     hits3 = [all(mask & a for a in masks[3]) for mask in range(1 << order)]
     hits4 = [all(mask & a for a in masks[4]) for mask in range(1 << order)]
@@ -73,27 +86,27 @@ def check_base(record):
             completions += hits3[a | b | c]
     print(f"degree-three extension: {len(choices)} choices, {valid_pairs} surviving pairs, "
           f"{triple_checks} pair-compatible triples, {completions} completions")
-    assert completions == 0
+    require(completions == 0, "found a degree-three extension")
 
 
 def main():
     records = Path(sys.argv[1]).read_text(encoding="ascii").splitlines()
-    assert len(records) == 7 and len(set(records)) == 7
+    require(len(records) == len(set(records)) == 7, "expected seven distinct records")
     graphs = []
     for record in records:
         order, edges = read_graph6(record)
-        assert order == 17
-        assert not any(all(e in edges for e in combinations(triple, 2))
-                       for triple in combinations(range(order), 3))
+        require(order == 17, "expected an order-17 record")
+        check_triangle_free(order, edges)
         masks = independent_masks(order, edges, (5, 6))
-        assert masks[5] and not masks[6]
+        require(masks[5] and not masks[6], "order-17 independence number must be 5")
         rows = rows_of(order, edges)
         degree = [r.bit_count() for r in rows]
-        assert min(degree) == 4
+        require(min(degree) == 4, "order-17 minimum degree must be 4")
         graphs.append(rows)
         print(f"edges={len(edges)} degrees={tuple(sorted(Counter(degree).items()))} "
               f"independent5={len(masks[5])}")
-    assert not any(isomorphic(a, b) for a, b in combinations(graphs, 2))
+    require(not any(isomorphic(a, b) for a, b in combinations(graphs, 2)),
+            "catalogue contains isomorphic records")
     print("Seven pairwise nonisomorphic records meet the raw Ramsey definition")
     base, = Path(sys.argv[2]).read_text(encoding="ascii").splitlines()
     check_base(base)

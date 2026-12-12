@@ -3,16 +3,14 @@
 #include <atomic>
 #include <bit>
 #include <bitset>
-#include <cassert>
 #include <chrono>
 #include <cstdint>
+#include <cstdlib>
 #include <functional>
 #include <iostream>
-#include <random>
-#include <string>
 #include <syncstream>
 #include <thread>
-#include <vector>
+#include <utility>
 
 using Mask = std::uint64_t;
 using Sums = std::bitset<385>;
@@ -97,7 +95,7 @@ public:
 private:
     bool enumerate(Mask pool, Mask chosen, int left) {
         if (left == 0) {
-            if (Clock::now() >= deadline_) {
+            if (stop_.load() || Clock::now() >= deadline_) {
                 return false;
             }
             witness = accept_(chosen);
@@ -272,19 +270,40 @@ Mask extend_evens(Mask evens, int odds_needed) {
     return add_odds(evens, odd_values, odds_needed, adjacent);
 }
 
+// Exit 0 only for the full [1,64] reproduction. An actual 25-set takes
+// precedence over interruption of another worker, then over count drift.
+enum class Status { excluded = 0, mismatch = 1, interrupted = 2, witness = 3 };
+
+int finish(Status status) {
+    constexpr std::array names{"excluded", "reference_mismatch", "interrupted", "witness"};
+    std::cout << "final target=25 result=" << names[static_cast<int>(status)] << '\n';
+    return static_cast<int>(status);
+}
+
+struct BoundResult {
+    int upper = 32;
+    Status status = Status::interrupted;
+};
+
 int main() {
     const auto deadline = Clock::now() + 420s;
     std::atomic<bool> stop{false};
-    const Mask odds = 0x5555555555555555ULL;
+    const Mask odds = odd_values;
     const Mask evens = ~odds;
     const Mask all_even_six = point(2) | point(4) | point(8) | point(16) | point(32) | point(64);
-    assert(dissociated(all_even_six, 6) == all_even_six);
+    if (dissociated(all_even_six, 6) != all_even_six) {
+        std::cerr << "Dissociated six-set control failed\n";
+        return finish(Status::mismatch);
+    }
 
-    int even_upper = 32;
-    int odd_upper = 32;
-    auto bound = [&](Mask universe, int forbidden, int known_lower, int& upper,
-                     const char* name) {
-        for (int target = forbidden == 5 ? 15 : 18; target > known_lower; --target) {
+    // Archived parity-tight.log in descending target order. The expected
+    // odd 14-set is a parity control, not a witness for the mixed target.
+    constexpr std::array<std::uint64_t, 2> even_nodes{3395, 6536};
+    constexpr std::array<std::uint64_t, 5> odd_nodes{4140, 9305, 21975, 55104, 136037};
+    constexpr Mask odd_control = (odd_values & interval(23)) | point(27) | point(29);
+    auto bound = [&](Mask universe, int forbidden, int target, const auto& expected_nodes,
+                     BoundResult& result, const char* name) {
+        for (const auto expected : expected_nodes) {
             ExactSearch search(target, deadline, stop, forbidden);
             const bool complete = search.run(universe);
             std::osyncstream out(std::cout);
@@ -293,31 +312,49 @@ int main() {
             if (search.witness) {
                 out << " values";
                 print_set(out, search.witness);
-                break;
+            } else {
+                out << '\n';
             }
-            out << '\n';
             if (!complete) {
-                break;
+                return;
             }
-            upper = target - 1;
+            const Mask control = universe == odds && target == 14 ? odd_control : 0;
+            if (search.nodes != expected || search.witness != control) {
+                result.status = Status::mismatch;
+                return;
+            }
+            if (!search.witness) {
+                result.upper = target - 1;
+            }
+            --target;
         }
+        result.status = Status::excluded;
     };
     std::cout << std::unitbuf;
-    std::jthread even_worker(bound, evens, 5, 13, std::ref(even_upper), "even");
-    std::jthread odd_worker(bound, odds, 6, 12, std::ref(odd_upper), "odd");
+    BoundResult even, odd;
+    std::jthread even_worker(bound, evens, 5, 15, even_nodes, std::ref(even), "even");
+    std::jthread odd_worker(bound, odds, 6, 18, odd_nodes, std::ref(odd), "odd");
     even_worker.join();
     odd_worker.join();
-    std::cout << "mixed_parity_upper=" << even_upper + odd_upper
-              << " even_upper=" << even_upper << " odd_upper=" << odd_upper << '\n';
-    if (even_upper != 13 || odd_upper != 14) {
-        return 1;
+    if (auto status = std::max(even.status, odd.status); status != Status::excluded) {
+        return finish(status);
+    }
+    std::cout << "mixed_parity_upper=" << even.upper + odd.upper
+              << " even_upper=" << even.upper << " odd_upper=" << odd.upper << '\n';
+    if (even.upper != 13 || odd.upper != 14) {
+        return finish(Status::mismatch);
     }
 
     // Every set can be divided by its largest common power of two.
     // A normalized 25-set must have 11, 12 or 13 even members.
-    std::vector<std::jthread> workers;
-    for (int even_count = 11; even_count <= even_upper; ++even_count) {
-        workers.emplace_back([&, even_count] {
+    constexpr std::array<std::uint64_t, 3> candidates{2264, 56, 2};
+    constexpr std::array<std::uint64_t, 3> nodes{87646, 33404, 14541};
+    std::array<Status, 3> results;
+    results.fill(Status::interrupted);
+    std::array<std::jthread, 3> workers;
+    for (int even_count = 11; even_count <= even.upper; ++even_count) {
+        const int index = even_count - 11;
+        workers[index] = std::jthread([&, even_count, index] {
             std::uint64_t checked = 0;
             ExactSearch search(even_count, deadline, stop, 5, [&](Mask even_set) {
                 ++checked;
@@ -331,10 +368,18 @@ int main() {
             if (search.witness) {
                 out << " values";
                 print_set(out, search.witness);
+                results[index] = Status::witness;
             } else {
                 out << '\n';
+                if (complete) {
+                    results[index] = checked == candidates[index] && search.nodes == nodes[index]
+                        ? Status::excluded : Status::mismatch;
+                }
             }
         });
     }
-
+    for (auto& worker : workers) {
+        worker.join();
+    }
+    return finish(*std::max_element(results.begin(), results.end()));
 }
