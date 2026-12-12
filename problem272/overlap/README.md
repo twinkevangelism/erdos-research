@@ -7,8 +7,9 @@ The work below is for review. It does not claim priority or full Lean
 verification. See [the earlier index](../FRONTIER.md) for context.
 
 **At order 16** the [unrestricted profile calculation](../PROFILE_REFINEMENT.md)
-gives $124\le t(16)\le 126$. It combines the [rank test](../PROFILES.md),
-the restriction on pair members and the maximum set size.
+and the [trace search](../TRACE_SEARCH.md) give
+$124\le t(16)\le 125$. The construction has 124 members.
+Only the existence of 125 remains undecided at this order.
 
 **Main results.** The count can be combined exactly when the sets
 missing a chosen point are prescribed. We also obtain these restrictions
@@ -36,13 +37,16 @@ on a nonstarred family exceeding $H(n)$.
 * [At order 16](../LARGE16.md), any family of size 125 would have
   [maximum member size at most ten](../ELEVEN.md), hence no intersection
   of length ten or more. It must also [cover at least four seven-term
-  progressions](../KERNEL16.md) with both endpoint trims as traces
-  and, for intervals, the four alternate points as a trace.
+  progressions](../KERNEL16.md). Each of at least four must have
+  [all four required traces](../SPARSE16.md). A separate
+  [adjacent pair bound](../ADJACENT16.md) limits further losses.
+  No ten-term progression may itself be a member.
   The case of 125 remains open here.
-* For $n\ge14$, if all members missing one point are APs, the stronger
-  bound holds when their grids are [all aligned](../MAXIMAL_GCD.md)
-  or [all unaligned](../UNALIGNED.md) with that point. A
-  [mixed case](../MIXED_WITNESSES.md) also works for $n\ge500$.
+* For $n\ge74$, if all members missing one point are APs, the stronger
+  bound holds [for every mixture of residues](../MIXED.md). For
+  $n\ge14$ the [all aligned](../MAXIMAL_GCD.md) and
+  [all unaligned](../UNALIGNED.md) cases already suffice. See also
+  [the previous mixed case](../MIXED_WITNESSES.md).
 * In a least counterexample at $n\ge15$, two members covering all
   points [overlap in fewer than five sixths of them](../COVER-SIX.md).
   The members of size at least $15n/16$ must

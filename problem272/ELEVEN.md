@@ -41,7 +41,7 @@ about 279 seconds on one thread with MinGW GCC 16.2.0 on Windows
 x86-64. The stage has no timeout or node cutoff. This is a finite
 C++ calculation with no Lean verification or claim of priority.
 
-## Two ten-term interval cases
+## Ten-term intervals
 
 A ten-term AP on 16 points is an interval since any larger step
 would have span at least 18. Its zero-based start is 0 through 6,
@@ -51,16 +51,22 @@ stage-10 filter of [LARGE16.md](LARGE16.md) still allows eleven-point
 non-APs, a harmless enlargement of the candidate list. No condition
 on the ordering of ten-point members is needed.
 
-After compiling as above, run `./large16check --ten`. Each printed
+After compiling as above, run `./large16check --outer`. Each printed
 line certifies one completed start, in increasing order. The first
-two results, with counts cumulative from the beginning of this mode,
+three results, with counts cumulative from the beginning of this mode,
 are
 
 ~~~text
 Ten-term AP 0, cumulative nodes 1549856, largest list 6783
 Ten-term AP 1, cumulative nodes 5701901, largest list 6783
+Ten-term AP 2, cumulative nodes 6474006, largest list 6783
 ~~~
 
-Thus starts 0, 1, 5 and 6 are excluded. No conclusion for starts
-2, 3 or 4 is used or claimed here. This partial check is independent
-of the unrestricted profile bound.
+Thus starts 0, 1, 2, 4, 5 and 6 are excluded. These three lines suffice
+for this part. The other start, 3, is checked separately by
+[the centred profile search](TRACE_SEARCH.md). It excludes all 528
+reflection classes. Therefore no family of size at least 125 on 16
+points contains a ten-term AP as a member. This does not exclude
+ten-element members that are not progressions. The centred search
+uses KERNEL16.md and the preceding size-eleven exclusion only,
+independently of the four-trace refinement in SPARSE16.md.

@@ -201,9 +201,10 @@ int main(int argc, char **argv) {
         }
         return 0;
     }
-    if (argc == 2 && string_view(argv[1]) == "--ten") {
+    if (argc == 2 && (string_view(argv[1]) == "--ten" || string_view(argv[1]) == "--outer")) {
         Search search;
-        for (int i=0;i<4;++i) {
+        const int stop = string_view(argv[1]) == "--outer" ? 3 : 4;
+        for (int i=0;i<stop;++i) {
             int a=1023<<i;
             if (search.check(a,0,10)) {
                 cerr<<"Unresolved root "<<a<<'\n';
@@ -214,7 +215,7 @@ int main(int argc, char **argv) {
         }
         return 0;
     }
-    if (argc != 1) throw invalid_argument("usage: large16check [--eleven | --kernel | --ten]");
+    if (argc != 1) throw invalid_argument("usage: large16check [--eleven | --kernel | --ten | --outer]");
     for (int k = 16; k >= 10; --k) {
         Search search;
         int roots = 0;

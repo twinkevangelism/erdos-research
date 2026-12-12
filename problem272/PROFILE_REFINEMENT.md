@@ -6,6 +6,12 @@ nonempty arithmetic progressions (APs), including one or two terms,
 the maximum satisfies
 
 $$
+124\le t(16)\le 125 .
+$$
+
+The [trace search](TRACE_SEARCH.md) excludes 126. The earlier profile
+runs documented below, on their own, give
+$$
 124\le t(16)\le 126 .
 $$
 
