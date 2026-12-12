@@ -76,6 +76,41 @@ struct Search {
     array<Bits, 14> witness{};
     Bits longap{};
     int wanted, lower;
+    struct Requirement { int mask, trace; Bits members; };
+    vector<Requirement> mandatory;
+    // At equality in KERNEL16.md every pair must be covered, and
+    // both endpoint trims of each seven-term AP need witnesses.
+    void prepare_requirements(int profile) {
+        mandatory.clear();
+        if (goal > 127 || size_of(profile) != goal-121) return;
+        vector<pair<int,int>> tests;
+        for (int i=0;i<N;++i) for (int j=0;j<i;++j) {
+            int pairmask=(1<<i)|(1<<j);
+            tests.emplace_back(pairmask,pairmask);
+        }
+        for (int m=profile;m;m&=m-1) {
+            int q=seven[low(m)];
+            tests.emplace_back(q,q^(q&-q));
+            tests.emplace_back(q,q^int(bit_floor(unsigned(q))));
+        }
+        vector<pair<int,int>> order;
+        for (int i=0;i<int(tests.size());++i) {
+            auto [mask,trace]=tests[i];
+            int hits=0;
+            for (int a:v) hits+=((a&mask)==trace);
+            order.emplace_back(hits,i);
+        }
+        sort(order.begin(),order.end());
+        // A subset of necessary conditions is enough for pruning.
+        for (auto [hits,i]:order) {
+            if (mandatory.size()>=16) break;
+            auto [mask,trace]=tests[i];
+            Requirement test{mask,trace,{}};
+            for (int j=0;j<int(v.size());++j)
+                if ((v[j]&mask)==trace) test.members.add(j);
+            mandatory.push_back(test);
+        }
+    }
 
     // A branch must add 'need' rows forming a clique. 'common' tracks
     // the intersection of all chosen rows.
@@ -120,6 +155,12 @@ struct Search {
         if (leftlong > 0 && !force(longap, leftlong)) return false;
         for (int t = targets; t; t &= t - 1)
             if (!force(witness[low(t)], 1)) return false;
+
+        for (auto &test:mandatory) {
+            bool met=false;
+            for (int m:chosen) if ((m&test.mask)==test.trace) {met=true;break;}
+            if (!met && !force(test.members,1)) return false;
+        }
 
         // Greedily pack need - 1 independent classes. A clique of the
         // required size must contain some vertex left uncoloured.
@@ -203,6 +244,7 @@ struct Search {
             for (int p = 0; p < N; ++p)
                 if (!(v[i] >> p & 1)) miss[p].add(i);
         }
+        prepare_requirements(profile);
         return extend(s, (n + 63) / 64, goal, all);
     }
 };
@@ -226,13 +268,14 @@ int main(int argc, char **argv) {
         ++canonical;
         int available = 0;
         for (int m : long_rows) available += !(covered[m] & ~p);
+        if (goal <= 127) available = 0; // KERNEL16.md
         if (121 + size_of(p) + available < goal) continue;
         jobs.push_back(p);
         ++counts[size_of(p)];
     }
     const int tested = int(jobs.size());
     if (canonical != 8256 || (goal == 132 && tested != 1882)
-        || (goal == 130 && tested != 3259) || (goal == 129 && tested != 4309))
+        || (goal == 127 && tested != 6505) || (goal == 130 && tested != 3259) || (goal == 129 && tested != 4309))
         throw runtime_error("profile count");
     cout << "Target " << goal << ", profiles to search " << tested << endl;
     atomic<int> cursor{0}, finished{0};

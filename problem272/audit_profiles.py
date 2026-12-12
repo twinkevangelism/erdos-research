@@ -55,7 +55,8 @@ def profiles():
             present = set(subset)
             cap = 121 + k + sum(q <= present for q in long)
             for target, hist in counts.items():
-                if target <= cap:
+                # At targets through 127 the kernel exclusion applies.
+                if target <= (121+k if target <= 127 else cap):
                     hist[k] += 1
     check(classes == 8256, classes)
     for target, hist in counts.items():

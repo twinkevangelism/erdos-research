@@ -5,7 +5,7 @@ whose pairwise intersections between distinct members are nonempty
 arithmetic progressions (APs), allowing singletons and pairs. Suppose
 $X,Y$ are **disjoint pairs** and each meets every member of $F$. Then
 $$
- |F|\le H(n)=1+\binom n2.
+ |F|\le H(n)-1=\binom n2.
 $$
 This holds even with a common point. Neither pair needs to belong to $F$.
 
@@ -72,6 +72,22 @@ $$
  |F|\le P-2-R+4(n-2)-m.
 $$
 
+## Saving the last unit
+
+The numerical checks for orders from 14 onward give $H(n)$ with
+an allowance for two pair members. If there is at most one pair
+member, reduce this allowance to one. The matching and residue
+corrections involve only lengths at least three, so the upper bound
+decreases by one.
+
+Otherwise there are two pair members. They meet, so after exchanging
+the roles of $X,Y$ if needed they are $\{x,y_1\},\{x,y_2\}$ with
+$x\in X$ and $Y=\{y_1,y_2\}$. Adjoin $Y$. It is new since it misses
+$X$, and it meets every original member in one or two terms. The
+enlarged family satisfies the [triangle theorem](TRIANGLE.md) because
+the three pairs on $x,y_1,y_2$ are members. It therefore has size at
+most $H(n)$, giving the desired sharper bound for the original family.
+
 ## Coverage and checks
 
 The search plan was to scan all four-point subsets and three pairings
@@ -87,9 +103,10 @@ finite range. The exploratory budget was ten minutes per sweep.
   nonempty AP intersection between distinct sets. Restrict to sets
   hitting both transversal pairs. In increasing mask order greedily
   take an independent colour class, remove it and repeat. All 6,006
-  choices were covered in at most $H(n)$ classes per choice. Each
+  choices were covered in at most $H(n)-1$ classes per choice. Each
   class contains at most one member of $F$. As an independent control,
-  changing the order loop to start at 14 and the constant limit to 15
+  using the earlier cap $H(n)$, starting the order loop at 14 and
+  setting the constant limit to 15
   also passed all 7,098 choices at orders 14 and 15.
 * **$14\le n\le61$.** [disjoint.cpp](disjoint.cpp) tests the bound
   above. All 19,407,000 pairings were checked. Of these 251,061 required
@@ -125,7 +142,7 @@ g++ -std=c++20 -O3 -Wall -Wextra -pedantic -D_GLIBCXX_ASSERTIONS disjoint.cpp -o
 ~~~
 
 Both deterministic single-thread checks completed with GCC 16.2.0 in
-about 2.3 and 18.2 seconds respectively, excluding compilation. The
+about 3.6 and 18.2 seconds respectively, excluding compilation. The
 extended graph control took about 54 seconds. There were no timeouts.
 This is a computer-assisted argument, independent of the order-specific
 certificates for unrestricted families.

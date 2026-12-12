@@ -35,7 +35,7 @@ bool check(int n, int a, int b, int c, int d) {
     for (int s=0; s<(1<<n); ++s)
         if ((s&first_pair) && (s&second_pair)) add(rest,s);
 
-    const int words=((1<<n)+63)/64, cap=1+n*(n-1)/2;
+    const int words=((1<<n)+63)/64, cap=n*(n-1)/2;
     int first=0;
     for (int colour=0; colour<cap; ++colour) {
         // Greedily build one independent class in increasing mask order.

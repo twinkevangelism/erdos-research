@@ -6,7 +6,7 @@ nonempty arithmetic progressions (APs), including one or two terms,
 the maximum satisfies
 
 $$
-124\le t(16)\le 128 .
+124\le t(16)\le 127 .
 $$
 
 This does not decide whether 125 is attainable. We make no priority
@@ -68,6 +68,25 @@ before the workers start. Each worker has its own search state. Every
 job must finish successfully and the completed count must equal the
 number of jobs. A capacity failure or unresolved branch is an error.
 
+## Further reduction for targets 125 to 127
+
+These optional runs additionally require [the kernel check](KERNEL16.md),
+including its eight configuration searches. It shows that the rank test
+can drop the long-AP allowance even if some such members occur.
+Consequently the program skips profiles with $|P|<m-121$.
+
+At $|P|=m-121$, every pair must be covered, and both endpoint trims
+of every seven-term AP in the profile must occur as exact traces.
+These requirements are proved in KERNEL16.md. For speed the search
+uses only the 16 requirements with the fewest candidate witnesses,
+breaking ties by their index in the generated list. Each requirement
+is checked against the selected rows. If still unsatisfied, some
+remaining candidate must witness it. An empty list rejects the node,
+and a short list supplies another exhaustive branching set. These are
+additional necessary conditions. Ignoring the other requirements
+cannot discard a solution. The branch that tests a minimum number of
+long APs is inactive at these targets because $m-121-|P|\le0$.
+
 ## Execution and controls
 
 The order of testing was 132, then 130 and lower targets as feasible.
@@ -82,6 +101,7 @@ target. Timings are wall seconds on Windows x86-64, MinGW GCC 16.2.0.
 | 132 | 6,374 | 1,882 | 3,825,471 | 6,521 | 6 | 47 |
 | 130 | 4,997 | 3,259 | 10,130,213 | 8,027 | 12 | 71 |
 | 129 | 3,947 | 4,309 | 24,405,341 | 8,027 | 12 | 178 |
+| 128 | 2,733 | 5,523 | 63,690,896 | 10,040 | 12 | 378 |
 
 Each row totals 8,256 reflection classes. The 132 run reproduced the
 single-threaded result in PROFILES.md. The separate Python audit tests
@@ -101,6 +121,7 @@ g++ -std=c++20 -O3 -march=native -pthread -Wall -Wextra -pedantic profiles16.cpp
 ./profiles16 132 6
 ./profiles16 130 12
 ./profiles16 129 12
+./profiles16 128 12
 ~~~
 
 The last argument is the number of threads. Reducing it changes the

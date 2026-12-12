@@ -1,4 +1,4 @@
-// Erdős 272 at order 16. See LARGE16.md for the reductions.
+// Erdos 272 at order 16. See LARGE16.md for the reductions.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -178,7 +178,30 @@ int main(int argc, char **argv) {
              << " candidates per root" << endl;
         return 0;
     }
-    if (argc != 1) throw invalid_argument("usage: large16check [--eleven]");
+    if (argc == 2 && string_view(argv[1]) == "--kernel") {
+        // Exclude the two possible supports of an AP-row dependence
+        // after the longer member exclusions. See KERNEL16.md.
+        for(int k: {9, 10}) {
+            Search search;
+            int roots = 0;
+            for (int i = 0; i+k <= N; ++i) {
+                int a = ((1<<k)-1)<<i;
+                if (a > reflect(a)) continue;
+                int b = k == 9 ? (0b10101<<(i+2)) : (0b1001<<(i+3));
+                ++roots;
+                if (search.check(a,b,10)) {
+                    cerr << "Unresolved root " << a << " " << b << '\n';
+                    return 1;
+                }
+            }
+            if (roots != 4) throw runtime_error("root count");
+            cout << "Kernel stage " << k << ", " << roots << " roots, "
+                 << search.calls << " nodes, at most " << search.max_candidates
+                 << " candidates per root" << endl;
+        }
+        return 0;
+    }
+    if (argc != 1) throw invalid_argument("usage: large16check [--eleven | --kernel]");
     for (int k = 16; k >= 10; --k) {
         Search search;
         int roots = 0;
