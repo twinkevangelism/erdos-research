@@ -1,6 +1,6 @@
-# Residual edge bounds at order 54
+# Residual edge bounds at orders 53 and 54
 
-This lemma for [order 54](ORDER54.md) needs only a graph $G$ with
+This lemma for [order 54](ORDER54.md) and [order 53](MIXED53.md) needs only a graph $G$ with
 $\beta(G)\le11$ and clique number four. It uses no incidence census.
 Here a forbidden clique is a globally maximal clique of size at least two,
 and $\beta$ is the largest size of a set containing no forbidden clique.
@@ -16,7 +16,7 @@ $Y$, with no restriction between groups. Put $A=Z\cup Y$,
 $R=G[A\cup B]$ and $r=|V(R)|$. Write $e_G(A)$ for the edge count
 inside $A$ and $e_G(A,B)$ for the count between the two sets.
 
-**Claim.** For $32\le r\le35$,
+**Claim.** For $31\le r\le35$,
 $$
 e_G(A)+e_G(A,B)\ \ge\ f_8(r),
 $$
@@ -25,7 +25,7 @@ graph of order $r$ and independence number at most eight. Thus for
 $Y=\varnothing$ we have $e_G(Z)+x_i\ge f_8(r)$ with $x_i=e_G(Z,B)$. The
 [residual prices](FRONTIER.md#residual-prices-at-the-jump) use
 [Goedgebeur–Radziszowski, Table 4](https://www.cs.rit.edu/~spr/PUBL/e3k12.pdf#page=11).
-The four values in increasing order are $104,118,129,140$.
+The five values in increasing order are $95,104,118,129,140$.
 
 ## Preserving the required cliques
 
@@ -52,7 +52,14 @@ A free eight-set in the induced remainder would contain no hit and
 could accept $v$ without containing one, since a hit using $v$ must
 also use a neighbor in $A$. Hence the remainder has order at most
 $U_7=27$ by [the universal bounds](PROOF.md#application-through-order-52).
-Thus $d_A^H(v)\ge r-28$ and $d_B^H(v)\le36-r\le4$.
+Thus $d_A^H(v)\ge r-28$ and $d_B^H(v)\le36-r$.
+
+At order 31 at most one vertex in $B$ has $H$-degree five in $B$.
+Otherwise two such vertices together see at most six vertices of
+$A$ in $H$. Remove both and these neighbors. The remaining order
+is at least 23, so $U_6=22$ gives a free seven-set. It contains no
+hit and can accept both removed vertices, since a hit must meet $A$.
+This would again exceed eight.
 
 ## Excluding four-cliques from the minimizing graph
 
@@ -95,7 +102,9 @@ $B$. Every lost hit contains an edge $va$ with $a\in A$, now maximal
 because the remaining neighbors of $v$ are independent. This again
 contradicts minimality. So at least $2t$ distinct crossing edges
 belong to triangles, and if $t>0$ so does at least one edge inside
-$A$. Also $2m\le(36-r)t\le4t$.
+$A$. For $r\ge32$ we have
+$2m\le(36-r)t\le4t$. At $r=31$ the one possible exception gives
+$2m\le4t+1$, so by parity $m\le2t$ throughout.
 
 By the [four-clique-free case of the residual price proof](FRONTIER.md#residual-prices-at-the-jump),
 $H$ admits an edge two-coloring without monochromatic triangles.

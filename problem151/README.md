@@ -51,7 +51,7 @@ The formal labels apply to the listed declarations. The complete finite-order th
 
 | Order or scope | Remaining obligation at `fbee513` | Evidence |
 | --- | --- | --- |
-| 53 | **260** marked-four-clique profiles, representing 4,666 labels. The four-clique-free exception remains a separate obligation. | [compatible53.txt](order50/compatible53.txt) |
+| 53 | The archived **260** profiles reduce to **11** by projection and **3** (11 labels) under the proposed link argument. The four-clique-free exception remains a separate obligation. | [Argument](order50/MIXED53.md) · [Projection](order50/mixed53.txt) · [Archive](order50/compatible53.txt) |
 | 54 | The archived filters leave **3** profiles representing 11 labels. The [proof candidate](order50/ORDER54.md) addresses all three independently of the census. | [Joint budget and proof](order50/NEIGHBOR.md) · [pair_budget.py](order50/pair_budget.py) |
 | 61–65 | Four-clique and four-clique-free cases remain in the $H=13$ branch. $K_5$ and larger obstructions are excluded in that branch. | [Five-clique argument](order50/NEIGHBOR.md#five-clique-exclusion-at-6165) |
 | All orders | Unrestricted #151, including the dense-exterior and dominant-core regimes. | [Coupled core formulation](order50/COUPLING.md) |
@@ -78,6 +78,8 @@ python3 problem151/order50/coupling_controls.py 300
 python3 problem151/order50/compatible.py 54 53
 python3 problem151/order50/pair_budget.py
 python3 -BOO problem151/order50/check_order54.py
+python3 -B problem151/order50/mixed53.py 53
+python3 -BOO problem151/order50/check_pairs53.py
 python3 problem151/order50/five_jump.py 10
 ```
 

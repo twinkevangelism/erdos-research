@@ -42,7 +42,7 @@ Status applies to each stated result. A formal reduction can coexist with an ope
 | ⬜ | #151 through order 52. Exact maximum $n-10$ for $41\le n\le46$ and $n-11$ for $50\le n\le52$. | [Proof](problem151/order50/PROOF.md) · [Sources](problem151/order50/SOURCES.md) |
 | ⬜ | Orders 55–60 using the 60-vertex Ramsey witness, and order 66 using the generalized Palomar star-and-square argument. | [Witness and interval](problem151/order50/FRONTIER.md) · [Recurrence](problem151/order50/RECURRENCE.md) |
 | ⬜ | Proposed order-54 proof. A residual edge bound and simultaneous deletion address all three profiles left by the earlier filters. The numeric value of $H(54)$ remains undetermined here. | [Argument and checks](problem151/order50/ORDER54.md) |
-| 🔴 | Order 53 has **260** profiles after the archived filters. Orders 61–65 remain open with $K_5$ and larger obstructions excluded in the $H=13$ branch. | [Current frontier](problem151/README.md#remaining-frontier) |
+| 🔴 | At 53, a [proposed reduction](problem151/order50/MIXED53.md) leaves **3** marked profiles and the four-clique-free case. Orders 61–65 remain open with $K_5$ and larger obstructions excluded in the $H=13$ branch. | [Current frontier](problem151/README.md#remaining-frontier) |
 
 The root audit checks **154 declarations across the repository, including 89 for #151**. The pinned build completes 9,008 jobs. Analytical inputs and finite-order written arguments have the verification boundaries recorded on the [#151 page](problem151/README.md).
 
