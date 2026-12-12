@@ -1,3 +1,4 @@
+import problem151.Neighborhood
 import problem151.AnalyticInputs
 import problem151.Excess
 import problem151.Aggregate
@@ -109,3 +110,7 @@ import problem151.Order50
 #print axioms Erdos151.aggregate_trace_bits
 #print axioms Erdos151.entropy_threshold
 #print axioms Erdos151.beta_of_shearer
+
+#print axioms Erdos151.CoversTriangles.neighborhood_gain
+#print axioms Erdos151.CoversTriangles.high_degree_gain
+#print axioms Erdos151.CoversTriangles.neighborhood_exclusion

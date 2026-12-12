@@ -77,6 +77,12 @@ def run(n, p):
             assert ((s|a) in good) == (free(js,s) and a in ind and not a & blocked)
             counts['splits'] += 1
     assert beta == max(val for s, val in scores.items() if free(js, s))
+    for v in bits(outside):
+        hood = outside & g[v]
+        gain = max(s.bit_count() for s in subs(core) if free(js,s)
+                   and all(not g[x] & hood for x in bits(s)))
+        assert hood.bit_count()+gain <= beta
+        counts['neighborhoods'] += 1
     for b in range(scores[0], n+1):
         demands = []
         for x in sorted(scores, key=int.bit_count):

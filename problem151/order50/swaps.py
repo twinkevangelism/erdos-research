@@ -43,7 +43,7 @@ def spoke_test(ms, sizes, z):
     return True
 
 
-def possible(row, table):
+def possible(row, table, refine=None):
     _, z, ds, traces, *_ = row
     d = tuple(map(int, ds))
     sizes = tuple(8-i for i in d)
@@ -102,15 +102,18 @@ def possible(row, table):
             bound[i] = min(bound[i], max(8-dx-len(adj[i])-sum(pairs)
                                          for dx,pairs in options))
         else:
+            if refine is not None and not refine(d, ms, adj, bound, table):
+                continue
             if window(ms,bound,sizes,z):
                 return True
     return False
 
 
-def reduce_rows(rows):
+def reduce_rows(rows, factory=None):
     while True:
         table = index(rows)
-        new = [r for r in rows if possible(r,table)]
+        refine = factory(rows) if factory else None
+        new = [r for r in rows if possible(r,table,refine)]
         print(len(new), 'orbits', sum(r[4] for r in new), 'labels')
         if new == rows:
             return new
