@@ -1,0 +1,31 @@
+2026-12-12T12:22:45Z
+Before inspecting solver code, data or outputs, by hand from the definition
+D(M,N) = max_A min_{m=M}^N |A cap [1,m]| / m, with A in [1,N] and
+distinct x^3+y^3 over all x<=y from A.
+
+Predictions to test:
+N <= 11, any M: 1. I expect no collisions before 1729.
+12 <= N <= 16: 1-1/max(M,12) for every M. The 1729 pairs (1,12)
+and (9,10) force at least one deletion by m=max(M,12). I expect that
+deleting 9 suffices, as it also removes (9,15)=(2,16) at sum 4104.
+In particular D(12,12) = D(12,16) = 11/12 and D(16,16) = 15/16.
+At N=12 exactly 2^12-2^8=3840 subsets should pass. At N=16 I expect
+2^16-2*2^12+2^9=57856 (the two obstructions share 9).
+N >= 12, M=12: <=11/12. At N>=24 the scaled 1729 obstruction
+(2,24)=(18,20) is disjoint from the first, so at least two
+deletions are needed. No prediction of equality at larger N yet.
+
+Plan: generate all unordered pairs with repetition, inspect equality
+directly, enumerate every subset through N=16, evaluate every admissible
+M with exact fractions, and check lower and upper certificates against
+the definition independently of the search. Use deterministic standard
+library Python, one process, one thread. Target under a minute for the
+small controls. Larger runs depend on the certificate format.
+2026-12-12T12:23:38Z
+Correction before running any enumeration or reading solver results.
+The initial guess neglects prefixes [M,11] for M<12. For N=12..15,
+delete 12 to attain that guess. For N=16 and M<=11, deleting 9 loses
+one point already at m=max(M,9). I revise D(M,16) to 1-1/max(M,9)
+for all M: deleting 9 hits both collisions and a set containing 9
+must delete two other elements, giving <=14/16<8/9 at m=16.
+The predictions for M=12 and the feasible counts are unchanged.

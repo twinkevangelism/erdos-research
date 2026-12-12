@@ -1,0 +1,13 @@
+$ lake build FormalConjecturesForMathlib.Combinatorics.Basic FormalConjecturesForMathlib.Data.Set.Density
+✔ [3007/3013] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (1.7s)
+✔ [3008/3013] Built FormalConjecturesForMathlib.Data.Set.Interval (2.0s)
+✔ [3009/3013] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (2.6s)
+✔ [3010/3013] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (4.5s)
+✔ [3011/3013] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (6.3s)
+✔ [3012/3013] Built FormalConjecturesForMathlib.Combinatorics.Basic (7.9s)
+✔ [3013/3013] Built FormalConjecturesForMathlib.Data.Set.Density (4.8s)
+Build completed successfully (3013 jobs).
+
+real	0m15.137s
+user	0m26.551s
+sys	0m7.239s

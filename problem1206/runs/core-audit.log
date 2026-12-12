@@ -1,0 +1,56 @@
+Pinned Lean, direct build with project options and unchanged dependencies
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sat Dec 12 12:46:02 UTC 2026
+lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o .scratch/oleans/problem1206/PrefixDensity.olean problem1206/PrefixDensity.lean
+
+real	0m55.246s
+user	0m11.126s
+sys	0m6.017s
+exit=0
+lean -j1 .scratch/Audit.lean
+'Erdos1206.prefixRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.candidates_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.le_D_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.le_D_of_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.D_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.finite_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.all_le_D_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.prefixRatio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.eventually_le_prefixRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.le_lowerDensity_of_prefixRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.part_ii_iff_uniform_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.sidon_double_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.ncard_double_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.D_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.part_ii_iff_start_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1206.part_ii_iff_reciprocal_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked Erdos1206.le_lowerDensity_of_prefixRatio [propext, Classical.choice, Quot.sound]
+checked Erdos1206.candidates_nonempty [propext, Classical.choice, Quot.sound]
+checked Erdos1206.ncard_double_insert [propext, Classical.choice, Quot.sound]
+checked Erdos1206.all_le_D_iff [propext, Classical.choice, Quot.sound]
+checked Erdos1206.candidates.eq_1 [propext, Classical.choice, Quot.sound]
+checked Erdos1206.part_ii_iff_uniform_D [propext, Classical.choice, Quot.sound]
+checked Erdos1206.prefixRatio.eq_1 [propext, Classical.choice, Quot.sound]
+checked Erdos1206.D [propext, Classical.choice, Quot.sound]
+checked Erdos1206.prefixRatio_bounds [propext, Classical.choice, Quot.sound]
+checked Erdos1206.le_D_iff [propext, Classical.choice, Quot.sound]
+checked Erdos1206.finite_agreement [propext, Classical.choice, Quot.sound]
+checked Erdos1206.D_shift [propext, Classical.choice, Quot.sound]
+checked Erdos1206.le_D_of_prefixes [propext, Classical.choice, Quot.sound]
+checked Erdos1206.prefixRatio [propext, Classical.choice, Quot.sound]
+checked Erdos1206.eventually_le_prefixRatio [propext, Classical.choice, Quot.sound]
+checked Erdos1206.D.eq_1 [propext, Classical.choice, Quot.sound]
+checked Erdos1206.candidates [propext, Classical.choice, Quot.sound]
+checked Erdos1206.part_ii_iff_start_one [propext, Classical.choice, Quot.sound]
+checked Erdos1206.part_ii_iff_reciprocal_D [propext, Classical.choice, Quot.sound]
+checked Erdos1206.D_antitone [propext, Classical.choice, Quot.sound]
+checked Erdos1206.sidon_double_insert [propext, Classical.choice, Quot.sound]
+checked Erdos1206.D._proof_1 [propext, Classical.choice, Quot.sound]
+checked 22 declarations in problem1206.PrefixDensity
+
+real	0m32.470s
+user	0m2.533s
+sys	0m5.041s
+exit=0

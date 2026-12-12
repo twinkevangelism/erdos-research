@@ -1,0 +1,39 @@
+Exploration only. No optimality claims. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0.
+$ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 .scratch/pilot.py
+import os, time, sys
+sys.path.insert(0,'problem1206')
+import solver
+from scipy.optimize import linprog
+import numpy as np
+for n in [34,39,51,53,55,60,69,84,109,113,209,210,224,228,233,238,240,256,268,273,300]:
+  E=solver.conflicts(n)
+  A=np.zeros((len(E),n))
+  for i,e in enumerate(E): A[i,np.array(e)-1]=-1
+  t=time.monotonic()
+  r=linprog(np.ones(n),A,-np.ones(len(E)),bounds=(0,1))
+  obj=r.fun
+  r=linprog(np.ones(n),A,-np.ones(len(E)),bounds=(0,1),integrality=1,options=dict(time_limit=3))
+  print(n,round(obj,4),r.fun,r.mip_node_count,r.message[:18], round(time.monotonic()-t,4),flush=True)
+
+N, LP, MIP omissions, nodes, truncated solver status, elapsed seconds
+34 3.5 4.0 1 Optimization termi 0.008
+39 4.5 5.0 1 Optimization termi 0.0076
+51 5.5 6.0 1 Optimization termi 0.0053
+53 6.5 7.0 1 Optimization termi 0.0043
+55 7.0 8.0 1 Optimization termi 0.006
+60 8.0 9.0 1 Optimization termi 0.0055
+69 10.0 11.0 1 Optimization termi 0.0055
+84 12.75 13.999999999999964 4 Optimization termi 0.0431
+109 17.4167 19.0 1 Optimization termi 0.0465
+113 18.4 20.0 1 Optimization termi 0.0546
+209 34.3625 37.0 1 Optimization termi 1.1112
+210 34.8925 37.99999999999999 11 Optimization termi 1.5227
+224 37.4712 41.0 33 Optimization termi 1.7579
+228 38.7986 42.00000000000001 25 Optimization termi 2.0958
+233 39.7333 43.0 17 Optimization termi 2.0738
+238 40.7124 44.0 27 Optimization termi 2.5416
+240 41.4507 45.00000000000001 22 Time limit reached 3.0223
+256 43.8536 47.00000000000028 33 Time limit reached 3.017
+268 46.156 51.0 2 Time limit reached 3.0313
+273 47.4506 52.0 1 Time limit reached 3.0485
+300 50.9403 57.00000000000001 0 Time limit reached 3.0505

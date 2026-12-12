@@ -1,3 +1,6 @@
+import problem1206.PrefixDensity
+import problem1206.Gap
+import Lean
 import problem864.Reflection
 import problem272.Graph
 import problem272.Structural
@@ -159,3 +162,44 @@ import problem151.Order50
 #print axioms Erdos864.weighted_translate_bound
 #print axioms Erdos864.weighted_interval_bound
 #print axioms Erdos864.weighted_interval_explicit
+
+#print axioms Erdos1206.prefixRatio
+#print axioms Erdos1206.candidates
+#print axioms Erdos1206.candidates_nonempty
+#print axioms Erdos1206.D
+#print axioms Erdos1206.le_D_iff
+#print axioms Erdos1206.le_D_of_prefixes
+#print axioms Erdos1206.D_antitone
+#print axioms Erdos1206.finite_agreement
+#print axioms Erdos1206.all_le_D_iff
+#print axioms Erdos1206.prefixRatio_bounds
+#print axioms Erdos1206.eventually_le_prefixRatio
+#print axioms Erdos1206.le_lowerDensity_of_prefixRatio
+#print axioms Erdos1206.part_ii_iff_uniform_D
+#print axioms Erdos1206.sidon_double_insert
+#print axioms Erdos1206.ncard_double_insert
+#print axioms Erdos1206.D_shift
+#print axioms Erdos1206.part_ii_iff_start_one
+#print axioms Erdos1206.part_ii_iff_reciprocal_D
+#print axioms Erdos1206.loss
+#print axioms Erdos1206.loss_budget
+#print axioms Erdos1206.collision_loss
+#print axioms Erdos1206.two_prefix_obstruction
+#print axioms Erdos1206.D_12_51_upper
+
+-- Check the whole module tables as well, including generated and nested names.
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  for modName in #[`problem1206.PrefixDensity, `problem1206.Gap] do
+    let some idx := env.getModuleIdx? modName
+      | throwError "missing audit module {modName}"
+    let names := env.header.moduleData[idx.toNat]!.constNames
+    if names.isEmpty then throwError "empty audit module {modName}"
+    for name in names do
+      let deps ← collectAxioms name
+      for dep in deps do
+        unless allowed.contains dep do
+          throwError "unexpected dependency {dep} in {name}"
+-- End #1206 audit
