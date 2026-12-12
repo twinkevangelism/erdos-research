@@ -6,15 +6,18 @@ with empty total intersection the stronger target is $H(n)=1+\binom n2$.
 The work below is for review. It does not claim priority or full Lean
 verification. See [the earlier index](../FRONTIER.md) for context.
 
-**Main outcome.** The count can be combined exactly when the sets
-missing a chosen point are prescribed. We also obtain a
-[bound at all orders from 14 onward](../TRANSVERSALS.md) under
-a structural hypothesis. In particular, if every set that is not an
-AP has size three and all such sets contain one point, then the
-stronger bound $H(n)$ holds for nonstarred families, with no restriction
-on the AP members. The argument works more generally if each non-AP
-can be replaced by a private triple through the same point that still
-meets every avoider.
+**Main results.** The count can be combined exactly when the sets
+missing a chosen point are prescribed. We also obtain these restrictions
+on a nonstarred family exceeding $H(n)$.
+
+* Its [two-point transversals](DISJOINT.md), if any, all share one
+  point. This follows by ruling out disjoint pairs and
+  [triangles](TRIANGLE.md) at every order.
+* For $n\ge14$, at least one [non-AP must have four or more
+  points](../TRIPLES.md). More generally one cannot choose a defective
+  triple in each non-AP so that the triples meet pairwise and meet all
+  AP members. The [common-point case](../TRANSVERSALS.md) is a step
+  in this argument.
 
 ## The simplest useful example
 
