@@ -40,3 +40,27 @@ nodes with at most 4,244 candidates per root. The initial sweep took
 about 279 seconds on one thread with MinGW GCC 16.2.0 on Windows
 x86-64. The stage has no timeout or node cutoff. This is a finite
 C++ calculation with no Lean verification or claim of priority.
+
+## Two ten-term interval cases
+
+A ten-term AP on 16 points is an interval since any larger step
+would have span at least 18. Its zero-based start is 0 through 6,
+so reflection leaves four starts, 0 through 3. Test the interval
+as a sole prescribed member, retaining 125 members as above. The
+stage-10 filter of [LARGE16.md](LARGE16.md) still allows eleven-point
+non-APs, a harmless enlargement of the candidate list. No condition
+on the ordering of ten-point members is needed.
+
+After compiling as above, run `./large16check --ten`. Each printed
+line certifies one completed start, in increasing order. The first
+two results, with counts cumulative from the beginning of this mode,
+are
+
+~~~text
+Ten-term AP 0, cumulative nodes 1549856, largest list 6783
+Ten-term AP 1, cumulative nodes 5701901, largest list 6783
+~~~
+
+Thus starts 0, 1, 5 and 6 are excluded. No conclusion for starts
+2, 3 or 4 is used or claimed here. This partial check is independent
+of the unrestricted profile bound.

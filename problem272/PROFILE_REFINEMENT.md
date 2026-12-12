@@ -6,7 +6,7 @@ nonempty arithmetic progressions (APs), including one or two terms,
 the maximum satisfies
 
 $$
-124\le t(16)\le 127 .
+124\le t(16)\le 126 .
 $$
 
 This does not decide whether 125 is attainable. We make no priority
@@ -70,7 +70,7 @@ number of jobs. A capacity failure or unresolved branch is an error.
 
 ## Further reduction for targets 125 to 127
 
-These optional runs additionally require [the kernel check](KERNEL16.md),
+These runs additionally require [the kernel check](KERNEL16.md),
 including its eight configuration searches. It shows that the rank test
 can drop the long-AP allowance even if some such members occur.
 Consequently the program skips profiles with $|P|<m-121$.
@@ -93,8 +93,9 @@ The order of testing was 132, then 130 and lower targets as feasible.
 The initial 130 test on the six canonical profiles consisting of nine
 or ten interval windows was only a pilot. The table gives full runs
 of the published code, with no search time limit or node cutoff.
-There is no random seed. The exploratory budget was ten minutes per
-target. Timings are wall seconds on Windows x86-64, MinGW GCC 16.2.0.
+There is no random seed. The final 127 run exceeded the initial
+ten-minute estimate. Timings are wall seconds on Windows x86-64,
+MinGW GCC 16.2.0.
 
 | Target excluded | Rank exclusions | Graph searches | Nodes | Largest candidate list | Threads | Seconds |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -102,6 +103,7 @@ target. Timings are wall seconds on Windows x86-64, MinGW GCC 16.2.0.
 | 130 | 4,997 | 3,259 | 10,130,213 | 8,027 | 12 | 71 |
 | 129 | 3,947 | 4,309 | 24,405,341 | 8,027 | 12 | 178 |
 | 128 | 2,733 | 5,523 | 63,690,896 | 10,040 | 12 | 378 |
+| 127 | 1,751 | 6,505 | 121,167,821 | 6,467 | 20 | 698 |
 
 Each row totals 8,256 reflection classes. The 132 run reproduced the
 single-threaded result in PROFILES.md. The separate Python audit tests
@@ -112,16 +114,20 @@ through 14 at 130 were 3, 133, 338, 1,034, 1,001, 511, 182, 49, 7 and 1.
 
 Reproduce the prerequisite checks in [LARGE16.md](LARGE16.md),
 [ELEVEN.md](ELEVEN.md) and [LEAVES.md](overlap/LEAVES.md), including
-their dependencies. In this directory run
+their dependencies. For 127 also reproduce [KERNEL16.md](KERNEL16.md).
+With large16check compiled as in ELEVEN.md, run in this directory
 
 ~~~sh
 python3 -OB audit_profiles.py
 python3 -OB profile_rank.py
+python3 -OB kernel16.py
+./large16check --kernel
 g++ -std=c++20 -O3 -march=native -pthread -Wall -Wextra -pedantic profiles16.cpp -o profiles16
 ./profiles16 132 6
 ./profiles16 130 12
 ./profiles16 129 12
 ./profiles16 128 12
+./profiles16 127 20
 ~~~
 
 The last argument is the number of threads. Reducing it changes the

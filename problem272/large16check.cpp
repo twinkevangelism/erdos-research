@@ -201,7 +201,20 @@ int main(int argc, char **argv) {
         }
         return 0;
     }
-    if (argc != 1) throw invalid_argument("usage: large16check [--eleven | --kernel]");
+    if (argc == 2 && string_view(argv[1]) == "--ten") {
+        Search search;
+        for (int i=0;i<4;++i) {
+            int a=1023<<i;
+            if (search.check(a,0,10)) {
+                cerr<<"Unresolved root "<<a<<'\n';
+                return 1;
+            }
+            cout<<"Ten-term AP "<<i<<", cumulative nodes "<<search.calls
+                <<", largest list "<<search.max_candidates<<endl;
+        }
+        return 0;
+    }
+    if (argc != 1) throw invalid_argument("usage: large16check [--eleven | --kernel | --ten]");
     for (int k = 16; k >= 10; --k) {
         Search search;
         int roots = 0;

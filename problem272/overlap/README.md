@@ -7,7 +7,7 @@ The work below is for review. It does not claim priority or full Lean
 verification. See [the earlier index](../FRONTIER.md) for context.
 
 **At order 16** the [unrestricted profile calculation](../PROFILE_REFINEMENT.md)
-gives $124\le t(16)\le 127$. It combines the [rank test](../PROFILES.md),
+gives $124\le t(16)\le 126$. It combines the [rank test](../PROFILES.md),
 the restriction on pair members and the maximum set size.
 
 **Main results.** The count can be combined exactly when the sets
