@@ -1,5 +1,5 @@
 from collections import Counter
-from math import isqrt
+from math import isqrt, prod
 from pathlib import Path
 from subprocess import check_output
 import sys
@@ -7,6 +7,11 @@ import sys
 DIRECTORY = Path(__file__).resolve().parent
 GENERATOR = DIRECTORY / "erdos137_triples"
 WHEEL_PRIMES = (3, 5, 7, 11, 13, 17, 19, 23, 29)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
 
 
 def primes_through(n):
@@ -18,6 +23,7 @@ def primes_through(n):
 
 
 def check_small(bound):
+    require(bound >= 27, "the trial-division controls require endpoint at least 27")
     primes = primes_through(isqrt(bound))
 
     def factor(x):
@@ -46,7 +52,7 @@ def check_small(bound):
             row = "hit" if hit else "fails_at_2"
             for rows in expected.values():
                 rows.add(f"{row} {c - 1} {c} {c + 1}")
-        assert (product[2] >= 2) == (c % 4 != 2)
+        require((product[2] >= 2) == (c % 4 != 2), f"2-adic mismatch at center {c}")
         for role, f in enumerate(parts):
             if all(e != 1 for p, e in f.items() if p != 2):
                 row = f"role {role} {c}"
@@ -57,25 +63,30 @@ def check_small(bound):
         for step in (17, 401):
             lines = check_output([GENERATOR, str(bound), str(step), "1", mode],
                                  text=True).splitlines()
+            require(lines and lines[-1].startswith(f"endpoint={bound} "),
+                    f"{mode} step={step}: missing generator summary for endpoint {bound}")
             actual = set(lines[:-1])
-            assert len(actual) == len(lines) - 1
-            assert actual == rows, (mode, step, sorted(actual ^ rows)[:12])
+            require(len(actual) == len(lines) - 1, f"{mode} step={step}: duplicate rows")
+            if actual != rows:
+                raise ValueError(f"{mode} step={step}: differing rows {sorted(actual ^ rows)[:12]}")
             print(mode, "step=" + str(step), lines[-1])
     # Identical odd prime data with opposite verdicts at 2.
-    assert products[2] == {2: 1, 3: 1}  # 1, 2, 3
-    assert products[3] == {2: 3, 3: 1}  # 2, 3, 4
+    require(products[2] == {2: 1, 3: 1}, "failed (1,2,3) control")
+    require(products[3] == {2: 3, 3: 1}, "failed (2,3,4) control")
     # The odd endpoints of (25,26,27) are powerful but the 2-test fails.
-    assert factors[25] == {5: 2} and factors[27] == {3: 3}
-    assert products[26][2] == 1 and products[26][13] == 1
+    require(factors[25] == {5: 2} and factors[27] == {3: 3}
+            and products[26][2] == 1 and products[26][13] == 1, "failed (25,26,27) control")
     # The 2 that occurs once in 10 is rescued by 8 in (8,9,10).
-    assert factors[10][2] == 1 and products[9][2] == 4
-    assert products[9][5] == 1
+    require(factors[10][2] == 1 and products[9][2] == 4 and products[9][5] == 1,
+            "failed (8,9,10) control")
     # Odd-even-odd with a multiple of four in the middle.
-    assert products[8][2] == 3
+    require(products[8][2] == 3, "failed (7,8,9) control")
     print(f"Verified every position and both final verdicts for all {bound-2} triples.")
 
 
 def check_generation_count(bound, step, reported=None):
+    require(3 <= bound < 1 << 64, "endpoint must be in [3, 2^64-1]")
+    require(1 <= step < 1 << 32, "root step must be in [1, 2^32-1]")
     # Compute the cube-root bound via binary search with exact Python integers.
     lo, hi = 0, 1 << 22
     while hi - lo > 1:
@@ -98,21 +109,26 @@ def check_generation_count(bound, step, reported=None):
             while scaled:
                 unique += (isqrt(scaled) + 1) // 2
                 scaled >>= 1
-    boundaries = [x * x for x in range(step, isqrt(bound - 2) + 1, step)]
+    # A boundary needs centers on both sides: 2 <= r² < bound - 1.
+    # With step 1 the initial block ending at 1 is empty and skipped.
+    roots = range(max(2, step), isqrt(bound - 2) + 1, step)
     # Neighbouring segments both generate x = r² and x = r²+1.
     # The square always passes. Check the other value with GNU factor.
-    rows = ""
-    if boundaries:
-        rows = check_output(["factor", *(str(x + 1) for x in boundaries)], text=True)
-    assert len(rows.splitlines()) == len(boundaries)
     duplicate_neighbours = 0
-    for row in rows.splitlines():
-        factors = Counter(map(int, row.split(":")[1].split()))
-        duplicate_neighbours += all(e != 1 for p, e in factors.items() if p != 2)
-    with_overlap = unique + len(boundaries) + duplicate_neighbours
+    for start in range(0, len(roots), 1024):
+        neighbours = [r * r + 1 for r in roots[start:start + 1024]]
+        rows = check_output(["factor", *map(str, neighbours)], text=True).splitlines()
+        require(len(rows) == len(neighbours), "unexpected number of factor output rows")
+        for value, row in zip(neighbours, rows):
+            number, terms = row.split(":")
+            factors = list(map(int, terms.split()))
+            require(int(number) == value and prod(factors) == value and all(p > 1 for p in factors),
+                    f"invalid factor output for {value}")
+            duplicate_neighbours += all(e != 1 for p, e in Counter(factors).items() if p != 2)
+    with_overlap = unique + len(roots) + duplicate_neighbours
     if reported is not None:
-        assert with_overlap == reported, (with_overlap, reported)
-    print(f"unique_values={unique} duplicate_squares={len(boundaries)} "
+        require(with_overlap == reported, f"computed {with_overlap} generations, reported {reported}")
+    print(f"unique_values={unique} duplicate_squares={len(roots)} "
           f"duplicate_neighbours={duplicate_neighbours} generated_with_overlap={with_overlap}")
 
 
