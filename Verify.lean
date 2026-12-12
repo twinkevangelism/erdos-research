@@ -1,3 +1,5 @@
+import problem151.Excess
+import problem151.Aggregate
 import «137»
 import problem963.Parity
 import problem151.FourExtensions
@@ -69,3 +71,14 @@ import problem151.Order50
 #print axioms Erdos151.free_lift_deleteEdge_iff
 #print axioms Erdos151.free_lift_deleteEdge_of_link_twins
 #print axioms Erdos151.free_lift_deleteEdge_of_closed_face
+
+#print axioms Erdos151.residual_density_bound
+#print axioms Erdos151.aggregate_attachment_density
+#print axioms Erdos151.crossing_repeat_budget
+
+#print axioms Erdos151.exists_deletionMinimal
+#print axioms Erdos151.DeletionMinimal.link_signatures_injective
+#print axioms Erdos151.DeletionMinimal.two_faces_of_uncovered_pair
+#print axioms Erdos151.trace_excess_upper
+#print axioms Erdos151.trace_excess_obstruction
+#print axioms Erdos151.DeletionMinimal.excess_of_seed

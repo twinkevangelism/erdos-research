@@ -32,6 +32,12 @@ Keep the exterior fixed. For any $A\subseteq Q$ let $M_A$ be the same sum with t
 
 If a trace contains a triple, retain this triple and remove all other anchors. At the triple the chosen trace contributes two. The three pair signatures are pairwise distinct, as any two pairs meet. Traces containing the whole triple contribute identically to the three signatures. At least two further traces must meet the triple in exactly two points to distinguish all three pairs. This gives $M\ge 2(q-3)+4$. If all traces have size at most two, consequence 1 requires every pair to be covered, giving $M\ge\binom q2\ge2q-2$.
 
+**Stronger form for large cliques.** At a restriction of size $r$, the $r-1$ distinct signatures are subsets of the exterior vertices seeing the removed anchor and at least one remaining anchor. Their number therefore forces a loss of at least $\lceil\log_2(r-1)\rceil$. In the triple case this gives
+$$
+ M\ge 4+\sum_{r=4}^q\lceil\log_2(r-1)\rceil .
+$$
+The pair-only case gives the same inequality since $\binom42=6$ and each increment $r-1$ suffices. Thus one can reduce the right side of (1) below by $\sum_{r=4}^q(\lceil\log_2(r-1)\rceil-2)$. The improvement starts at six anchors.
+
 The constant is attained at $q=4$ in the line graph of $K_5$. A star gives a four-clique with the six pair traces. Each adjacency of the line graph lies in a maximal triangle arising from a triangle of $K_5$, and both opposite edges extend in stars. The one-edge criterion fails everywhere.
 
 ## Full supports and a general reduction
