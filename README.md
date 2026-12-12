@@ -23,7 +23,7 @@ Status applies to each stated result. A formal reduction can coexist with an ope
 
 | Problem | ✅ Formal theorem | 🟡 Computational / Partial | Frontier |
 | --- | --- | --- | --- |
-| [#137 · Powerful products](problem137/README.md) | Criterion for products of exactly three consecutive positive integers. | Exhaustive exclusion for triples with largest member at most $2^{64}-1$, with independent checks. | 🔴 General lengths and values outside the search. |
+| [#137 · Powerful products](problem137/README.md) | Criterion for products of exactly three consecutive positive integers. | Exclusions for triples and [four consecutive terms](problem137/FOUR.md) with largest member at most $2^{64}-1$. | 🔴 General lengths and values outside the search. |
 | [#151 · Clique transversals](problem151/README.md) | Global coupling, triangle-free exterior and mixed-clique exclusions, neighborhood extension and structural reductions. | Certified entropy coefficient, Ramsey witnesses and deterministic profile exclusions. ⬜ Written proofs cover $n\le52$, $55\le n\le60$ and $n=66$. | 🔴 Orders 53–54, 61–65 and the unrestricted conjecture. |
 | [#272 · Arithmetic intersections](problem272/README.md) | Clique equivalence and structural lemmas. | Without a common point, exact maxima 79 at 13 and 92 at 14. At 15, the maximum is 106 when a member has size at least ten. | 🔴 [Remaining 15-point cases](problem272/FRONTIER.md) and the general formula. |
 | [#864 · Weighted differences](problem864/README.md) | Weighted interval bound and explicit estimate. | The stability argument extends the core fraction threshold to 0.59977… under [extra hypotheses](problem864/DIFFERENCES.md). | 🔴 The conjectured leading constant in general. |
