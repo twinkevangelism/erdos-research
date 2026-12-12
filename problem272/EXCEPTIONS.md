@@ -11,6 +11,10 @@ In particular the proposed bound $H+f$ holds as soon as all but at
 most $f$ of the non-APs contain a common point. The exceptions can
 have any sizes, positions or intersection pattern allowed by the
 original problem. This extends the [zero-exception case](MIXED50.md).
+For $n\ge300$, the [quadratic exception bound](QUADRATIC.md) allows
+up to $\lfloor n^2/250\rfloor$ exceptions and gives the stronger
+conclusion $H$. Its [large-order application](EVENTUAL.md) removes
+the exception hypothesis for $n\ge500000$.
 
 ## Proof
 
