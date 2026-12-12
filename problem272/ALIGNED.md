@@ -150,14 +150,15 @@ $C(m)\ge27m^2/100-m(1+\log m)/2>m^2/4+m+1$.
 The last inequality holds at 500 and its margin increases thereafter.
 The verifier checks (2) at every smaller integer including zero.
 
-**Case $t<R$.** Take the three blocks above. No pair entirely in
-them contributes to $Q$, so $K-Q\ge C(m)$. Put $v=t-L+1$,
-$r=b-R$ and $l=a+L-1$. Then $m=l+v+r$. The two rectangle counts
-in (1) sum to at most
+**Case $t<R$.** Take the three blocks above and put $v=t-L+1$
+and $r=b-R$, so $m=a+t+r$. A pair $x<y$ in their union counted by
+$Q$ must have $L\le x\le t$ and $R<y\le b$, since $y>t$ and one
+point belongs to $[L,R]$. Hence $K-Q\ge C(m)-vr$. The two rectangle
+counts in (1) together with this overlap allowance $vr$ sum to at most
 $$
- (L-1)r+av+m+1-a\le \lfloor m^2/4\rfloor+m+1-a
+ (L-1)r+av+vr+m+1-a\le \lfloor m^2/4\rfloor+m+1-a
 $$
-since $(L-1)r+av\le l(r+v)$. Thus $D\le g(m)-a\le b+1$ using
+since $(L-1)r+av+vr=tr+av\le t(r+a)$. Thus $D\le g(m)-a\le b+1$ using
 $t<R$. If $p>1$ then $t\ge1$. In addition to the three-block
 pairs, every pair $\{1,y\}$ with $t<y\le R$ and $p\nmid y$
 counts towards $K-Q$. There are at least $\lfloor(R-t)/2\rfloor$

@@ -49,7 +49,9 @@ void sieve() {
             int r=m-a-t, K=choose2(m);
             for (int p:primes) K-=choose2(a/p+t/p+(r+p-1)/p);
             for (int L=1;L<=t+1;++L) {
-                int D=cells(a,r,L,0,t)+a*min(L-1,r)+ex[L]-K;
+                // Q may also count pairs in [L,t] times [R+1,b].
+                int overlap=(t-L+1)*r;
+                int D=cells(a,r,L,0,t)+overlap+a*min(L-1,r)+ex[L]-K;
                 best=max(best,D);
             }
         }

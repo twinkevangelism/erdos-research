@@ -182,17 +182,22 @@ $p^2<L$. Thus $e(L)\le2\sqrt L$.
 
 **When $t<R$**, take the three blocks
 $[-a,-1],[1,t],[R+1,b]$ of total size $m=a+t+r$.
-No pair inside them contributes to $Q$. The number of primitive pairs
-in them is at least
+The number of primitive pairs in their union is at least
 $$
 K_0=\binom m2-\sum_{p\ \mathrm{prime},\,p\le m}
 \binom{\lfloor a/p\rfloor+\lfloor t/p\rfloor+\lceil r/p\rceil}2.
 $$
 Indeed any prime dividing two points is at most $m$, by their
 magnitudes in the first two blocks or their difference in the last.
-Using $\min(S,T')\le a\min(\ell,r)$, the quadratic terms of
-$C+\min(S,T')$ are at most
-$\ell r+a(t-\ell)+a\min(\ell,r)\le t(r+a)\le m^2/4$.
+A pair $x<y$ in this union counted by $Q$ must have $L\le x\le t$
+and $R<y\le b$, since $y>t$ and one point belongs to $[L,R]$.
+Thus $K-Q\ge K_0-(t-\ell)r$. Including this overlap allowance
+and using $\min(S,T')\le a\min(\ell,r)$, the quadratic terms of
+$C+(t-\ell)r+\min(S,T')$ are at most
+$$
+\ell r+(t-\ell)r+a(t-\ell)+a\min(\ell,r)
+\le t(r+a)\le m^2/4.
+$$
 The remaining terms are at most $m+1$. Replacing the sum of floors
 and ceiling in $K_0$ by $\lceil m/p\rceil$ gives the weaker lower
 bound $0.27m^2-m(1+\log m)/2$, by expanding the binomial and using
@@ -200,7 +205,7 @@ $\sum_{p\le m}1/p\le\log m$. For $m\ge500$ this exceeds
 $m^2/4+m+1+2\sqrt{m+1}$, by dividing by $m^2$ and checking 500.
 For $m<500$ the routine **sieve** uses the ceiling bound and the
 largest $e(L)$ with $L\le m+1$. Positive excess requires $m\le61$.
-There it checks $C+a\min(\ell,r)+e(L)-K_0\le15$ over all splits.
+There it checks $C+(t-\ell)r+a\min(\ell,r)+e(L)-K_0\le15$ over all splits.
 
 **When $t\ge R$**, put $z=R-L+1$ and $w=b-t$, so $0\le w\le r$.
 Now $Q\le zw$ and $\min(S,T')\le a\min(\ell,w)$. The quadratic
