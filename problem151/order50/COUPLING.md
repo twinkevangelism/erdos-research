@@ -2,6 +2,8 @@
 
 Private mathematical draft for #7, starting at 67923ea. No formalization or priority claim. Use ambient maximal cliques of size at least two throughout. A free set contains none of them. The maximum free size is β. See [the original question](https://www.erdosproblems.com/151) and [conventions](PROOF.md).
 
+See [the verification report](HARDENING.md) for the exact mixed-clique hypotheses, Lean theorem names, strengthened regression tests and independence consequences.
+
 ## One optimization on all supports
 
 Fix a maximal clique Q, |Q| = q ≥ 3. Write Z for vertices with empty trace on Q and Y for the union of all exterior supports, counting each vertex once. Write T(y) for its trace. Use arbitrary subsets W of Y, including adjacent vertices. Call W admissible when it contains no whole forbidden clique. Define two families of nonempty sets.

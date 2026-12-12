@@ -2,6 +2,10 @@
 
 Private [issue 7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR 8](https://github.com/twinkevangelism/erdos-research/pull/8). The branch is stacked on a01ffd4 to isolate the review diff from PR 6. No newer independent result was posted on the parent issue during this pass. Human review is pending.
 
+## Unrestricted reduction and verification
+
+The [verification report](HARDENING.md) covers the [common hitting costs and triangle core](COUPLING.md), the [entropy estimate](RIGIDITY.md) and the new Lean proofs. The earlier 66-declaration audit below is the baseline for this extension.
+
 ## Reading order
 
 1. [Main proof](PROOF.md). A deletion-minimal graph forces distinct exterior signatures at every anchor. The resulting lower bound on repeated incidences contradicts the full-support bound for every higher clique in a minimal counterexample through order 52. The maximum at 50 is 39. The two uncertain jumps are handled without determining the Ramsey numbers.

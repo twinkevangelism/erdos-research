@@ -52,11 +52,30 @@ def run(n, p):
     for c in cs:
         if c.bit_count() > 2:
             core |= c
+    # Independently reconstruct the core without using maximality.
+    tri = 0
+    for a,b,c in combinations(bits(u), 3):
+        if g[a]&b and g[a]&c and g[b]&c:
+            tri |= a|b|c
+    assert tri == core
     outside = u ^ core
+    for v in bits(outside):
+        for x in bits(g[v]):
+            assert not (g[v] & g[x]) and (v|x) in cs
+            counts['exterior incidences'] += 1
     js = list(forbidden(g, core))
+    assert set(js) == {c for c in cs if not c & outside}
     ind = [a for a in subs(outside) if all(not (g[x] & a) for x in bits(a))]
     scores = {s: s.bit_count()+max(a.bit_count() for a in ind
                if all(not (g[x] & a) for x in bits(s))) for s in subs(core)}
+    # Check all split choices, including nonoptimal and nonfree subsets.
+    for s in subs(core):
+        blocked = 0
+        for x in bits(s):
+            blocked |= g[x]
+        for a in subs(outside):
+            assert ((s|a) in good) == (free(js,s) and a in ind and not a & blocked)
+            counts['splits'] += 1
     assert beta == max(val for s, val in scores.items() if free(js, s))
     for b in range(scores[0], n+1):
         demands = []
@@ -104,6 +123,14 @@ def run(n, p):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Assertions required')
+    # K3 with a noncanonical split. Both sides are triangle-free, but
+    # each split predicts only one free vertex instead of two.
+    tri = {x: 7^x for x in (1,2,4)}
+    assert max(s.bit_count() for s in subs(7) if free(list(forbidden(tri,7)),s)) == 2
+    for j in (1,3):
+        js = list(forbidden(tri,j))
+        assert max((s|a).bit_count() for s in subs(j) if free(js,s)
+                   for a in subs(7^j) if a.bit_count() <= 1 and not (s and a)) == 1
     for _ in range(int(argv[1])):
         run(rng.randrange(4, 11), rng.uniform(.1, .9))
     print(counts)

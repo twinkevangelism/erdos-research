@@ -20,7 +20,7 @@ To convert to a price per unit of M, split at t = √q. For t ≥ √q the ratio
 
     M ≥ (2/A − o(1)) q log₂ q.
 
-The maximizing u solves (1+u) ln(1−u) = u ln u. The derivative of the difference of the two sides is ln((1−u)/u)−2/(1−u), strictly decreasing, so there is just one interior root. Numerically u ≈ 0.24149 and 2/A ≈ 1.23238. The strict improvement needs no numerical optimization since A ≤ 2/(√e ln 2) < 2 by maximizing √u log₂(e/u).
+The maximizing u solves (1+u) ln(1−u) = u ln u. The derivative of the difference of the two sides is ln((1−u)/u)−2/(1−u), strictly decreasing, so there is just one interior root. Numerically u ≈ 0.24149 and 2/A ≈ 1.2323776089382164. The [verification report](HARDENING.md) gives a rational enclosure and a uniform error bound. The strict improvement needs no numerical optimization since A ≤ 2/(√e ln 2) < 2 by maximizing √u log₂(e/u).
 
 The available budget is M ≤ ∑ s_i ≤ q(b−q+1). Thus b ≥ q−1+(2/A−o(1)) log₂ q. A slightly better statement follows by counting nonempty slots as well. This only excludes cliques close to b. For q proportional to b strictly below b the upper bound is quadratic, and for fixed q the entropy requirement is constant. Neither compares directly with an order tending to infinity.
 

@@ -1,3 +1,4 @@
+import problem151.AnalyticInputs
 import problem151.Excess
 import problem151.Aggregate
 import «137»
@@ -82,3 +83,29 @@ import problem151.Order50
 #print axioms Erdos151.trace_excess_upper
 #print axioms Erdos151.trace_excess_obstruction
 #print axioms Erdos151.DeletionMinimal.excess_of_seed
+
+#print axioms Erdos151.subsetMax_le
+#print axioms Erdos151.le_subsetMax
+#print axioms Erdos151.IsFree.card_le_beta
+#print axioms Erdos151.beta_eq_compl_transversal
+#print axioms Erdos151.hitCost_attained
+#print axioms Erdos151.Hits.free_remainder
+#print axioms Erdos151.free_combination
+#print axioms Erdos151.coupledScore_le
+#print axioms Erdos151.global_coupling
+#print axioms Erdos151.zeroFibre_coupling
+
+#print axioms Erdos151.CoversTriangles.mem
+#print axioms Erdos151.CoversTriangles.lone
+#print axioms Erdos151.CoversTriangles.bigIn_iff
+#print axioms Erdos151.CoversTriangles.split
+#print axioms Erdos151.CoversTriangles.score_le
+#print axioms Erdos151.triangle_free_exterior
+#print axioms Erdos151.CoversTriangles.alpha_le_beta
+#print axioms Erdos151.canonical_exterior
+#print axioms Erdos151.CoversTriangles.attachment_independent
+#print axioms Erdos151.CoversTriangles.no_shared_exterior
+
+#print axioms Erdos151.aggregate_trace_bits
+#print axioms Erdos151.entropy_threshold
+#print axioms Erdos151.beta_of_shearer
