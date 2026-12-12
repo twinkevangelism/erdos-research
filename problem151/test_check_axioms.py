@@ -64,6 +64,19 @@ class AxiomAudit(unittest.TestCase):
         self.check_log("root", log.replace(report(SPLIT), report(SPLIT, "sorryAx")), SPLIT)
         self.check_log("root", log + "malformed\n", "malformed report")
 
+    def test_cross_problem_inventory(self):
+        # Simulate an integration that kept only the old campaign reports.
+        names = commands(VERIFY)
+        old = [n for n in names if n.startswith(("Erdos137.", "Erdos151.", "Erdos963."))]
+        self.assertEqual(len(old), 92)
+        self.check_log("root", "".join(map(report, old)), "missing reports (62)")
+        for namespace in ("Erdos272.", "Erdos864.", "Erdos1206."):
+            target = next(n for n in names if n.startswith(namespace))
+            with self.subTest(target=target):
+                log = "".join(report(n, "sorryAx") if n == target else report(n)
+                              for n in names)
+                self.check_log("root", log, "forbidden axioms")
+
     def test_external(self):
         names = commands(ADAPTER, "Erdos151Order41Audit.")
         log = "".join(map(report, names))

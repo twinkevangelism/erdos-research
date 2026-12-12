@@ -1,6 +1,7 @@
 """Audit a dedicated Lean 4.33.1 stdout log against an independent inventory."""
 
 import argparse
+from collections import Counter
 import re
 from pathlib import Path
 
@@ -25,12 +26,15 @@ REPORT = re.compile(
 def inventory(scope):
     if scope in EXTERNAL:
         return EXTERNAL[scope]
-    # The 89 public #151 theorems plus the three audited archive results.
+    # The independent manifest covers every problem imported by Verify.lean.
     # Do not let removal of a #print command silently shrink the audit.
     path = Path(__file__).with_name("root_axioms.txt")
     names = path.read_text(encoding="utf-8").splitlines()
-    if len(names) != 92 or len(set(names)) != 92:
-        raise ValueError("expected 92 unique root declarations")
+    counts = Counter(name.partition(".")[0] for name in names)
+    expected = {"Erdos137": 1, "Erdos151": 89, "Erdos272": 19,
+                "Erdos864": 20, "Erdos963": 2, "Erdos1206": 23}
+    if counts != expected or len(set(names)) != len(names):
+        raise ValueError(f"invalid root inventory: {counts}, expected unique entries {expected}")
     return set(names)
 
 
@@ -76,7 +80,7 @@ def main():
         parser.exit(1, f"{args.scope} axiom audit failed: {error}\n")
     if args.scope == "root":
         count = sum(name.startswith("Erdos151.") for name in expected)
-        print(f"Audited axioms of {count} Lean reduction declarations ({len(expected)} total)")
+        print(f"Audited {len(expected)} root declarations, including {count} for #151")
     else:
         print(f"Palomar {args.scope} axiom reports checked: {len(expected)}")
 
