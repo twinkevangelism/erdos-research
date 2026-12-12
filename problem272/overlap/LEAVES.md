@@ -89,9 +89,15 @@ belongs to $F$, at least $n-1$ members omit each point.
 For two distinct pairs $P,Q$, let $r$ count members missing at least
 one of them, with a member missing both counted once.
 
-* If the pairs are disjoint, $r\ge f+2$ at **every order**. Retain the
-  members meeting both and adjoin $P$, which cannot be one of them.
-  Apply the disjoint theorem, which allows a common point.
+* If the pairs are disjoint, $r\ge f+1$ at every order, by applying
+  the disjoint theorem to the retained family of members meeting both.
+  This allows a common point. For $14\le n\le17$ we have $r\ge f+2$.
+  Indeed the original family has at most one pair member by the theorem
+  above, so the retained family does too. In the disjoint-pair count
+  for these orders replace $P_{\rm AP}-2$ by $P_{\rm AP}-3$, where
+  $P_{\rm AP}$ counts candidate APs. This saves one more unit since
+  the matching and residue corrections use only lengths at least three.
+  Thus the retained family has size at most $H(n)-1$.
 * If they share a point and $14\le n\le17$, put $t=|\{P,Q\}\cap F|$.
   Then $r\ge f+3-t$. If the retained family is nonstarred, add the
   $2-t$ missing pairs and apply the theorem. If it has a common point

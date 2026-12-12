@@ -6,6 +6,10 @@ with empty total intersection the stronger target is $H(n)=1+\binom n2$.
 The work below is for review. It does not claim priority or full Lean
 verification. See [the earlier index](../FRONTIER.md) for context.
 
+**At order 16** the [unrestricted profile calculation](../PROFILE_REFINEMENT.md)
+gives $124\le t(16)\le 128$. It combines the [rank test](../PROFILES.md),
+the restriction on pair members and the maximum set size.
+
 **Main results.** The count can be combined exactly when the sets
 missing a chosen point are prescribed. We also obtain these restrictions
 on a nonstarred family exceeding $H(n)$.
