@@ -23,11 +23,21 @@ finite factor $\sup_{e\ge0}(e+1)p^{-e/4}$ and multiply over primes.
 First take the subfamily of members of size at least $R$ containing
 no AP of length at least $9/10$ their own size. If nonempty choose
 its smallest member $A$, of size $r\ge R$.
-For each fixed pair of points use the shared parts and divisor
-refinement of [the pair-degree argument](codegree-quadratic.md)
-within this subfamily. There are at most $D(n)^2$ members through
-the pair whose shared part is not an AP. Each other member through
-the pair has at least $r/10$ private points. Hence at most
+For each fixed pair of points use the shared parts and labels of
+[the pair-degree argument](pair-degree.md) within this subfamily.
+The label proof applies directly to any non-AP shared part, even
+when the original member has further private points. Indeed a shared
+point forces its grid into the shared part, and any grid forced by
+an intersection of two members belongs to both their shared parts.
+The reduced denominators divide the distance of the fixed pair.
+A central label $b$ determines the unordered pair $b/p,b/q$ for
+its two least distinct prime factors $p,q$. They are incomparable
+under divisibility, and their lcm recovers $b$. An extension label
+determines the comparable pair $d,d/p$ and a sign. Hence each
+unordered pair of distinct divisors supplies at most two labels.
+This proves there are at most $D(n)^2$ members through the pair
+whose shared part is not an AP. Each other member through the
+pair has at least $r/10$ private points. Hence at most
 $10n/r+D(n)^2$ members contain any given pair.
 
 Through any fixed point there are at most
@@ -114,7 +124,7 @@ If the subfamily of non-AP members of size less than $R$ is nonempty
 and has no common point, choose one such $A$ and for each $x\in A$
 another such $B_x$ avoiding $x$. Every member meets $A$ at some
 $x$ and $B_x$ at some other point. By the unrestricted non-AP
-pair-degree bound, there are at most $R^2(n+D(n)^2)$ non-AP members
+pair-degree bound, there are at most $R^2(n-2)$ non-AP members
 in the entire family.
 
 If instead the small non-AP members all contain $c$, let $B$ be
@@ -122,12 +132,8 @@ an avoider of $c$ of size $t$. Then the number of **all** non-AP
 members through $c$ is bounded by
 
 $$
-\binom{n-1}{2}-\binom{n-1-t}{2}+tD(n)^2.
+\binom{n-1}{2}-\binom{n-1-t}{2}.
 $$
 
-Indeed apply the label argument to the pair $\{c,y\}$ for each
-$y\in B$, within the entire family. Discard at most $tD(n)^2$
-members exceptional for some such pair. Each remaining non-AP
-through $c$ has a point $y\in B$ and a point $z$ private among
-members through $\{c,y\}$. Charge $\{y,z\}$. The pair meets $B$
-and its triple with $c$ occurs only once, proving the bound.
+This is the weighted corollary of [the pair-degree theorem](pair-degree.md),
+since every rooted member must meet $B$.

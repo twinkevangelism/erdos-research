@@ -23,6 +23,7 @@ A result for a restricted family does not give the general upper bound.
 
 | Result for review | Exact scope |
 | --- | --- |
+| [Sharp pair bound](pair-degree.md) | For any two fixed points on an integer support of size $n$, at most $n-2$ non-AP members contain both. A matching assigns each one a distinct additional point in it. The ordered-transversal corollary gives a sufficient condition for $H(n)$. |
 | [Straddling progressions](STRADDLING.md) | For every $n\ge3$, a nonstarred family has size at most $H(n)$ if every member avoiding some $c$ is an AP crossing $c$. The members containing $c$ may be arbitrary. |
 | [Bounded intersections](codegree-quadratic.md) | For integer $L\ge8$ and $n\ge8L^2$, the maximum with intersections of length at most $L$ is $B(n)$. Nonstarred families satisfy the stronger upper bound $H(n)$. The [companion proof](codegree-cubic.md) supplies the fixed-pair argument and single-avoider case. |
 | [Large non-AP members](large-nonap.md) | Without an intersection cap, the proportion of members of size at least $R$ that are non-APs, measured against $n^2$, tends to zero as $R$ grows and $n$ tends to infinity. The note gives an explicit bound. |
@@ -65,6 +66,7 @@ Python 3.10+ and a C++20 compiler. See its README for a quick check.
 ~~~sh
 g++ -std=c++20 -Wall -Wextra -D_GLIBCXX_ASSERTIONS -O2 straddling.cpp -o straddling
 ./straddling
+python3 -OB check_pair_degree.py
 python3 -OB check_lattice.py
 python3 -OB check_omissions.py
 python3 -OB check_cover.py
@@ -80,7 +82,8 @@ Add-Type -Path (Resolve-Path ./test-score.cs)
 [TestScore]::Check(22)
 ~~~
 
-The arithmetic checks passed, including 279,541 explicit shortest-avoider
+The matching test checked all 313,353 nonempty families of non-AP
+sets with a marked common pair on the intervals of orders 3 through 9. The arithmetic checks passed, including 279,541 explicit shortest-avoider
 cases, 91,518 lattice cases, 25,439 omission rectangles and 89,393
 covering-pair cases. The new search replayed 4,045,768 nodes. Regeneration
 matched the entire decompressed stream. The C# score test checked

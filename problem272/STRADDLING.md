@@ -38,7 +38,7 @@ point, since the greatest left endpoint is at most the least right endpoint.
 The total number of AP members is at most
 
 $$
-A(n)=m+\sum_{2d\le m}
+A(n)=\max(m,3)+\sum_{2d\le m}
 \left(\left\lfloor\frac{(\lfloor m/d\rfloor+2)^2}{4}\right\rfloor-3\right).
 $$
 
@@ -89,6 +89,11 @@ positive divisors. We have proved
 $$
 |\mathcal F|\le A(n)+\binom m2-\binom{m-k}2+\sum_{t\in J}E(t). \tag{1}
 $$
+
+**Subsequent simplification.** The [pair matching](pair-degree.md#consequences-for-one-point)
+applied with $B=J$ proves (1) without the sum of errors. The calculation
+here retains the original weaker inequality and is independent of that
+matching. We use the two counts separately.
 
 ## Second count, using forbidden residues
 
