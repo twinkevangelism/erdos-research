@@ -1,5 +1,7 @@
 # Shared Erdős research
 
+**[Campaign handoff · 13 December 2026](HANDOFF.md)** — New maintainer searches are paused. Existing collaborator work, including [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17), remains independent.
+
 Start with [research status](RESEARCH.md), [Windows onboarding](WINDOWS.md) and
 the [proof and search standards](AGENTS.md). Use the Git remote named
 `private-research` for collaboration. On the original Linux checkout, `origin`
