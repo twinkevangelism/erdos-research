@@ -99,7 +99,7 @@ not. This is a necessary condition, with no claim of existence at 22.
 
 Connectivity one, two and five completed with no candidate. The
 remaining pilots have confirmed prefixes [0,60025) at connectivity
-three and [0,66857) at connectivity four. See [the exact scopes and
+three and [0,67000) at connectivity four. See [the exact scopes and
 resume commands](ORDER14.md#unfinished-pilots). Both full cases remain
 open. The [written bounds](BOUNDARY.md) also exclude connectivity one
 at all orders and the boundary n=2k+4 for every k≥5.

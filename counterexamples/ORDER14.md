@@ -101,6 +101,9 @@ remain proof dependencies.
 
 ## Unfinished pilots
 
+The later [cache experiment](PATH_CACHE.md) advances connectivity four
+to 67000. Connectivity three still resumes at 60025.
+
 The original five-minute runs timed out at connectivity three and four.
 The check on the graph of allowed edges reached much further within the same
 cap, but also timed out. Both latest runs exited 124 without a candidate.
@@ -136,10 +139,20 @@ For connectivity four use `14 4` and change the range to `66857 718573`. A timeo
 explicit partial record. Keep the canonical profile ordering stable
 when combining ranges.
 
-The next algorithmic investigation should retain the row-edge sets
+The initial next step was to retain the row-edge sets
 used by successful spanning paths. Any completion containing such a
 set is already traceable. Reusing those certificates across branches
 may remove work that the current bounded shortcut repeats. Validate
-any such learning against small graphs before scaling. A feasible
+any such learning against small graphs before scaling. The [cache experiment](PATH_CACHE.md) now implements
+this option. A feasible
 relaxation without a spanning path still needs the full definition-level
 counterexample checks.
+
+
+## Later path-cache checkpoint
+
+The [bounded cache experiment](PATH_CACHE.md) completed [66000,67000)
+in both modes without a candidate. Together with the previous heartbeat
+this confirms [0,67000). **Connectivity four now resumes at 67000.**
+The table and command above preserve the older five-minute pilot.
+Use 67000 in its place for a fresh run.
