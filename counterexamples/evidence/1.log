@@ -1,0 +1,25 @@
+sample 1 0 0 0
+sample 1 0 2 0
+sample 1 0 17 0
+sample 1 0 341 0
+sample 1 0 1024 0
+sample 1 0 2047 1
+sample 1 7 0 0
+sample 1 7 2 1
+sample 1 7 17 1
+sample 1 7 341 1
+sample 1 7 1024 1
+sample 1 7 2047 1
+sample 1 341 0 0
+sample 1 341 2 1
+sample 1 341 17 1
+sample 1 341 341 1
+sample 1 341 1024 1
+sample 1 341 2047 1
+sample 1 1023 0 0
+sample 1 1023 2 1
+sample 1 1023 17 1
+sample 1 1023 341 1
+sample 1 1023 1024 1
+sample 1 1023 2047 1
+core 1 masks 2097152 connected 2095104 spanning 2095094 nontraceable 10 among_them_k_ge_3 0 candidates 0

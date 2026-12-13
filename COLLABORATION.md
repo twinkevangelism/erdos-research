@@ -1,8 +1,10 @@
-# Shared Erdős research
+# Research collaboration
 
-**[Campaign handoff · 13 December 2026](HANDOFF.md)** — New maintainer searches are paused. Existing collaborator work, including [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17), remains independent.
+**Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples to **WOWII 199 and 189**, with **133** as fallback. Code and evidence live in [counterexamples/](counterexamples/).
 
-Start with [research status](RESEARCH.md), [Windows onboarding](WINDOWS.md) and
+The maintainer’s [Erdős campaign](HANDOFF.md) is paused. Existing collaborator work on [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17) remains independent.
+
+See [archived research status](RESEARCH.md), [Windows onboarding](WINDOWS.md) and
 the [proof and search standards](AGENTS.md). Use the Git remote named
 `private-research` for collaboration. On the original Linux checkout, `origin`
 is the existing #137 archive remote. **The shared repository is public.**

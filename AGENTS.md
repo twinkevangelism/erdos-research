@@ -1,11 +1,13 @@
-# Erdős research instructions
+# Agent instructions · Active project: WOWII graph counterexamples
 
-**[Campaign handoff · 13 December 2026](HANDOFF.md)** — New maintainer searches are paused. Existing collaborator work, including [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17), remains independent. Read the handoff before treating any older plan as an assignment.
+**Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples to **WOWII 199 and 189**, with **133** as fallback. Code and evidence live in [counterexamples/](counterexamples/).
 
-Read [research status](RESEARCH.md) and the assigned issue before beginning.
+The maintainer’s [Erdős campaign](HANDOFF.md) is paused. Existing collaborator work on [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17) remains independent.
+
+Read CURRENT.md first. Follow the queue there unless the user assigns a different task. Treat historical plans as reference material. Update the handoff when a search finishes.
 Use the [collaboration workflow](COLLABORATION.md) for task ownership, handoffs and review.
 
-## Plan the search
+## Plan a new search
 
 - Start from the exact Lean statement and the original problem reference. Check
   the header, variants, known bounds and relevant literature before ranking targets.

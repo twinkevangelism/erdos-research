@@ -1,6 +1,10 @@
-# Erdős research inventory and status
+# Research status · WOWII active, Erdős archived
 
-**[Campaign handoff · 13 December 2026](HANDOFF.md)** — New maintainer searches are paused. Existing collaborator work, including [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17), remains independent.
+**Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples to **WOWII 199 and 189**, with **133** as fallback. Code and evidence live in [counterexamples/](counterexamples/).
+
+## Erdős archive
+
+The maintainer’s [Erdős campaign](HANDOFF.md) is paused. Existing collaborator work on [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17) remains independent.
 
 [Combined review and replays](INTEGRATION.md) · #151 research baseline [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513). The original campaign was tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). Independent review of the written #151 claims is pending.
 
