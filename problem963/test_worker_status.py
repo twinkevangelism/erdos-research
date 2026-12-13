@@ -42,7 +42,7 @@ PARITY = {
     "return extend_evens(even_set, 25 - even_count);": "return Mask{0};",
 }
 AUDIT = {
-    "enumerate(~Mask{0}, 0, target);": """
+    "enumerate(universe, 0, target);": """
         if (odd_) return fault == "odd-count";
         const int i = 14 - target;
         pairs_allow = std::array{0, 1, 21, 145}[i] + (fault == "pairs" && i == 2);

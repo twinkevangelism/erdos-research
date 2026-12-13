@@ -4,11 +4,31 @@
 #include <iostream>
 #include <vector>
 
-using Mask = std::uint32_t;
+#ifdef AUDIT72
+constexpr int width = 36;
+#else
+constexpr int width = 32;
+#endif
+using Mask = std::uint64_t;
+constexpr Mask universe = (Mask{1} << width) - 1;
+
+// Colexicographic rank of a sorted k-subset is sum_i C(x_i, i+1).
+// Only prefixes of size at most five are used as keys.
+constexpr auto choose = [] {
+    std::array<std::array<std::uint32_t, 6>, width + 1> c{};
+    c[0][0] = 1;
+    for (int n = 1; n <= width; ++n) {
+        c[n][0] = 1;
+        for (int k = 1; k <= 5; ++k) {
+            c[n][k] = c[n-1][k] + c[n-1][k-1];
+        }
+    }
+    return c;
+}();
 
 bool distinct_sums(const std::array<int, 6>& values, int count) {
     std::array<int, 64> sums{};
-    std::array<bool, 385> seen{};
+    std::array<bool, 12 * width + 1> seen{};
     seen[0] = true;
     for (int index = 0; index < count; ++index) {
         const int length = 1 << index;
@@ -24,7 +44,7 @@ bool distinct_sums(const std::array<int, 6>& values, int count) {
     return true;
 }
 
-bool contains_clique(const std::array<Mask, 32>& neighbors, Mask pool, int left) {
+bool contains_clique(const std::array<Mask, width>& neighbors, Mask pool, int left) {
     if (left == 0) {
         return true;
     }
@@ -53,7 +73,7 @@ bool completes_dissociated_six(const std::array<int, 25>& selected,
     return false;
 }
 
-bool extend_to_25(const std::array<Mask, 32>& neighbors, Mask pool,
+bool extend_to_25(const std::array<Mask, width>& neighbors, Mask pool,
                   int count, std::array<int, 25>& selected) {
     if (count == 25) {
         return true;
@@ -77,11 +97,11 @@ bool extend_to_25(const std::array<Mask, 32>& neighbors, Mask pool,
     return false;
 }
 
-bool pair_constraints_allow_25(const std::array<int, 32>& evens, int count, std::uint64_t& witnesses) {
+bool pair_constraints_allow_25(const std::array<int, width>& evens, int count, std::uint64_t& witnesses) {
     const int target = 25 - count;
-    std::array<Mask, 32> neighbors{};
-    for (int x = 0; x < 32; ++x) {
-        neighbors[x] = (~Mask{1}) << x;
+    std::array<Mask, width> neighbors{};
+    for (int x = 0; x < width; ++x) {
+        neighbors[x] = universe & ((~Mask{1}) << x);
     }
     for (int a = 0; a < count - 3; ++a) {
         for (int b = a+1; b < count - 2; ++b) {
@@ -92,7 +112,7 @@ bool pair_constraints_allow_25(const std::array<int, 32>& evens, int count, std:
                     if (!distinct_sums(values, 4)) {
                         continue;
                     }
-                    for (int x = 0; x < 32; ++x) {
+                    for (int x = 0; x < width; ++x) {
                         values[4] = 2*x+1;
                         for (Mask options = neighbors[x]; options; options &= options - 1) {
                             int y = std::countr_zero(options);
@@ -102,7 +122,7 @@ bool pair_constraints_allow_25(const std::array<int, 32>& evens, int count, std:
                             }
                         }
                     }
-                    if (!contains_clique(neighbors, ~Mask{0}, target)) {
+                    if (!contains_clique(neighbors, universe, target)) {
                         return false;
                     }
                 }
@@ -113,7 +133,7 @@ bool pair_constraints_allow_25(const std::array<int, 32>& evens, int count, std:
     for (int index = 0; index < count; ++index) {
         selected[index] = 2 * (evens[index] + 1);
     }
-    if (extend_to_25(neighbors, ~Mask{0}, count, selected)) {
+    if (extend_to_25(neighbors, universe, count, selected)) {
         ++witnesses;
         std::cout << "witness values";
         for (int value : selected) {
@@ -128,7 +148,7 @@ class Enumerator {
 public:
     Enumerator(int forbidden, bool odd)
         : forbidden_(forbidden), odd_(odd),
-          blocked_(std::size_t{1} << (5 * (forbidden - 1))) {
+          blocked_(choose[width].at(forbidden - 1)) {
         prepare(0, 0, 0);
     }
 
@@ -136,7 +156,7 @@ public:
         found_ = 0;
         pairs_allow = 0;
         witnesses = 0;
-        enumerate(~Mask{0}, 0, target);
+        enumerate(universe, 0, target);
         return found_;
     }
 
@@ -145,7 +165,7 @@ public:
 
 private:
     void prepare(int depth, std::uint32_t earlier, int lower) {
-        for (int value = lower; value <= 32 - forbidden_ + depth; ++value) {
+        for (int value = lower; value <= width - forbidden_ + depth; ++value) {
             prefix_[depth] = value;
             if (depth == forbidden_ - 1) {
                 std::array<int, 6> values{};
@@ -153,22 +173,22 @@ private:
                     values[index] = 2 * (prefix_[index] + 1) - odd_;
                 }
                 if (distinct_sums(values, forbidden_)) {
-                    blocked_[earlier] |= Mask{1} << value;
+                    blocked_.at(earlier) |= Mask{1} << value;
                 }
             } else {
-                prepare(depth + 1, (earlier << 5) | value, value + 1);
+                prepare(depth + 1, earlier + choose.at(value).at(depth + 1), value + 1);
             }
         }
     }
 
     Mask new_conflicts(int count, int next, int left, int start, std::uint32_t key) {
         if (left == 0) {
-            return blocked_[(key << 5) | next];
+            return blocked_.at(key + choose.at(next).at(forbidden_ - 1));
         }
         Mask blocked = 0;
         for (int j = start; j <= count - left; ++j) {
             blocked |= new_conflicts(count, next, left - 1, j + 1,
-                                     (key << 5) | prefix_[j]);
+                                     key + choose.at(prefix_[j]).at(forbidden_ - 1 - left));
         }
         return blocked;
     }
@@ -194,19 +214,23 @@ private:
     int forbidden_;
     bool odd_;
     std::vector<Mask> blocked_;
-    std::array<int, 32> prefix_{};
+    std::array<int, width> prefix_{};
     std::uint64_t found_ = 0;
 };
 
 int main() {
-    // Reference totals from audit.log. The number surviving the pair
+    // Reference totals from audit.log and audit72.log. The number surviving the pair
     // filter is checked separately from the number of actual 25-sets.
     struct Reference {
         int size;
         std::uint64_t count;
         std::uint64_t pairs;
     };
+#ifdef AUDIT72
+    constexpr Reference expected[] = {{14, 0, 0}, {13, 2, 1}, {12, 59, 22}, {11, 3240, 148}};
+#else
     constexpr Reference expected[] = {{14, 0, 0}, {13, 2, 1}, {12, 56, 21}, {11, 2264, 145}};
+#endif
     bool mismatch = false;
     bool witness = false;
     std::cout << std::unitbuf;
