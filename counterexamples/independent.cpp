@@ -7,6 +7,7 @@
 #include <iostream>
 #include <numeric>
 #include <string>
+#include <utility>
 #include <vector>
 using namespace std;
 using Mask = unsigned;
@@ -24,7 +25,10 @@ Count next_profile = 0, profiles_completed = 0, progress_ticks = 0;
 Count begin_profile = 0, end_profile = 0;
 bool use_range = false, exact_root_path = false, row_symmetry = false;
 Count symmetry_pruned = 0;
-bool all_path_starts = false;
+bool all_path_starts = false, guided_paths = false, prefix_connectivity = false;
+Count prefix_cuts = 0;
+bool possible_connectivity = false;
+Count possible_cuts = 0;
 int progress_seconds = 0;
 using Clock = chrono::steady_clock;
 Clock::time_point progress_start, progress_next;
@@ -104,6 +108,33 @@ bool quickPath(const Graph& g, Mask left, int end, int& fuel) {
   }
   return false;
 }
+// A guided shortcut still prunes the graph only by exhibiting a spanning path.
+bool guidedPath(const Graph& g, Mask left, int end, int& fuel) {
+  progressTick();
+  if (!left) return true;
+  if (fuel <= 0) return false;
+  --fuel;
+  const Mask remaining = left | one(end);
+  int forced_endpoints = 0;
+  for (Mask b = left; b; b &= b - 1) {
+    const int degree = popcount(g[bit(b)] & remaining);
+    if (!degree) return false;
+    if (degree == 1 && ++forced_endpoints > 1) return false;
+  }
+  array<pair<int, int>, limit> choices{};
+  int count = 0;
+  for (Mask b = g[end] & left; b; b &= b - 1) {
+    const int v = bit(b);
+    const int degree = popcount(g[v] & left);
+    if (!degree && popcount(left) > 1) continue;
+    choices[count++] = {degree, v};
+  }
+  sort(choices.begin(), choices.begin() + count);
+  for (int i = 0; i < count; ++i)
+    if (guidedPath(g, left ^ one(choices[i].second), choices[i].second, fuel))
+      return true;
+  return false;
+}
 // For each subset, compute all endpoints of spanning paths in that subset.
 bool exactSpanning(const Graph& g) {
   const Mask all = one(n) - 1;
@@ -131,7 +162,9 @@ bool alreadySpanning(int i) {
   if (i == 0 && exact_root_path) return exactSpanning(g);
   for (int v = 0; v < (all_path_starts ? n : r); v++) {
     int fuel = 200;
-    if (quickPath(g, (one(n) - 1) ^ one(v), v, fuel)) return true;
+    if (guided_paths ? guidedPath(g, (one(n) - 1) ^ one(v), v, fuel)
+                     : quickPath(g, (one(n) - 1) ^ one(v), v, fuel))
+      return true;
   }
   return false;
 }
@@ -152,7 +185,27 @@ bool greatestRowPrefix(int length) {
     }
   return true;
 }
+bool connectedAfterCuts(Mask pool, int count, Mask remaining) {
+  if (!count) return connected(remaining);
+  while (popcount(pool) >= count) {
+    const Mask vertex = pool & -pool;
+    pool ^= vertex;
+    if (!connectedAfterCuts(pool, count - 1, remaining ^ vertex)) return false;
+  }
+  return true;
+}
+// Delete all unintroduced rows, then pad to a cut of size k-1.
+bool prefixCanBeConnected(int i) {
+  const int future = m - i;
+  if (future >= k || !future) return true;
+  const Mask prefix = one(r + i) - 1;
+  return connectedAfterCuts(prefix, k - 1 - future, prefix);
+}
 void extend(int i) {
+  if (prefix_connectivity && !prefixCanBeConnected(i)) {
+    ++prefix_cuts;
+    return;
+  }
   if (row_symmetry && !greatestRowPrefix(i)) {
     ++symmetry_pruned;
     return;
@@ -218,6 +271,32 @@ bool canonical(int length) {
   }
   return true;
 }
+// Every valid completion is a spanning subgraph of this allowed-edge graph.
+bool possibleConnectivity() {
+  Graph upper{};
+  for (int v = 0; v < m; ++v) {
+    upper[r + v] = row[v];
+    for (Mask b = row[v]; b; b &= b - 1) upper[bit(b)] |= one(r + v);
+    for (int u = 0; u < v; ++u)
+      if (popcount(row[v] ^ row[u]) <= k) {
+        upper[r + v] |= one(r + u);
+        upper[r + u] |= one(r + v);
+      }
+  }
+  for (int v = 0; v < n; ++v)
+    if (popcount(upper[v]) < k) return false;
+  for (Mask s : cuts) {
+    Mask seen = s & -s;
+    while (seen != s) {
+      Mask more = seen;
+      for (Mask b = seen; b; b &= b - 1) more |= upper[bit(b)];
+      more &= s;
+      if (more == seen) return false;
+      seen = more;
+    }
+  }
+  return true;
+}
 void generate(int i, Mask top) {
   progressTick();
   if (use_range && next_profile >= end_profile) return;
@@ -232,6 +311,11 @@ void generate(int i, Mask top) {
           return;
         }
     ++pair_ok;
+    if (possible_connectivity && !possibleConnectivity()) {
+      ++possible_cuts;
+      ++profiles_completed;
+      return;
+    }
     extend(0);
     ++profiles_completed;
     return;
@@ -256,6 +340,12 @@ int main(int argc, char** argv) {
     const string progress_prefix = "--progress-seconds=";
     if (arg == "--no-shortcut" && shortcut) {
       shortcut = false;
+    } else if (arg == "--possible-connectivity" && !possible_connectivity) {
+      possible_connectivity = true;
+    } else if (arg == "--prefix-connectivity" && !prefix_connectivity) {
+      prefix_connectivity = true;
+    } else if (arg == "--guided-paths" && !guided_paths) {
+      guided_paths = true;
     } else if (arg == "--all-path-starts" && !all_path_starts) {
       all_path_starts = true;
     } else if (arg == "--row-symmetry" && !row_symmetry) {
@@ -307,6 +397,9 @@ int main(int argc, char** argv) {
     cout << " range_begin " << begin_profile << " range_end " << end_profile;
   if (row_symmetry) cout << " symmetry_pruned " << symmetry_pruned;
   if (all_path_starts) cout << " all_path_starts 1";
+  if (guided_paths) cout << " guided_paths 1";
+  if (prefix_connectivity) cout << " prefix_cuts " << prefix_cuts;
+  if (possible_connectivity) cout << " possible_cuts " << possible_cuts;
   cout << '\n';
   return 0;
 }

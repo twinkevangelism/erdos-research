@@ -47,3 +47,92 @@ $(n,k)=(13,5)$ case without an enumeration. It does not exclude the
 remaining order-13 connectivities. The proof uses the independent-set
 lemma and Hall's theorem. It has no Lean formalization or priority
 claim.
+
+## The next boundary for connectivity at least five
+
+**Written extension for review.** For $k\ge5$ a counterexample must
+satisfy $n\ge2k+5$. It remains to rule out $n=2k+4$ in the preceding
+argument. Put $r=k+2\ge7$. The marked independent set and its
+complement both have size $r$.
+
+There cannot be an independent set of size $r+1$. Such a set would
+send at least $(r-2)(r+1)$ edges to its $r-1$ complementary vertices,
+each of which sees at most $r-1$ members of an independent set to
+avoid an induced star of order $r+1$. This contradicts
+$(r-2)(r+1)>(r-1)^2$ for $r>3$. Thus every row of the marked cross
+graph has positive degree. Every row also has at least one hole,
+and every column has at most two, so there are at most $2r$ holes.
+
+If two rows have degrees $d,e$, the total number of holes is at
+least $(r-d)+(r-e)+(r-2)$. Therefore $d+e\ge r-2$. For $r\ge7$,
+at most one row has degree at most two.
+
+We use the elementary bipartite closure rule. In a balanced graph
+with $s$ vertices per part, adding a missing cross edge $xy$ with
+$d(x)+d(y)\ge s+1$ preserves existence of a Hamiltonian cycle. If a
+cycle uses the new edge, remove it to obtain the alternating path
+$x_1,y_1,x_2,y_2,\ldots,x_s,y_s$, with $x=x_1,y=y_s$. The index
+sets where $x_1y_j$ and $x_jy_s$ are edges have total size greater
+than $s$, so they overlap. Follow the path to $x_j$, jump to $y_s$,
+follow it backwards to $y_j$, and return to $x_1$. This cycle uses
+only original edges. The rule can be iterated. See
+[Bondy–Chvátal, A method in graph theory (1976)](https://doi.org/10.1016/0012-365X(76)90078-9)
+for the closure method.
+
+If all rows have degree at least three, every missing cross edge
+has degree sum at least $3+(r-2)=r+1$. Close them all to obtain a
+complete balanced graph, and then reverse the additions. The cross
+graph has a Hamiltonian cycle, hence a spanning path.
+
+Otherwise remove the unique row $u$ of degree $d\in\{1,2\}$ and a
+neighboring column $c$. The remaining graph is balanced with
+$s=r-1$ vertices per part. Every remaining column has degree at
+least $r-3$. Every other original row has degree at least $r-d-2$,
+hence after removing $c$ it has degree at least $r-d-3$.
+
+* If $r\ge8$, or $r=7,d=1$, this lower bound is at least three.
+  Every missing edge therefore has degree sum at least
+  $3+(r-3)=r=s+1$, so closure again gives a Hamiltonian cycle.
+* If $r=7,d=2$, there is at most one other original row of degree
+  three. Two such rows would require at least $5+4+4+4=17$ holes,
+  exceeding 14. All remaining rows except possibly one have degree
+  at least three after deleting $c$. Close those rows to all
+  columns first. The exceptional row has degree at least two.
+  Each of its nonneighbors now has degree at least $s-1$, so it
+  too meets the threshold and can be closed.
+
+In either case the remaining original graph has a Hamiltonian
+cycle. The removed column $c$ has another neighbor $v$ among the
+remaining rows, since its original degree was at least $r-2$.
+Starting at $u,c,v$, traverse the cycle once from $v$ with its
+closing edge omitted. This is a spanning path of the original
+cross graph, giving the contradiction.
+
+This excludes the whole boundary $n=2k+4$ for $k\ge5$, including
+order 14 with connectivity five. It is a general written argument,
+not a claim of novelty or a Lean theorem.
+
+## Connectivity one at every order
+
+**Written elementary exclusion.** Suppose the graph is connected and
+has no induced tree on four vertices. In particular it contains neither
+an induced four-vertex path nor a claw. Its diameter is at most two,
+since the first four vertices of a shortest path of length at least
+three would induce a four-vertex path.
+
+It also has no independent triple $a,b,c$. Choose a common neighbor
+$u$ of $a,b$ and a common neighbor $v$ of $a,c$. If $u$ sees $c$, or
+$v$ sees $b$, there is a claw with leaves $a,b,c$. Otherwise $u,v$
+are distinct. If $u,v$ are nonadjacent, $b,u,a,v$ is an induced
+four-vertex path. If they are adjacent, $b,u,v,c$ is such a path.
+Both alternatives are impossible.
+
+Thus the independence number is at most two. The
+[independent-set lemma](ORDER12.md#why-the-search-can-start-with-an-independent-set)
+then implies that the graph has a Hamiltonian path, since a connected
+nontraceable graph of connectivity at least one has an independent
+triple. A counterexample of connectivity one would have largest
+induced tree order at most three, so none exists at any order.
+
+This is a written argument, with no claim of novelty or Lean verification.
+It can replace the connectivity-one computation in future searches.
