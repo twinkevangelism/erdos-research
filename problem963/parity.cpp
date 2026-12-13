@@ -4,21 +4,38 @@
 #include <bit>
 #include <bitset>
 #include <chrono>
+#include <charconv>
 #include <cstdint>
 #include <cstdlib>
 #include <functional>
 #include <iostream>
+#include <string_view>
 #include <syncstream>
 #include <thread>
 #include <utility>
 
+#ifdef PARITY_WINDOW
+constexpr int bound = PARITY_WINDOW;
+static_assert(bound == 64 || bound == 72);
+using Mask = __uint128_t;
+#else
+constexpr int bound = 64;
 using Mask = std::uint64_t;
-using Sums = std::bitset<385>;
+#endif
+using Sums = std::bitset<6 * bound + 1>;
+
+constexpr int population(Mask mask) {
+    int count = std::popcount(static_cast<std::uint64_t>(mask));
+#ifdef PARITY_WINDOW
+    count += std::popcount(static_cast<std::uint64_t>(mask >> 64));
+#endif
+    return count;
+}
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 
 constexpr Mask interval(int end) {
-    return end == 64 ? ~Mask{0} : (Mask{1} << end) - 1;
+    return end == 8 * sizeof(Mask) ? ~Mask{0} : (Mask{1} << end) - 1;
 }
 
 constexpr Mask point(int value) {
@@ -29,8 +46,14 @@ constexpr Mask low_bit(Mask mask) {
     return mask & (Mask{0} - mask);
 }
 
-int value_of(Mask bit) {
-    return std::countr_zero(bit) + 1;
+constexpr int value_of(Mask bit) {
+    const auto low = static_cast<std::uint64_t>(bit);
+#ifdef PARITY_WINDOW
+    if (!low) {
+        return 65 + std::countr_zero(static_cast<std::uint64_t>(bit >> 64));
+    }
+#endif
+    return std::countr_zero(low) + 1;
 }
 
 Mask dissociated(Mask pool, int left, const Sums& sums = Sums{1},
@@ -38,7 +61,7 @@ Mask dissociated(Mask pool, int left, const Sums& sums = Sums{1},
     if (left == 0) {
         return chosen;
     }
-    while (std::popcount(pool) >= left) {
+    while (population(pool) >= left) {
         Mask bit = low_bit((pool & preferred) ? pool & preferred : pool);
         pool ^= bit;
         const Sums shifted = sums << value_of(bit);
@@ -60,7 +83,7 @@ Mask positive_signed_span(Mask anchor) {
     }
 
     Mask span = 0;
-    for (int distance = 1; distance <= 64; ++distance) {
+    for (int distance = 1; distance <= bound; ++distance) {
         if ((sums & (sums >> distance)).any()) {
             span |= point(distance);
         }
@@ -101,7 +124,7 @@ private:
             witness = accept_(chosen);
             return true;
         }
-        while (std::popcount(pool) >= left) {
+        while (population(pool) >= left) {
             const Mask bit = low_bit(pool);
             pool ^= bit;
             if (!enumerate(pool, chosen | bit, left - 1) || witness) {
@@ -116,8 +139,8 @@ private:
             return false;
         }
 
-        int capacity = std::popcount(available);
-        const int forced_size = std::popcount(forced);
+        int capacity = population(available);
+        const int forced_size = population(forced);
         if (capacity < target_ || forced_size > target_) {
             return true;
         }
@@ -130,7 +153,7 @@ private:
         }
         if (Mask anchor = dissociated(forced, forbidden_ - 1)) {
             available &= positive_signed_span(anchor);
-            capacity = std::popcount(available);
+            capacity = population(available);
             if ((forced & ~available) || capacity < target_) {
                 return true;
             }
@@ -145,7 +168,7 @@ private:
             if (!optional || ++packed > capacity - target_) {
                 return true;
             }
-            const int options = std::popcount(optional);
+            const int options = population(optional);
             if (options < fewest_options) {
                 branch = optional;
                 fewest_options = options;
@@ -155,10 +178,10 @@ private:
 
         if (!branch) {
             if (accept_) {
-                return enumerate(available & ~forced, forced, target_ - std::popcount(forced));
+                return enumerate(available & ~forced, forced, target_ - population(forced));
             }
             witness = available;
-            while (std::popcount(witness) > target_) {
+            while (population(witness) > target_) {
                 witness ^= low_bit(witness & ~forced);
             }
             return true;
@@ -183,9 +206,13 @@ private:
 };
 
 
-constexpr Mask odd_values = 0x5555555555555555ULL;
+// For even B, (2^B - 1)/3 has bits 0, 2, ..., B-2 set.
+constexpr Mask odd_values = interval(bound) / 3;
+constexpr Mask even_values = interval(bound) ^ odd_values;
+static_assert(population(odd_values) == bound / 2 && population(even_values) == bound / 2);
+static_assert(value_of(point(bound)) == bound && value_of(point(64)) == 64);
 
-int color_bound(Mask pool, const std::array<Mask, 64>& adjacent) {
+int color_bound(Mask pool, const std::array<Mask, bound>& adjacent) {
     int colors = 0;
     while (pool) {
         ++colors;
@@ -199,7 +226,7 @@ int color_bound(Mask pool, const std::array<Mask, 64>& adjacent) {
     return colors;
 }
 
-Mask add_odds(Mask chosen, Mask pool, int left, const std::array<Mask, 64>& adjacent) {
+Mask add_odds(Mask chosen, Mask pool, int left, const std::array<Mask, bound>& adjacent) {
     if (left == 0) {
         return chosen;
     }
@@ -207,12 +234,12 @@ Mask add_odds(Mask chosen, Mask pool, int left, const std::array<Mask, 64>& adja
     if (color_bound(pool, adjacent) < left) {
         return 0;
     }
-    while (std::popcount(pool) >= left) {
+    while (population(pool) >= left) {
         const Mask bit = low_bit(pool);
         pool ^= bit;
         const int value = value_of(bit);
         const Mask rest = pool & adjacent[value - 1];
-        if (std::popcount(rest) < left - 1) {
+        if (population(rest) < left - 1) {
             continue;
         }
         Sums sums{1};
@@ -227,7 +254,7 @@ Mask add_odds(Mask chosen, Mask pool, int left, const std::array<Mask, 64>& adja
 }
 
 Mask extend_evens(Mask evens, int odds_needed) {
-    std::array<Mask, 64> adjacent{};
+    std::array<Mask, bound> adjacent{};
     adjacent.fill(odd_values);
     const Mask first = dissociated(evens, 4);
     if (first) {
@@ -240,16 +267,16 @@ Mask extend_evens(Mask evens, int odds_needed) {
             }
         }
         for (std::size_t index = 0; index < count; ++index) {
-            // Subset-sum differences may exceed 64 when the odd pair is added.
+            // Check sums as well as differences, including the diagonal x == y.
             Sums sums{1};
             for (Mask bits = anchors[index]; bits; bits &= bits - 1) {
                 sums |= sums << value_of(bits);
             }
-            std::array<bool, 127> span{};
-            for (int value = 2; value <= 126; value += 2) {
+            std::array<bool, 2 * (bound - 1) + 1> span{};
+            for (int value = 2; value <= 2 * (bound - 1); value += 2) {
                 span[value] = (sums & (sums >> value)).any();
             }
-            for (int x = 1; x < 64; x += 2) {
+            for (int x = 1; x < bound; x += 2) {
                 auto& neighbors = adjacent[x - 1];
                 for (Mask bits = neighbors; bits; bits &= bits - 1) {
                     const int y = value_of(bits);
@@ -263,14 +290,14 @@ Mask extend_evens(Mask evens, int odds_needed) {
             }
         }
     } else {
-        for (int x = 1; x < 64; x += 2) {
+        for (int x = 1; x < bound; x += 2) {
             adjacent[x - 1] ^= point(x);
         }
     }
     return add_odds(evens, odd_values, odds_needed, adjacent);
 }
 
-// Exit 0 only for the full [1,64] reproduction. An actual 25-set takes
+// Exit 0 only for a complete exclusion. An actual 25-set takes
 // precedence over interruption of another worker, then over count drift.
 enum class Status { excluded = 0, mismatch = 1, interrupted = 2, witness = 3 };
 
@@ -280,6 +307,7 @@ int finish(Status status) {
     return static_cast<int>(status);
 }
 
+#ifndef PARITY_WINDOW
 struct BoundResult {
     int upper = 32;
     Status status = Status::interrupted;
@@ -289,7 +317,7 @@ int main() {
     const auto deadline = Clock::now() + 420s;
     std::atomic<bool> stop{false};
     const Mask odds = odd_values;
-    const Mask evens = ~odds;
+    const Mask evens = even_values;
     const Mask all_even_six = point(2) | point(4) | point(8) | point(16) | point(32) | point(64);
     if (dissociated(all_even_six, 6) != all_even_six) {
         std::cerr << "Dissociated six-set control failed\n";
@@ -383,3 +411,72 @@ int main() {
     }
     return finish(*std::max_element(results.begin(), results.end()));
 }
+#else
+// Sequential window search. The archive's parity thresholds are initial
+// probes only. A bound is used only after an exhaustive exclusion here.
+int main(int argc, char** argv) {
+    int seconds = 0;
+    const std::string_view arg = argc == 2 ? argv[1] : "";
+    const auto end = arg.data() + arg.size();
+    const auto parsed = std::from_chars(arg.data(), end, seconds);
+    if (parsed.ec != std::errc{} || parsed.ptr != end || seconds < 0) {
+        std::cerr << "Usage: parity-window SECONDS\n";
+        return 1;
+    }
+    const auto deadline = Clock::now() + std::chrono::seconds(seconds);
+    const std::atomic<bool> stop{false};
+    std::cout << std::unitbuf << "window=" << bound << " target=25 threads=1\n";
+    const Mask powers = point(2) | point(4) | point(8) | point(16) | point(32) | point(64);
+    if (dissociated(powers, 6) != powers || dissociated(seed_set, 6)) {
+        return finish(Status::mismatch);
+    }
+    if constexpr (bound == 72) {
+        const Mask high = point(65) | point(71) | point(72);
+        Sums sums{1};
+        for (int x = 67; x <= 72; ++x) {
+            sums |= sums << x;
+        }
+        if (population(high) != 3 || value_of(low_bit(high)) != 65 ||
+            (high & even_values) != point(72) || !sums.test(417) ||
+            positive_signed_span(point(71)) != point(71) ||
+            dissociated(high | point(1) | point(2) | point(4), 6)) {
+            return finish(Status::mismatch);
+        }
+    }
+    auto upper = [&](Mask universe, int forbidden, int start, const char* name) {
+        for (int target = start; target <= 25; ++target) {
+            ExactSearch search(target, deadline, stop, forbidden);
+            const bool complete = search.run(universe);
+            std::cout << name << " target=" << target << " nodes=" << search.nodes
+                      << " result=" << (search.witness ? "witness" :
+                                        complete ? "excluded" : "interrupted");
+            print_set(std::cout, search.witness);
+            if (!complete) return -1;
+            if (!search.witness) return target - 1;
+        }
+        return 25;
+    };
+
+    const int even_upper = upper(even_values, 5, 14, "even");
+    if (even_upper < 0) return finish(Status::interrupted);
+    const int odd_upper = upper(odd_values, 6, 15, "odd");
+    if (odd_upper < 0) return finish(Status::interrupted);
+    std::cout << "even_upper=" << even_upper << " odd_upper=" << odd_upper << '\n';
+    for (int count = std::min(24, even_upper); count >= 25 - odd_upper; --count) {
+        std::uint64_t checked = 0;
+        ExactSearch search(count, deadline, stop, 5, [&](Mask evens) {
+            ++checked;
+            return extend_evens(evens, 25 - count);
+        });
+        const bool complete = search.run(even_values);
+        std::cout << "mixed target=25 even=" << count << " odd=" << 25 - count
+                  << " even_candidates=" << checked << " nodes=" << search.nodes
+                  << " result=" << (search.witness ? "witness" :
+                                    complete ? "excluded" : "interrupted");
+        print_set(std::cout, search.witness);
+        if (search.witness) return finish(Status::witness);
+        if (!complete) return finish(Status::interrupted);
+    }
+    return finish(Status::excluded);
+}
+#endif
