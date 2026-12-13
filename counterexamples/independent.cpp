@@ -22,22 +22,24 @@ vector<Mask> trees[limit], cuts;
 Count profiles, pair_ok, branches, leaves, connected_k, hits;
 Count next_profile = 0, profiles_completed = 0, progress_ticks = 0;
 Count begin_profile = 0, end_profile = 0;
-bool use_range = false, exact_root_path = false;
+bool use_range = false, exact_root_path = false, row_symmetry = false;
+Count symmetry_pruned = 0;
+bool all_path_starts = false;
 int progress_seconds = 0;
 using Clock = chrono::steady_clock;
 Clock::time_point progress_start, progress_next;
 
 void reportProgress(const char* phase) {
   if (!progress_seconds) return;
-  const auto elapsed = chrono::duration<double>(Clock::now() - progress_start).count();
+  const auto elapsed =
+      chrono::duration<double>(Clock::now() - progress_start).count();
   cerr << "progress phase=" << phase << " elapsed_seconds=" << elapsed
        << " profiles_started=" << profiles
        << " profiles_completed=" << profiles_completed
        << " next_profile=" << (begin_profile + profiles_completed)
-       << " canonical_seen=" << next_profile
-       << " pair_ok=" << pair_ok << " branches=" << branches
-       << " shortcuts=" << shortcuts << " leaves=" << leaves
-       << " connected_at_least_k=" << connected_k
+       << " canonical_seen=" << next_profile << " pair_ok=" << pair_ok
+       << " branches=" << branches << " shortcuts=" << shortcuts
+       << " leaves=" << leaves << " connected_at_least_k=" << connected_k
        << " candidates=" << hits << '\n';
 }
 
@@ -49,7 +51,8 @@ void progressTick() {
   progress_next = now + chrono::seconds(progress_seconds);
 }
 
-template <typename T> bool readNumber(const string& s, T& value) {
+template <typename T>
+bool readNumber(const string& s, T& value) {
   const auto* end = s.data() + s.size();
   const auto result = from_chars(s.data(), end, value);
   return result.ec == errc{} && result.ptr == end;
@@ -126,13 +129,34 @@ bool alreadySpanning(int i) {
   // With more rows than columns, a cross-only path cannot start at a
   // column at order 13, k=4: a spanning alternating path starts at a row.
   if (i == 0 && exact_root_path) return exactSpanning(g);
-  for (int v = 0; v < r; v++) {
+  for (int v = 0; v < (all_path_starts ? n : r); v++) {
     int fuel = 200;
     if (quickPath(g, (one(n) - 1) ^ one(v), v, fuel)) return true;
   }
   return false;
 }
+// A lexicographically greatest full sequence passes all introduced swaps.
+bool greatestRowPrefix(int length) {
+  for (int a = 0; a < length; ++a)
+    for (int b = a + 1; b < length; ++b) {
+      if (row[a] != row[b]) continue;
+      const auto image = [a, b](int v) { return v == a ? b : v == b ? a : v; };
+      for (int v = 0; v < length; ++v) {
+        const Mask original = (adj[r + v] >> r) & (one(v) - 1);
+        Mask swapped = 0;
+        for (int u = 0; u < v; ++u)
+          if (adj[r + image(v)] & one(r + image(u))) swapped |= one(u);
+        if (swapped > original) return false;
+        if (swapped < original) break;
+      }
+    }
+  return true;
+}
 void extend(int i) {
+  if (row_symmetry && !greatestRowPrefix(i)) {
+    ++symmetry_pruned;
+    return;
+  }
   progressTick();
   if (shortcut && (i == 0 || i >= 2) && alreadySpanning(i)) {
     ++shortcuts;
@@ -218,7 +242,8 @@ void generate(int i, Mask top) {
     for (int j = 0; j < i; j++) need -= int((row[j] >> v) & 1);
     if (need > 0) required |= one(v);
   }
-  for (int a = int(top); a >= 0 && (!use_range || next_profile < end_profile); --a) {
+  for (int a = int(top); a >= 0 && (!use_range || next_profile < end_profile);
+       --a) {
     row[i] = Mask(a);
     if ((row[i] & required) != required) continue;
     if (canonical(i + 1)) generate(i + 1, row[i]);
@@ -231,14 +256,20 @@ int main(int argc, char** argv) {
     const string progress_prefix = "--progress-seconds=";
     if (arg == "--no-shortcut" && shortcut) {
       shortcut = false;
+    } else if (arg == "--all-path-starts" && !all_path_starts) {
+      all_path_starts = true;
+    } else if (arg == "--row-symmetry" && !row_symmetry) {
+      row_symmetry = true;
     } else if (arg == "--exact-root-path" && !exact_root_path) {
       exact_root_path = true;
     } else if (arg.starts_with(progress_prefix) && !progress_seconds) {
       if (!readNumber(arg.substr(progress_prefix.size()), progress_seconds) ||
-          progress_seconds <= 0 || progress_seconds > 86400) return 2;
+          progress_seconds <= 0 || progress_seconds > 86400)
+        return 2;
     } else if (arg == "--profile-range" && !use_range && argc - i >= 3) {
       if (!readNumber(argv[++i], begin_profile) ||
-          !readNumber(argv[++i], end_profile) || begin_profile >= end_profile) return 2;
+          !readNumber(argv[++i], end_profile) || begin_profile >= end_profile)
+        return 2;
       use_range = true;
     } else {
       return 2;
@@ -272,6 +303,10 @@ int main(int argc, char** argv) {
        << pair_ok << " branches " << branches << " shortcuts " << shortcuts
        << " leaves " << leaves << " connected_at_least_k " << connected_k
        << " candidates " << hits;
-  if (use_range) cout << " range_begin " << begin_profile << " range_end " << end_profile;
+  if (use_range)
+    cout << " range_begin " << begin_profile << " range_end " << end_profile;
+  if (row_symmetry) cout << " symmetry_pruned " << symmetry_pruned;
+  if (all_path_starts) cout << " all_path_starts 1";
   cout << '\n';
+  return 0;
 }
