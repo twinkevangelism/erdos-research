@@ -1,6 +1,12 @@
-# Erdős Research
+# Graph counterexample search and Erdős research archive
 
-**[Campaign handoff · 13 December 2026](HANDOFF.md)** — New maintainer searches are paused. Existing collaborator work, including [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17), remains independent.
+**Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples to **WOWII 199 and 189**, with **133** as fallback. Code and evidence live in [counterexamples/](counterexamples/).
+
+[Order-12 result for review](counterexamples/ORDER12.md) · [Exact checker](counterexamples/screen.py) · [Reproduction](CURRENT.md#resume-in-one-minute)
+
+The maintainer’s [Erdős campaign](HANDOFF.md) is paused. Existing collaborator work on [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17) remains independent.
+
+## Erdős archive
 
 Mathematical arguments, Lean 4 proofs and reproducible computation for Erdős #137, #151, #272, #864, #963 and #1206(ii) in number theory and combinatorics.
 

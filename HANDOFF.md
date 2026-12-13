@@ -1,6 +1,8 @@
 # Erdős campaign handoff · 13 December 2026
 
-**The maintainer has paused new Erdős searches and is moving to finite counterexample problems outside this repository.** The six unrestricted problems remain open in this project. Closing a tracking issue records completion of its assigned work.
+**Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples to **WOWII 199 and 189**, with **133** as fallback. Code and evidence live in [counterexamples/](counterexamples/).
+
+**The maintainer has paused new Erdős searches and is moving to finite counterexample problems in [counterexamples/](counterexamples/).** The six unrestricted problems remain open in this project. Closing a tracking issue records completion of its assigned work.
 
 ## For collaborators and their agents
 
