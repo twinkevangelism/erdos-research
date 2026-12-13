@@ -1,5 +1,7 @@
 # Erdős Research
 
+**[Campaign handoff · 13 December 2026](HANDOFF.md)** — New maintainer searches are paused. Existing collaborator work, including [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17), remains independent.
+
 Mathematical arguments, Lean 4 proofs and reproducible computation for Erdős #137, #151, #272, #864, #963 and #1206(ii) in number theory and combinatorics.
 
 ![Lean](https://img.shields.io/badge/Lean-4.33.1-334155) ![Axiom audit](https://img.shields.io/badge/Audited_declarations-154-22863a) ![Conjectures](https://img.shields.io/badge/Unrestricted_conjectures-open-b31d28)
@@ -23,11 +25,11 @@ Status applies to each stated result. A formal reduction can coexist with an ope
 
 | Problem | ✅ Formal theorem | 🟡 Computational / Partial | Frontier |
 | --- | --- | --- | --- |
-| [#137 · Powerful products](problem137/README.md) | Criterion for products of exactly three consecutive positive integers. | Exhaustive exclusion for triples with largest member at most $2^{64}-1$, with independent checks. | 🔴 General lengths and values outside the search. |
-| [#151 · Clique transversals](problem151/README.md) | Global coupling, triangle-free exterior and mixed-clique exclusions, neighborhood extension and structural reductions. | Certified entropy coefficient, Ramsey witnesses and deterministic profile exclusions. ⬜ Written proofs cover $n\le52$, $55\le n\le60$ and $n=66$. | 🔴 Orders 53–54, 61–65 and the unrestricted conjecture. |
+| [#137 · Powerful products](problem137/README.md) | Criterion for products of exactly three consecutive positive integers. | Exclusions for triples and [four consecutive terms](problem137/FOUR.md) with largest member at most $2^{64}-1$. | 🔴 General lengths and values outside the search. |
+| [#151 · Clique transversals](problem151/README.md) | Global coupling, triangle-free exterior and mixed-clique exclusions, neighborhood extension and structural reductions. | Certified entropy coefficient, Ramsey witnesses and deterministic profile exclusions. ⬜ Written proofs cover $n\le52$, $55\le n\le60$ and $n=66$. | Order 54 is [under review](problem151/order50/ORDER54.md). 🔴 Orders 53, 61–65 and the unrestricted conjecture. |
 | [#272 · Arithmetic intersections](problem272/README.md) | Clique equivalence and structural lemmas. | Without a common point, exact maxima 79 at 13 and 92 at 14. At 15, the maximum is 106 when a member has size at least ten. | 🔴 [Remaining 15-point cases](problem272/FRONTIER.md) and the general formula. |
 | [#864 · Weighted differences](problem864/README.md) | Weighted interval bound and explicit estimate. | The stability argument extends the core fraction threshold to 0.59977… under [extra hypotheses](problem864/DIFFERENCES.md). | 🔴 The conjectured leading constant in general. |
-| [#963 · Dissociated subsets](problem963/README.md) | Parity reductions for dissociated sets. | Exact finite maximum 24 on $[1,64]$, with an independent exhaustive audit. | 🔴 General problem and larger windows. |
+| [#963 · Dissociated subsets](problem963/README.md) | Parity reductions for dissociated sets. | [Exact maximum 24](problem963/WINDOW72.md) on $[1,B]$ for $27\le B\le72$, with an independent exhaustive audit. | 🔴 General problem and larger windows. |
 | [#1206(ii) · Cubic sums](problem1206/README.md) | Uniform density criterion and $D(12,51)\le44/51$. | Starting at 12, the first gap occurs at 51. One set achieves $44/51$ versus $34/39$ with separate optimizers. | 🔴 Existence of a set of positive lower density. |
 
 ## Erdős #151 results ledger
@@ -41,7 +43,8 @@ Status applies to each stated result. A formal reduction can coexist with an ope
 | 🟡 | Shearer dichotomy and $\Theta(q\log q)$ / single-neighborhood dense-exterior obstruction constructions. These identify limitations of the methods. | [Degree consequences](problem151/order50/HARDENING.md) · [Rigidity](problem151/order50/RIGIDITY.md) · [Neighborhood obstruction](problem151/order50/NEIGHBOR.md) |
 | ⬜ | #151 through order 52. Exact maximum $n-10$ for $41\le n\le46$ and $n-11$ for $50\le n\le52$. | [Proof](problem151/order50/PROOF.md) · [Sources](problem151/order50/SOURCES.md) |
 | ⬜ | Orders 55–60 using the 60-vertex Ramsey witness, and order 66 using the generalized Palomar star-and-square argument. | [Witness and interval](problem151/order50/FRONTIER.md) · [Recurrence](problem151/order50/RECURRENCE.md) |
-| 🔴 | Order 54 has **3** remaining profiles, order 53 has **260**. Orders 61–65 remain open with $K_5$ and larger obstructions excluded in the $H=13$ branch. | [Current frontier](problem151/README.md#remaining-frontier) |
+| ⬜ | Proposed order-54 proof. A residual edge bound and simultaneous deletion address all three profiles left by the earlier filters. The numeric value of $H(54)$ remains undetermined here. | [Argument and checks](problem151/order50/ORDER54.md) |
+| 🔴 | At 53, a [proposed reduction](problem151/order50/MIXED53.md) leaves **3** marked profiles and the four-clique-free case. Orders 61–65 remain open with $K_5$ and larger obstructions excluded in the $H=13$ branch. | [Current frontier](problem151/README.md#remaining-frontier) |
 
 The root audit checks **154 declarations across the repository, including 89 for #151**. The pinned build completes 9,008 jobs. Analytical inputs and finite-order written arguments have the verification boundaries recorded on the [#151 page](problem151/README.md).
 

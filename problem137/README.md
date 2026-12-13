@@ -1,4 +1,8 @@
-# Powerful products of three consecutive integers in Erdős Problem 137
+# Erdős #137 · Powerful products
+
+[Four consecutive factors through the 64-bit endpoint](FOUR.md) · [Independent small-window audit](FOUR_AUDIT.md)
+
+## Three consecutive factors
 
 The exhaustive search found zero powerful products of exactly three consecutive positive
 integers with largest member at most **18,446,744,073,709,551,615** ($2^{64}-1$).

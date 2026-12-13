@@ -1,5 +1,7 @@
 # Erdős research instructions
 
+**[Campaign handoff · 13 December 2026](HANDOFF.md)** — New maintainer searches are paused. Existing collaborator work, including [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17), remains independent. Read the handoff before treating any older plan as an assignment.
+
 Read [research status](RESEARCH.md) and the assigned issue before beginning.
 Use the [collaboration workflow](COLLABORATION.md) for task ownership, handoffs and review.
 
