@@ -2,7 +2,7 @@
 
 **Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples to **WOWII 199 and 189**, with **133** as fallback. Code and evidence live in [counterexamples/](counterexamples/).
 
-[Order-13 result for review](counterexamples/ORDER13.md) · [Exact checker](counterexamples/screen.py) · [Reproduction](CURRENT.md#resume-in-one-minute)
+[Order-14 frontier](counterexamples/ORDER14.md) · [Exact checker](counterexamples/screen.py) · [Reproduction](CURRENT.md#resume-in-one-minute)
 
 The maintainer’s [Erdős campaign](HANDOFF.md) is paused. Existing collaborator work on [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17) remains independent.
 
