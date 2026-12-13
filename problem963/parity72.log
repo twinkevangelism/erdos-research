@@ -1,0 +1,8 @@
+window=72 target=25 threads=1
+even target=14 nodes=15464 result=excluded
+odd target=15 nodes=141861 result=excluded
+even_upper=13 odd_upper=14
+mixed target=25 even=13 odd=12 even_candidates=2 nodes=30906 result=excluded
+mixed target=25 even=12 odd=13 even_candidates=59 nodes=65464 result=excluded
+mixed target=25 even=11 odd=14 even_candidates=3240 nodes=161513 result=excluded
+final target=25 result=excluded
