@@ -9,7 +9,7 @@ remains independent and should not be overwritten.
 
 **Tracking** · [Issue #19](https://github.com/twinkevangelism/erdos-research/issues/19)
 · [Definitions and search strategy](counterexamples/README.md)
-· [Order-12 evidence](counterexamples/ORDER12.md)
+· [Order-13 evidence](counterexamples/ORDER13.md)
 · [Order-13 evidence and resume point](counterexamples/ORDER13.md)
 · [Erdős handoff](HANDOFF.md)
 
@@ -17,7 +17,7 @@ remains independent and should not be overwritten.
 
 | Priority | Target | Next useful step |
 | --- | --- | --- |
-| 1 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | Review [the order-12 reduction](counterexamples/ORDER12.md). At order 13, connectivity 4 and 5 are excluded under that reduction. Connectivity 3 resumes at profile 66; connectivity 1 and 2 remain open. |
+| 1 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | The [order-13 computation](counterexamples/ORDER13.md) excluded every connectivity under the written reduction. Review its coverage, then benchmark order 14. The current executable supports k≤5. The [written bound](counterexamples/BOUNDARY.md) excludes k≥6 at 14. |
 | 2 | **WOWII 189**. A graph without a Hamiltonian path satisfying the even-distance bound. | Use the same path checker on new 12-vertex families. Order 12 remains open here for this target. The induced-tree pruning for 199 is invalid for 189. |
 | 3 | **WOWII 133**. A four-cycle-free graph violating the induced-path bound. | Explore small-radius graphs. Use the independent path controls first. |
 
@@ -29,7 +29,7 @@ replay. Python 3.11+ and a C++20 compiler named `g++` are sufficient.
 ```bash
 python3 -BOO counterexamples/test_screen.py
 python3 -B counterexamples/screen.py counterexamples/k5_7.json
-python3 -BOO counterexamples/verify.py
+python3 -BOO counterexamples/verify_order13.py
 ```
 
 The example is a near miss for 189 and 199. An empty candidate list is

@@ -1,6 +1,6 @@
 # A small graph counterexample shortlist
 
-Prepared 13 December 2026. See [the active queue](../CURRENT.md) and [order-12 results](ORDER12.md).
+Prepared 13 December 2026. See [the active queue](../CURRENT.md) and [order-13 results](ORDER13.md).
 The [author's register](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
 and the [upstream Lean snapshot](https://github.com/google-deepmind/formal-conjectures/tree/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII)
 list the following three main conjectures as open. Recheck both before claiming priority.
@@ -14,8 +14,8 @@ covers 199 at 12 vertices when the largest induced tree has at most four vertice
 1. [WOWII 199](https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean).
    Require largest induced tree order at most vertex connectivity plus two.
    A larger tree contains one of order exactly connectivity plus three by leaf deletion.
-   Test only that size. Try connected graphs of order 13–18 with irregular attachments.
-   The order-12 run covered all possible connectivities. For a control use complete bipartite
+   Test only that size. Try connected graphs of order 14–18 with irregular attachments.
+   The order-13 run covered all possible connectivities under the written reduction. For a control use complete bipartite
    K(5,7), which lacks a Hamiltonian path but has a star just one vertex too large.
 2. [WOWII 189](https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII/GraphConjecture189.lean).
    At every vertex, require the number of even-distance vertices, including itself,
