@@ -1,6 +1,8 @@
 #include <algorithm>
 #include <array>
 #include <bit>
+#include <charconv>
+#include <chrono>
 #include <cstdlib>
 #include <iostream>
 #include <numeric>
@@ -18,6 +20,40 @@ Mask row[limit], adj[limit];
 vector<vector<Mask>> perms;
 vector<Mask> trees[limit], cuts;
 Count profiles, pair_ok, branches, leaves, connected_k, hits;
+Count next_profile = 0, profiles_completed = 0, progress_ticks = 0;
+Count begin_profile = 0, end_profile = 0;
+bool use_range = false, exact_root_path = false;
+int progress_seconds = 0;
+using Clock = chrono::steady_clock;
+Clock::time_point progress_start, progress_next;
+
+void reportProgress(const char* phase) {
+  if (!progress_seconds) return;
+  const auto elapsed = chrono::duration<double>(Clock::now() - progress_start).count();
+  cerr << "progress phase=" << phase << " elapsed_seconds=" << elapsed
+       << " profiles_started=" << profiles
+       << " profiles_completed=" << profiles_completed
+       << " next_profile=" << (begin_profile + profiles_completed)
+       << " canonical_seen=" << next_profile
+       << " pair_ok=" << pair_ok << " branches=" << branches
+       << " shortcuts=" << shortcuts << " leaves=" << leaves
+       << " connected_at_least_k=" << connected_k
+       << " candidates=" << hits << '\n';
+}
+
+void progressTick() {
+  if (!progress_seconds || (++progress_ticks & 4095u)) return;
+  const auto now = Clock::now();
+  if (now < progress_next) return;
+  reportProgress("running");
+  progress_next = now + chrono::seconds(progress_seconds);
+}
+
+template <typename T> bool readNumber(const string& s, T& value) {
+  const auto* end = s.data() + s.size();
+  const auto result = from_chars(s.data(), end, value);
+  return result.ec == errc{} && result.ptr == end;
+}
 int bit(Mask x) { return countr_zero(x); }
 Mask one(int x) { return 1u << x; }
 bool connected(Mask s) {
@@ -40,6 +76,7 @@ bool forbidden(int v) {
   return false;
 }
 bool path(Mask s, int v) {
+  progressTick();
   if (!s) return true;
   for (Mask b = adj[v] & s; b; b &= b - 1) {
     int w = bit(b);
@@ -54,6 +91,7 @@ bool traceable() {
 }
 // Only a constructive success prunes. A timeout here keeps every completion.
 bool quickPath(const Graph& g, Mask left, int end, int& fuel) {
+  progressTick();
   if (!left) return true;
   if (fuel <= 0) return false;
   --fuel;
@@ -63,6 +101,21 @@ bool quickPath(const Graph& g, Mask left, int end, int& fuel) {
   }
   return false;
 }
+// For each subset, compute all endpoints of spanning paths in that subset.
+bool exactSpanning(const Graph& g) {
+  const Mask all = one(n) - 1;
+  vector<Mask> ends(all + 1);
+  for (int v = 0; v < n; ++v) ends[one(v)] = one(v);
+  for (Mask s = 1; s < all; ++s) {
+    if (!ends[s]) continue;
+    for (Mask left = all ^ s; left; left &= left - 1) {
+      const int v = bit(left);
+      if (ends[s] & g[v]) ends[s | one(v)] |= one(v);
+    }
+  }
+  return ends[all] != 0;
+}
+
 bool alreadySpanning(int i) {
   Graph g{};
   copy_n(adj, n, g.begin());
@@ -70,6 +123,9 @@ bool alreadySpanning(int i) {
     g[r + j] = row[j];
     for (Mask t = row[j]; t; t &= t - 1) g[bit(t)] |= one(r + j);
   }
+  // With more rows than columns, a cross-only path cannot start at a
+  // column at order 13, k=4: a spanning alternating path starts at a row.
+  if (i == 0 && exact_root_path) return exactSpanning(g);
   for (int v = 0; v < r; v++) {
     int fuel = 200;
     if (quickPath(g, (one(n) - 1) ^ one(v), v, fuel)) return true;
@@ -77,6 +133,7 @@ bool alreadySpanning(int i) {
   return false;
 }
 void extend(int i) {
+  progressTick();
   if (shortcut && (i == 0 || i >= 2) && alreadySpanning(i)) {
     ++shortcuts;
     return;
@@ -91,6 +148,7 @@ void extend(int i) {
     cout << "candidate";
     for (int v = 0; v < n; v++) cout << ' ' << adj[v];
     cout << endl;
+    reportProgress("candidate");
     exit(3);
   }
   Mask must = 0, freebits = 0;
@@ -118,6 +176,7 @@ void extend(int i) {
 }
 // A maximal sorted row sequence must have maximal sorted prefixes.
 bool canonical(int length) {
+  progressTick();
   for (const auto& p : perms) {
     array<Mask, limit> alt{};
     for (int j = 0; j < length; j++) {
@@ -136,13 +195,21 @@ bool canonical(int length) {
   return true;
 }
 void generate(int i, Mask top) {
+  progressTick();
+  if (use_range && next_profile >= end_profile) return;
   if (i == m) {
+    const auto ordinal = next_profile++;
+    if (ordinal < begin_profile) return;
     ++profiles;
     for (int j = 0; j < m; j++)
       for (int h = 0; h < j; h++)
-        if ((row[j] & row[h]) && popcount(row[j] ^ row[h]) > k) return;
+        if ((row[j] & row[h]) && popcount(row[j] ^ row[h]) > k) {
+          ++profiles_completed;
+          return;
+        }
     ++pair_ok;
     extend(0);
+    ++profiles_completed;
     return;
   }
   Mask required = 0;
@@ -151,19 +218,32 @@ void generate(int i, Mask top) {
     for (int j = 0; j < i; j++) need -= int((row[j] >> v) & 1);
     if (need > 0) required |= one(v);
   }
-  for (int a = int(top); a >= 0; --a) {
+  for (int a = int(top); a >= 0 && (!use_range || next_profile < end_profile); --a) {
     row[i] = Mask(a);
     if ((row[i] & required) != required) continue;
     if (canonical(i + 1)) generate(i + 1, row[i]);
   }
 }
 int main(int argc, char** argv) {
-  if (argc == 4 && string(argv[3]) == "--no-shortcut")
-    shortcut = false;
-  else if (argc != 3)
-    return 2;
-  n = stoi(argv[1]);
-  k = stoi(argv[2]);
+  if (argc < 3 || !readNumber(argv[1], n) || !readNumber(argv[2], k)) return 2;
+  for (int i = 3; i < argc; ++i) {
+    const string arg = argv[i];
+    const string progress_prefix = "--progress-seconds=";
+    if (arg == "--no-shortcut" && shortcut) {
+      shortcut = false;
+    } else if (arg == "--exact-root-path" && !exact_root_path) {
+      exact_root_path = true;
+    } else if (arg.starts_with(progress_prefix) && !progress_seconds) {
+      if (!readNumber(arg.substr(progress_prefix.size()), progress_seconds) ||
+          progress_seconds <= 0 || progress_seconds > 86400) return 2;
+    } else if (arg == "--profile-range" && !use_range && argc - i >= 3) {
+      if (!readNumber(argv[++i], begin_profile) ||
+          !readNumber(argv[++i], end_profile) || begin_profile >= end_profile) return 2;
+      use_range = true;
+    } else {
+      return 2;
+    }
+  }
   if (n < 4 || n > limit || k < 1 || k > 5 || n < 2 * k + 2) return 2;
   r = k + 2;
   m = n - r;
@@ -178,9 +258,20 @@ int main(int argc, char** argv) {
     if (popcount(s) == k + 3) trees[bit_width(s) - 1].push_back(s);
     if (popcount(s) == n - k + 1) cuts.push_back(s);
   }
+  progress_start = Clock::now();
+  progress_next = progress_start + chrono::seconds(progress_seconds);
+  reportProgress("start");
   generate(0, one(r) - 2);
+  if (use_range && next_profile != end_profile) {
+    reportProgress("range-exceeds-domain");
+    cerr << "profile range exceeds domain of " << next_profile << " profiles\n";
+    return 2;
+  }
+  reportProgress("complete");
   cout << "n " << n << " k " << k << " profiles " << profiles << " pair_ok "
        << pair_ok << " branches " << branches << " shortcuts " << shortcuts
        << " leaves " << leaves << " connected_at_least_k " << connected_k
-       << " candidates " << hits << '\n';
+       << " candidates " << hits;
+  if (use_range) cout << " range_begin " << begin_profile << " range_end " << end_profile;
+  cout << '\n';
 }
