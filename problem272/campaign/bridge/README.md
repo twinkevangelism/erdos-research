@@ -1,5 +1,7 @@
 # Erdős 272 · two verified ranges for review
 
+[Order 100 update](ORDER100.md) covers ten of the 27 groups in the branch without a common point among the small non-APs.
+
 In this problem, every two sets must meet in an evenly spaced sequence. We want to know how large the family can be. One way to split the problem is to look only at the small sets that are themselves **not** evenly spaced.
 
 | Question | What the current calculations cover |
