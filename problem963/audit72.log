@@ -1,0 +1,6 @@
+even size=14 count=0 compatible with odd pairs=0 mixed witnesses=0
+even size=13 count=2 compatible with odd pairs=1 mixed witnesses=0
+even size=12 count=59 compatible with odd pairs=22 mixed witnesses=0
+even size=11 count=3240 compatible with odd pairs=148 mixed witnesses=0
+odd size=15 count=0
+final target=25 result=excluded
