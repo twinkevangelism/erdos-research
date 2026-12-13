@@ -1,6 +1,6 @@
 # Erdős #151 campaign index
 
-Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513), tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [draft PR #8](https://github.com/twinkevangelism/erdos-research/pull/8). This directory's historical name reflects the original order-50 target. It now includes the unrestricted structural campaign and the finite frontier through order 66.
+Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-research/commit/fbee513), tracked in [issue #7](https://github.com/twinkevangelism/erdos-research/issues/7) and [PR #8](https://github.com/twinkevangelism/erdos-research/pull/8), integrated via [PR #16](https://github.com/twinkevangelism/erdos-research/pull/16). This directory's historical name reflects the original order-50 target. It now includes the unrestricted structural campaign and the finite frontier through order 66.
 
 [Current results ledger](../README.md) · [Verification guide](../VERIFICATION.md) · [Root audit](../../Verify.lean)
 
@@ -15,7 +15,8 @@ Research checkpoint [`fbee513`](https://github.com/twinkevangelism/erdos-researc
 | 🟡 | Shearer dichotomy and obstruction constructions. | [HARDENING.md](HARDENING.md) · [RIGIDITY.md](RIGIDITY.md) · [NEIGHBOR.md](NEIGHBOR.md). General existence arguments remain written mathematics. |
 | ⬜ | #151 through order 52 and exact maxima on 41–46 and 50–52. | [Main proof](PROOF.md) · [Attribution and sources](SOURCES.md) |
 | ⬜ | Orders 55–60 and order 66. | [H=12 extension](NEXT.md) · [Witness and interval](FRONTIER.md) · [Generalized Palomar recurrence](RECURRENCE.md) |
-| 🔴 | Order 53 has 260 remaining marked profiles; order 54 has three. Orders 61–65 remain open with $K_5+$ excluded in the $H=13$ branch. | [Current frontier proof and counts](NEIGHBOR.md) |
+| ⬜ | Order 54 proof candidate, independent of the archived profile census. | [Proof](ORDER54.md) · [Mixed cost](MIXED_COST.md) · [Six pairs](PRISM.md) · [Controls](check_order54.py) |
+| 🔴 | Order 53 has three marked profiles after the new written reduction, plus the four-clique-free case. Orders 61–65 remain open with $K_5+$ excluded in the $H=13$ branch. | [Order 53 proof obligations](MIXED53.md) · [Other orders](NEIGHBOR.md) |
 
 Independent human review of the combined written proofs is pending. The badge meanings and exact finite maxima appear on the [#151 results page](../README.md).
 
@@ -27,7 +28,8 @@ Independent human review of the combined written proofs is pending. The badge me
 | Check residual density dependencies | [AGGREGATE.md](AGGREGATE.md), [DENSITY.md](DENSITY.md), [SPARSE.md](SPARSE.md) |
 | Reproduce the order-50 census | [CENSUS.md](CENSUS.md), [census.py](census.py), [census.tsv](census.tsv) |
 | Reproduce the old 53–54 swap checkpoint | [FRONTIER.md](FRONTIER.md), [swaps.py](swaps.py), [iterated53.txt](iterated53.txt), [iterated54.txt](iterated54.txt) |
-| Reproduce the current overlap filters | [compatible.py](compatible.py), [compatible53.txt](compatible53.txt), [compatible54.txt](compatible54.txt) |
+| Narrow 260 order-53 profiles to 11 by projection, then three by link bounds | [Mixed residuals](MIXED53.md), [projection](mixed53.py), [pair slots](PAIRS53.md), [controls](check_pairs53.py) |
+| Reproduce the archived overlap filters | [compatible.py](compatible.py), [compatible53.txt](compatible53.txt), [compatible54.txt](compatible54.txt) |
 | Reduce ten order-54 profiles to three | [pair_budget.py](pair_budget.py) and its argument in [NEIGHBOR.md](NEIGHBOR.md) |
 | Reproduce the five-clique trace domain at 61–65 | [five_jump.py](five_jump.py) and the concluding density argument in [NEIGHBOR.md](NEIGHBOR.md) |
 | Check the entropy interval | [entropy_interval.py](entropy_interval.py) |
@@ -35,7 +37,7 @@ Independent human review of the combined written proofs is pending. The badge me
 | Check definitions on small graphs | [controls.py](controls.py), [coupling_controls.py](coupling_controls.py) |
 | Reproduce the external Palomar proof | [SOURCES.md](SOURCES.md), [replay_external.sh](replay_external.sh), [VerifyExternal.lean](VerifyExternal.lean) |
 
-The compatible ledger at 54 has ten rows. The subsequent pair budget leaves three, so the ledger's row count alone is not the final result. Each ledger retains its initial edge windows. None supplies a realized counterexample.
+The archived compatible ledger at 54 has ten rows. The subsequent pair budget leaves three, so the ledger's row count alone is not the final result. Each ledger retains its initial edge windows. None supplies a realized counterexample.
 
 ## Verification boundary
 
