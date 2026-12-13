@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <bit>
+#include <bitset>
 #include <charconv>
 #include <chrono>
 #include <cstdlib>
@@ -29,6 +30,27 @@ bool all_path_starts = false, guided_paths = false, prefix_connectivity = false;
 Count prefix_cuts = 0;
 bool possible_connectivity = false;
 Count possible_cuts = 0;
+bool learn_paths = false;
+using Certificate = bitset<128>;
+Certificate path_certificate;
+vector<Certificate> learned_paths;
+Count cache_hits = 0, cache_stores = 0;
+int rowEdgeIndex(int u, int v) {
+  u -= r;
+  v -= r;
+  if (u < v) swap(u, v);
+  return u * (u - 1) / 2 + v;
+}
+void rememberPath() {
+  for (const auto& old : learned_paths)
+    if ((old & path_certificate) == old) return;
+  erase_if(learned_paths, [](const auto& old) {
+    return (old & path_certificate) == path_certificate;
+  });
+  if (learned_paths.size() == 256) learned_paths.erase(learned_paths.begin());
+  learned_paths.push_back(path_certificate);
+  ++cache_stores;
+}
 int progress_seconds = 0;
 using Clock = chrono::steady_clock;
 Clock::time_point progress_start, progress_next;
@@ -99,19 +121,29 @@ bool traceable() {
 // Only a constructive success prunes. A timeout here keeps every completion.
 bool quickPath(const Graph& g, Mask left, int end, int& fuel) {
   progressTick();
-  if (!left) return true;
+  if (!left) {
+    if (learn_paths) path_certificate.reset();
+    return true;
+  }
   if (fuel <= 0) return false;
   --fuel;
   for (Mask s = g[end] & left; s; s &= s - 1) {
     int w = bit(s);
-    if (quickPath(g, left ^ one(w), w, fuel)) return true;
+    if (quickPath(g, left ^ one(w), w, fuel)) {
+      if (learn_paths && end >= r && w >= r)
+        path_certificate.set(rowEdgeIndex(end, w));
+      return true;
+    }
   }
   return false;
 }
 // A guided shortcut still prunes the graph only by exhibiting a spanning path.
 bool guidedPath(const Graph& g, Mask left, int end, int& fuel) {
   progressTick();
-  if (!left) return true;
+  if (!left) {
+    if (learn_paths) path_certificate.reset();
+    return true;
+  }
   if (fuel <= 0) return false;
   --fuel;
   const Mask remaining = left | one(end);
@@ -131,8 +163,11 @@ bool guidedPath(const Graph& g, Mask left, int end, int& fuel) {
   }
   sort(choices.begin(), choices.begin() + count);
   for (int i = 0; i < count; ++i)
-    if (guidedPath(g, left ^ one(choices[i].second), choices[i].second, fuel))
+    if (guidedPath(g, left ^ one(choices[i].second), choices[i].second, fuel)) {
+      if (learn_paths && end >= r && choices[i].second >= r)
+        path_certificate.set(rowEdgeIndex(end, choices[i].second));
       return true;
+    }
   return false;
 }
 // For each subset, compute all endpoints of spanning paths in that subset.
@@ -151,6 +186,17 @@ bool exactSpanning(const Graph& g) {
 }
 
 bool alreadySpanning(int i) {
+  if (learn_paths) {
+    Certificate present;
+    for (int v = r; v < r + i; ++v)
+      for (Mask b = adj[v] & ~(one(r) - 1) & (one(v) - 1); b; b &= b - 1)
+        present.set(rowEdgeIndex(v, bit(b)));
+    for (const auto& cert : learned_paths)
+      if ((cert & present) == cert) {
+        ++cache_hits;
+        return true;
+      }
+  }
   Graph g{};
   copy_n(adj, n, g.begin());
   for (int j = i; j < m; j++) {
@@ -163,8 +209,10 @@ bool alreadySpanning(int i) {
   for (int v = 0; v < (all_path_starts ? n : r); v++) {
     int fuel = 200;
     if (guided_paths ? guidedPath(g, (one(n) - 1) ^ one(v), v, fuel)
-                     : quickPath(g, (one(n) - 1) ^ one(v), v, fuel))
+                     : quickPath(g, (one(n) - 1) ^ one(v), v, fuel)) {
+      if (learn_paths) rememberPath();
       return true;
+    }
   }
   return false;
 }
@@ -316,6 +364,7 @@ void generate(int i, Mask top) {
       ++profiles_completed;
       return;
     }
+    learned_paths.clear();
     extend(0);
     ++profiles_completed;
     return;
@@ -340,6 +389,8 @@ int main(int argc, char** argv) {
     const string progress_prefix = "--progress-seconds=";
     if (arg == "--no-shortcut" && shortcut) {
       shortcut = false;
+    } else if (arg == "--learn-paths" && !learn_paths) {
+      learn_paths = true;
     } else if (arg == "--possible-connectivity" && !possible_connectivity) {
       possible_connectivity = true;
     } else if (arg == "--prefix-connectivity" && !prefix_connectivity) {
@@ -400,6 +451,8 @@ int main(int argc, char** argv) {
   if (guided_paths) cout << " guided_paths 1";
   if (prefix_connectivity) cout << " prefix_cuts " << prefix_cuts;
   if (possible_connectivity) cout << " possible_cuts " << possible_cuts;
+  if (learn_paths)
+    cout << " cache_hits " << cache_hits << " cache_stores " << cache_stores;
   cout << '\n';
   return 0;
 }

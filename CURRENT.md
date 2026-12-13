@@ -17,7 +17,7 @@ remains independent and should not be overwritten.
 
 | Priority | Target | Next useful step |
 | --- | --- | --- |
-| 1 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | At order 14, connectivities 1, 2 and 5 completed with no candidate. Resume the incomplete 3 and 4 cases from [ORDER14.md](counterexamples/ORDER14.md#unfinished-pilots), using the new necessary connectivity checks. Review the [general written bounds](counterexamples/BOUNDARY.md) before scaling. |
+| 1 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | At order 14, connectivities 1, 2 and 5 completed with no candidate. Resume the incomplete 3 and 4 cases from [ORDER14.md](counterexamples/ORDER14.md#unfinished-pilots), using the new necessary connectivity checks. Connectivity four now resumes at 67000 after the [path-cache benchmark](counterexamples/PATH_CACHE.md). Review the [general written bounds](counterexamples/BOUNDARY.md) before scaling. |
 | 2 | **WOWII 189**. A graph without a Hamiltonian path satisfying the even-distance bound. | Use the same path checker on new 12-vertex families. Order 12 remains open here for this target. The induced-tree pruning for 199 is invalid for 189. |
 | 3 | **WOWII 133**. A four-cycle-free graph violating the induced-path bound. | Explore small-radius graphs. Use the independent path controls first. |
 
