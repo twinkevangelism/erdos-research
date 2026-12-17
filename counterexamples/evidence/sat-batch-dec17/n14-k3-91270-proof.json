@@ -1,0 +1,1 @@
+{"profile":{"n":14,"k":3,"ordinal":91270,"rows":[30,30,29,28,27,21,21,11,11]},"solver":"z3 4.13.3","status":"proof_produced","events":[],"seconds":0.0003,"proof":{"units":[5,6,7,8,12,13,14,15,20,21,22,-25],"conflict":true},"proof_nodes":1}

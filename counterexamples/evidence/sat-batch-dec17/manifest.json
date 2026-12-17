@@ -1,0 +1,1300 @@
+{
+  "n": 14,
+  "python": "3.13.5",
+  "workers": 1,
+  "seed": null,
+  "wall_budget": 120,
+  "refinement_seconds": 8,
+  "refinement_steps": 1000,
+  "query_cap": 12,
+  "solver_process_cap": 20,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": [
+    "g++",
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "counterexamples/independent.cpp",
+    "-o",
+    "counterexamples/runs/independent"
+  ],
+  "source_sha256": {
+    "sat_batch.py": "0d58f56179909bfe480b1fa0ba0e9b0cc6f94a37ea3ebb22dbf3d5fd27f5a15e",
+    "sat_profile.py": "e4922d6e02a37ba4e6906fd8836f776f1279be736b56f7632a2b03242a3d6e17",
+    "check_sat_profile.py": "698bad356447831e436af6aebd127f5ec40c0aa0bc360d393cb8d399094727e1",
+    "independent.cpp": "372cf93aedfa0f91a168949282359fd5a56f1f0c5039bbcd1b4df6cda3389db2"
+  },
+  "binary_sha256": "595c3ec4d3d9080f3c4db0806e8c144792786f5449c0109efee15301ad469fdf",
+  "cases": [
+    {
+      "k": 3,
+      "begin": 91257,
+      "requested_end": 91273,
+      "next": 91273,
+      "status": "complete",
+      "records": [
+        {
+          "ordinal": 91257,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91257"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91257,\"rows\":[30,30,29,28,27,21,21,12,12]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91257.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91257-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 17,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91257-proof.json",
+          "seconds": 1.0457
+        },
+        {
+          "ordinal": 91258,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91258"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91258,\"rows\":[30,30,29,28,27,21,21,12,11]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91258.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91258-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 22,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91258-proof.json",
+          "seconds": 0.4441
+        },
+        {
+          "ordinal": 91259,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91259"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91259,\"rows\":[30,30,29,28,27,21,21,12,10]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91259.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91259-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0002 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 18,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91259-proof.json",
+          "seconds": 0.4424
+        },
+        {
+          "ordinal": 91260,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91260"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91260,\"rows\":[30,30,29,28,27,21,21,12,9]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91260.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91260-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 20,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91260-proof.json",
+          "seconds": 0.4421
+        },
+        {
+          "ordinal": 91261,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91261"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91261,\"rows\":[30,30,29,28,27,21,21,12,8]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91261.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91261-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 26,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91261-proof.json",
+          "seconds": 0.4448
+        },
+        {
+          "ordinal": 91262,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91262"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91262,\"rows\":[30,30,29,28,27,21,21,12,7]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91262.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91262-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 19,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91262-proof.json",
+          "seconds": 0.445
+        },
+        {
+          "ordinal": 91263,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91263"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91263,\"rows\":[30,30,29,28,27,21,21,12,6]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91263.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91263-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 20,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91263-proof.json",
+          "seconds": 0.4453
+        },
+        {
+          "ordinal": 91264,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91264"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91264,\"rows\":[30,30,29,28,27,21,21,12,5]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91264.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91264-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 20,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91264-proof.json",
+          "seconds": 0.4434
+        },
+        {
+          "ordinal": 91265,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91265"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91265,\"rows\":[30,30,29,28,27,21,21,12,4]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91265.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91265-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 24,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91265-proof.json",
+          "seconds": 0.4526
+        },
+        {
+          "ordinal": 91266,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91266"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91266,\"rows\":[30,30,29,28,27,21,21,12,3]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91266.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91266-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 23,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91266-proof.json",
+          "seconds": 0.4503
+        },
+        {
+          "ordinal": 91267,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91267"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91267,\"rows\":[30,30,29,28,27,21,21,12,2]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91267.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91267-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 27,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91267-proof.json",
+          "seconds": 0.444
+        },
+        {
+          "ordinal": 91268,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91268"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91268,\"rows\":[30,30,29,28,27,21,21,12,1]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91268.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91268-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 25,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91268-proof.json",
+          "seconds": 0.4431
+        },
+        {
+          "ordinal": 91269,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91269"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91269,\"rows\":[30,30,29,28,27,21,21,12,0]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91269.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91269-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 44,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91269-proof.json",
+          "seconds": 0.4449
+        },
+        {
+          "ordinal": 91270,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91270"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91270,\"rows\":[30,30,29,28,27,21,21,11,11]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91270.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91270-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 25,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91270-proof.json",
+          "seconds": 0.4504
+        },
+        {
+          "ordinal": 91271,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91271"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91271,\"rows\":[30,30,29,28,27,21,21,11,10]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91271.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91271-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 22,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91271-proof.json",
+          "seconds": 0.4451
+        },
+        {
+          "ordinal": 91272,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "3",
+              "--query-profile",
+              "91272"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":3,\"ordinal\":91272,\"rows\":[30,30,29,28,27,21,21,11,9]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91272.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k3-91272-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 24,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k3-91272-proof.json",
+          "seconds": 0.4442
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "begin": 88709,
+      "requested_end": 88725,
+      "next": 88725,
+      "status": "complete",
+      "records": [
+        {
+          "ordinal": 88709,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88709"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88709,\"rows\":[62,62,61,57,51,42,39,0]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88709.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88709-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 6 events 1 proof nodes 0.0071 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 6,
+            "clauses": 47,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88709-proof.json",
+          "seconds": 1.7779
+        },
+        {
+          "ordinal": 88710,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88710"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88710,\"rows\":[62,62,61,57,51,42,38,37]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88710.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88710-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 10,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88710-proof.json",
+          "seconds": 1.7954
+        },
+        {
+          "ordinal": 88711,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88711"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88711,\"rows\":[62,62,61,57,51,42,38,35]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88711.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88711-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0011 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 10,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88711-proof.json",
+          "seconds": 1.7827
+        },
+        {
+          "ordinal": 88712,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88712"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88712,\"rows\":[62,62,61,57,51,42,38,33]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88712.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88712-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 17,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88712-proof.json",
+          "seconds": 1.7787
+        },
+        {
+          "ordinal": 88713,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88713"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88713,\"rows\":[62,62,61,57,51,42,38,25]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88713.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88713-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 11,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88713-proof.json",
+          "seconds": 1.7703
+        },
+        {
+          "ordinal": 88714,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88714"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88714,\"rows\":[62,62,61,57,51,42,38,23]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88714.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88714-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0002 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 9,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88714-proof.json",
+          "seconds": 1.7784
+        },
+        {
+          "ordinal": 88715,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88715"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88715,\"rows\":[62,62,61,57,51,42,38,21]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88715.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88715-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0004 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 11,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88715-proof.json",
+          "seconds": 1.7871
+        },
+        {
+          "ordinal": 88716,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88716"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88716,\"rows\":[62,62,61,57,51,42,38,19]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88716.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88716-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 12,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88716-proof.json",
+          "seconds": 1.7878
+        },
+        {
+          "ordinal": 88717,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88717"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88717,\"rows\":[62,62,61,57,51,42,38,17]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88717.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88717-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 19,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88717-proof.json",
+          "seconds": 1.8021
+        },
+        {
+          "ordinal": 88718,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88718"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88718,\"rows\":[62,62,61,57,51,42,38,15]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88718.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88718-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0002 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 8,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88718-proof.json",
+          "seconds": 1.7881
+        },
+        {
+          "ordinal": 88719,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88719"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88719,\"rows\":[62,62,61,57,51,42,38,13]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88719.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88719-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 13,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88719-proof.json",
+          "seconds": 1.8012
+        },
+        {
+          "ordinal": 88720,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88720"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88720,\"rows\":[62,62,61,57,51,42,38,11]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88720.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88720-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0005 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 11,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88720-proof.json",
+          "seconds": 1.783
+        },
+        {
+          "ordinal": 88721,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88721"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88721,\"rows\":[62,62,61,57,51,42,38,9]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88721.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88721-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 19,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88721-proof.json",
+          "seconds": 1.8029
+        },
+        {
+          "ordinal": 88722,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88722"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88722,\"rows\":[62,62,61,57,51,42,38,7]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88722.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88722-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0003 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 13,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88722-proof.json",
+          "seconds": 1.7975
+        },
+        {
+          "ordinal": 88723,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88723"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88723,\"rows\":[62,62,61,57,51,42,38,5]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88723.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88723-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0004 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 20,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88723-proof.json",
+          "seconds": 1.8033
+        },
+        {
+          "ordinal": 88724,
+          "query": {
+            "command": [
+              "counterexamples/runs/independent",
+              "14",
+              "4",
+              "--query-profile",
+              "88724"
+            ],
+            "exit_code": 0,
+            "stdout": "{\"n\":14,\"k\":4,\"ordinal\":88724,\"rows\":[62,62,61,57,51,42,38,3]}\n",
+            "stderr": ""
+          },
+          "solver": {
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "counterexamples/sat_profile.py",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88724.json",
+              "counterexamples/evidence/sat-batch-dec17/n14-k4-88724-proof.json",
+              "--seconds",
+              "8",
+              "--steps",
+              "1000"
+            ],
+            "exit_code": 0,
+            "stdout": "proof_produced 0 events 1 proof nodes 0.0004 seconds\n",
+            "stderr": ""
+          },
+          "solver_status": "proof_produced",
+          "checked": {
+            "events": 0,
+            "clauses": 20,
+            "proof_nodes": 1
+          },
+          "certificate": "n14-k4-88724-proof.json",
+          "seconds": 1.9084
+        }
+      ]
+    }
+  ],
+  "seconds": 36.4957
+}
