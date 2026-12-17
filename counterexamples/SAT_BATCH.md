@@ -1,5 +1,9 @@
 # First checked SAT batch
 
+**Later checkpoint:** the [streamed runner](SAT_STREAM.md) removes the
+batching overhead and excludes 512 further profiles. See that page and
+[CURRENT.md](../CURRENT.md) for the latest frontier and next target.
+
 **32 more order-14 profiles excluded; no counterexample found.**
 The [fixed plan](PLAN_SAT_BATCH.md) continued from PR 26, with one worker
 and a 120-second search budget. Both requested intervals completed.

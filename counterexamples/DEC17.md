@@ -1,8 +1,8 @@
 # December 17 bounded continuation
 
-**Later update.** The [SAT certificate](SAT.md) and
-[32-profile batch](SAT_BATCH.md) advance connectivity three to 91273
-and connectivity four to 88725. The table below preserves the recovered
+**Later update.** The [streamed SAT certificates](SAT_STREAM.md)
+advance connectivity three to 91529 and connectivity four to 88981.
+The table below preserves the recovered
 search checkpoint; use [CURRENT.md](../CURRENT.md) for resume points.
 
 Resume [issue 19](https://github.com/twinkevangelism/erdos-research/issues/19)

@@ -12,6 +12,7 @@ remains independent and should not be overwritten.
 · [Order-13 evidence](counterexamples/ORDER13.md)
 · [SAT prototype and certificate](counterexamples/SAT.md)
 · [Checked SAT batch](counterexamples/SAT_BATCH.md)
+· [Streamed certificates and frontier](counterexamples/SAT_STREAM.md)
 · [December 17 search](counterexamples/DEC17.md)
 · [Order-14 frontier](counterexamples/ORDER14.md)
 · [Erdős handoff](HANDOFF.md)
@@ -20,8 +21,8 @@ remains independent and should not be overwritten.
 
 | Priority | Target | Next useful step |
 | --- | --- | --- |
-| 1 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | At order 14, connectivities 1, 2 and 5 completed with no candidate. Connectivity three resumes at **91273** and connectivity four at **88725**, after the [32-profile checked SAT batch](counterexamples/SAT_BATCH.md). C++ was faster on this sample; retain it for sweeps. Before further SAT batching, eliminate repeated queries and process startup. Both full cases remain incomplete. |
-| 2 | **WOWII 189**. A graph without a Hamiltonian path satisfying the even-distance bound. | Use the same path checker on new 12-vertex families. Order 12 remains open here for this target. The induced-tree pruning for 199 is invalid for 189. |
+| 1 | **WOWII 189**. A graph without a Hamiltonian path satisfying the even-distance bound. | Next search after the negative 199 pilots: use the same path checker on new 12-vertex families, with a written bounded plan first. Order 12 remains open here for this target. The induced-tree pruning for 199 is invalid for 189. |
+| 2 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | Checkpoint: order-14 connectivities 1, 2 and 5 completed with no candidate. Connectivity three resumes at **91529** and connectivity four at **88981**, after [512 independently checked exclusions](counterexamples/SAT_STREAM.md). The streamed runner removed the measured batching bottleneck; no new mathematical lead emerged. Both full cases remain incomplete. Preserve these resume points while trying 189. |
 | 3 | **WOWII 133**. A four-cycle-free graph violating the induced-path bound. | Explore small-radius graphs. Use the independent path controls first. |
 
 ## Resume in one minute

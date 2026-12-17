@@ -98,8 +98,8 @@ not. This is a necessary condition, with no claim of existence at 22.
 ## Current order-14 checkpoint
 
 Connectivity one, two and five completed with no candidate. The
-remaining pilots have confirmed prefixes [0,91273) at connectivity
-three and [0,88725) at connectivity four. See [the checked SAT batch](SAT_BATCH.md) and [earlier resume commands](DEC17.md). Both full cases remain
+remaining pilots have confirmed prefixes [0,91529) at connectivity
+three and [0,88981) at connectivity four. See [the streamed certificates](SAT_STREAM.md) and [earlier resume commands](DEC17.md). Both full cases remain
 open. The [written bounds](BOUNDARY.md) also exclude connectivity one
 at all orders and the boundary n=2k+4 for every k≥5.
 
