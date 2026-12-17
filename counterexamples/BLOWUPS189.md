@@ -103,6 +103,7 @@ and the upstream solved variants supply useful restrictions; this search
 does not claim to extend those general theorems.
 
 The bounded 189 and 199 searches found no counterexample or new mechanism.
-Following AGENTS.md, the next target is **WOWII 133**. Preserve both earlier
-checkpoints and write a bounded plan after rechecking 133's exact statement
-and solved cases. Expanding this blow-up family is optional future work.
+At this checkpoint the next target was WOWII 133; its
+[completed check through order 14](C4FREE133.md) now calls for a shortlist
+refresh. Preserve the earlier checkpoints and follow [CURRENT.md](../CURRENT.md).
+Expanding this blow-up family is optional future work.

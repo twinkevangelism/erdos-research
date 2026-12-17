@@ -1,6 +1,6 @@
 # Agent instructions · Active project: WOWII graph counterexamples
 
-**Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples. **WOWII 133 is next**, after bounded negative pilots for 189 and 199. Preserve their checkpoints; code and evidence live in [counterexamples/](counterexamples/).
+**Start with [CURRENT.md](CURRENT.md) and [issue #19](https://github.com/twinkevangelism/erdos-research/issues/19).** The active maintainer project is finding finite graph counterexamples. **Refresh the shortlist next:** 133 is computationally checked through order 14, and 189/199 have bounded negative checkpoints. Preserve these results; code and evidence live in [counterexamples/](counterexamples/).
 
 The maintainer’s [Erdős campaign](HANDOFF.md) is paused. Existing collaborator work on [draft #17](https://github.com/twinkevangelism/erdos-research/pull/17) remains independent.
 

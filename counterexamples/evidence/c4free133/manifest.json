@@ -1,0 +1,429 @@
+{
+  "target": 133,
+  "orders": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "workers": 1,
+  "seed": null,
+  "upstream_revision": "cd7eb4d653bce6ebc93280bd447895372ae17fc3",
+  "python": "3.13.5",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_commands": [
+    [
+      "g++",
+      "-O3",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "counterexamples/search133.cpp",
+      "-o",
+      "counterexamples/runs/search133"
+    ],
+    [
+      "g++",
+      "-O3",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "counterexamples/verify133.cpp",
+      "-o",
+      "counterexamples/runs/verify133"
+    ]
+  ],
+  "source_sha256": {
+    "search133.cpp": "0458abda7c15b9da5d6dfa1ac295f5691d0cf623d0cbd6c42a3e8812e5a7446a",
+    "verify133.cpp": "4b15ba29105b9414e94d3906b020cc91ce50308e52d453a92efb43ac9857ee7f",
+    "check133.py": "c87a47f434f0aab8273801f5fb12007dc7239e488d665584d43371bd4ffec7b8",
+    "run133.py": "119b7479e0fc09519d849d3c7216df79db6985545bb8d1959133518bf0b2977a"
+  },
+  "generator": {
+    "version": "nauty 2.9.3",
+    "url": "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
+    "archive_sha256": "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b",
+    "executable_sha256": "9d7cbb2116493aeb8ee38b5da0ed07838d94f18bbf41ddffa4688c9d766b7b8a",
+    "build_commands": [
+      "./configure",
+      "make -j1 geng"
+    ]
+  },
+  "cases": [
+    {
+      "name": "equality",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/equality-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "search_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0016,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0014,
+      "certificate_sha256": "4eb4432a7e52aa391719fd5d837b6ec7bee49275e71cf5877f999f96bd73fded",
+      "certificate_bytes": 31,
+      "graphs": 2
+    },
+    {
+      "name": "n2",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n2-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "2"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.002,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0037,
+      "certificate_sha256": "176918e08c32a7a953a4d21a964940c30deb7ec6d5f45eb9e68984910ebb88c9",
+      "certificate_bytes": 8,
+      "graphs": 1
+    },
+    {
+      "name": "n3",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n3-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "3"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0022,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0038,
+      "certificate_sha256": "49536d594d79166234a1f25a1b3c929e32f7f66a9cc7aedfc63886946409f081",
+      "certificate_bytes": 17,
+      "graphs": 2
+    },
+    {
+      "name": "n4",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n4-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "4"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0019,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0014,
+      "certificate_sha256": "7eb88d797ac719bf3bfd4554b3d44004b1a750155e58b32204b90037ebf492e8",
+      "certificate_bytes": 28,
+      "graphs": 3
+    },
+    {
+      "name": "n5",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n5-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "5"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0041,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0014,
+      "certificate_sha256": "d31dd7c496da2068b297bca37052ebc5a9e6082d7a3763b6fa69ac9c41c7b0c7",
+      "certificate_bytes": 88,
+      "graphs": 8
+    },
+    {
+      "name": "n6",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n6-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "6"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0018,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0035,
+      "certificate_sha256": "7f99aa03575838ba0ff4d0e19a21caf30520eda6623217758752652370ae6410",
+      "certificate_bytes": 235,
+      "graphs": 19
+    },
+    {
+      "name": "n7",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n7-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "7"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.004,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0035,
+      "certificate_sha256": "885f84fca8e5a093df240003c25bf315095b88f5fa7e989f8d0f352b8af2453c",
+      "certificate_bytes": 781,
+      "graphs": 57
+    },
+    {
+      "name": "n8",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n8-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "8"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0042,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0035,
+      "certificate_sha256": "22643dca543e55ee85c319da511daf2ef62c00fb1f37262bbe52bd7d14ee35de",
+      "certificate_bytes": 2815,
+      "graphs": 186
+    },
+    {
+      "name": "n9",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n9-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "9"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0084,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0037,
+      "certificate_sha256": "acef7815f9e054d4066dd722b06942d7c20a60c9cca717a546d1fbdc3054bfb4",
+      "certificate_bytes": 12129,
+      "graphs": 740
+    },
+    {
+      "name": "n10",
+      "search_cap": 20,
+      "verification_cap": 20,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n10-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "10"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0161,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0159,
+      "certificate_sha256": "13577ca4f64b364670738ebf65970165efe11bbcf02ac76b5d45ca3558942c9c",
+      "certificate_bytes": 63447,
+      "graphs": 3389
+    },
+    {
+      "name": "n11",
+      "search_cap": 120,
+      "verification_cap": 120,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n11-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "11"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.0649,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.0642,
+      "certificate_sha256": "99255260c0750547a213301a2dd349b00c051d5bce8654edae6878c36607eefd",
+      "certificate_bytes": 389383,
+      "graphs": 18502
+    },
+    {
+      "name": "n12",
+      "search_cap": 120,
+      "verification_cap": 120,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n12-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "12"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 0.2652,
+      "verification_exit_code": 0,
+      "verification_seconds": 0.4659,
+      "certificate_sha256": "5f19e0d4914a6fc7bbbb888f8bcecd9ef37836fa7301afa047437b57b3026574",
+      "certificate_bytes": 2689148,
+      "graphs": 120221
+    },
+    {
+      "name": "n13",
+      "search_cap": 120,
+      "verification_cap": 120,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n13-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "13"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 2.0701,
+      "verification_exit_code": 0,
+      "verification_seconds": 3.8238,
+      "certificate_sha256": "789a39b430bc9cb5c7fcec23627caae7282bc1ba10f03d03196005ce5933117e",
+      "certificate_bytes": 22989609,
+      "graphs": 932260
+    },
+    {
+      "name": "n14",
+      "search_cap": 120,
+      "verification_cap": 120,
+      "search_command": [
+        "counterexamples/runs/search133",
+        "counterexamples/evidence/c4free133/n14-candidate.json"
+      ],
+      "verification_command": [
+        "counterexamples/runs/verify133"
+      ],
+      "generator_command": [
+        ".scratch/nauty2_9_3/geng",
+        "-cf",
+        "14"
+      ],
+      "search_exit_code": 0,
+      "generator_exit_code": 0,
+      "status": "complete",
+      "search_seconds": 20.0626,
+      "verification_exit_code": 0,
+      "verification_seconds": 41.1599,
+      "certificate_sha256": "fc98e40dce9cbfb120fce06a0c640dac0f773fb383462ca2f7ef4c56806a11d7",
+      "certificate_bytes": 239900365,
+      "graphs": 8596844
+    }
+  ],
+  "small_catalogue": {
+    "representatives": 19,
+    "labelled_graphs": 4776
+  }
+}

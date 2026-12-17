@@ -15,8 +15,9 @@ Together with the previous evidence, the computational prefixes are
 coverage reduction remains a dependency; this is not a Lean theorem.
 No new mathematical obstruction family emerged from these negative runs.
 The next search at this checkpoint was WOWII 189; its
-[completed family search](BLOWUPS189.md) now hands off to 133. Retain
-these checkpoints for 199 and follow [CURRENT.md](../CURRENT.md).
+[completed family search](BLOWUPS189.md) was followed by
+[133 through order 14](C4FREE133.md). Retain these checkpoints for 199
+and follow [CURRENT.md](../CURRENT.md).
 
 ## What changed
 
