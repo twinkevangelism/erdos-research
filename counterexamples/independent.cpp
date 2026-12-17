@@ -25,6 +25,7 @@ Count profiles, pair_ok, branches, leaves, connected_k, hits;
 Count next_profile = 0, profiles_completed = 0, progress_ticks = 0;
 Count begin_profile = 0, end_profile = 0;
 bool use_range = false, exact_root_path = false, row_symmetry = false;
+bool query_profile = false;
 Count symmetry_pruned = 0;
 bool all_path_starts = false, guided_paths = false, prefix_connectivity = false;
 Count prefix_cuts = 0;
@@ -352,6 +353,17 @@ void generate(int i, Mask top) {
     const auto ordinal = next_profile++;
     if (ordinal < begin_profile) return;
     ++profiles;
+    if (query_profile) {
+      cout << "{\"n\":" << n << ",\"k\":" << k << ",\"ordinal\":" << ordinal
+           << ",\"rows\":[";
+      for (int v = 0; v < m; ++v) {
+        if (v) cout << ',';
+        cout << row[v];
+      }
+      cout << "]}\n";
+      ++profiles_completed;
+      return;
+    }
     for (int j = 0; j < m; j++)
       for (int h = 0; h < j; h++)
         if ((row[j] & row[h]) && popcount(row[j] ^ row[h]) > k) {
@@ -407,6 +419,11 @@ int main(int argc, char** argv) {
       if (!readNumber(arg.substr(progress_prefix.size()), progress_seconds) ||
           progress_seconds <= 0 || progress_seconds > 86400)
         return 2;
+    } else if (arg == "--query-profile" && !use_range && argc - i >= 2) {
+      if (!readNumber(argv[++i], begin_profile)) return 2;
+      end_profile = begin_profile + 1;
+      if (!end_profile) return 2;
+      use_range = query_profile = true;
     } else if (arg == "--profile-range" && !use_range && argc - i >= 3) {
       if (!readNumber(argv[++i], begin_profile) ||
           !readNumber(argv[++i], end_profile) || begin_profile >= end_profile)
@@ -439,6 +456,7 @@ int main(int argc, char** argv) {
     cerr << "profile range exceeds domain of " << next_profile << " profiles\n";
     return 2;
   }
+  if (query_profile) return 0;
   reportProgress("complete");
   cout << "n " << n << " k " << k << " profiles " << profiles << " pair_ok "
        << pair_ok << " branches " << branches << " shortcuts " << shortcuts
