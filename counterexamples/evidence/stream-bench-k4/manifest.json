@@ -1,0 +1,195 @@
+{
+  "n": 14,
+  "k": 4,
+  "begin": 88709,
+  "requested_end": 88725,
+  "next": 88725,
+  "status": "complete",
+  "workers": 1,
+  "seed": null,
+  "wall_budget": 60.0,
+  "refinement_seconds": 8,
+  "refinement_steps": 1000,
+  "profile_cap": 20,
+  "python": "3.13.5",
+  "query_command": [
+    "counterexamples/runs/query_profiles",
+    "14",
+    "4",
+    "88709",
+    "88725"
+  ],
+  "source_sha256": {
+    "sat_stream.py": "57bbe92eee600752aa684d9b086da8d0fdd699dc629d37064e6b2c8ea5a43820",
+    "check_sat_stream.py": "94c92ae4ed764a0e0648e31e50cbcfe9b8cdede9bba27cf6e5675ea2c2bf5428",
+    "query_profiles.cpp": "1b6efd4413bc618cee5f572f3c1920318f7c9b69f61c89d79f611441239198aa",
+    "independent.cpp": "372cf93aedfa0f91a168949282359fd5a56f1f0c5039bbcd1b4df6cda3389db2",
+    "sat_profile.py": "e4922d6e02a37ba4e6906fd8836f776f1279be736b56f7632a2b03242a3d6e17",
+    "check_sat_profile.py": "698bad356447831e436af6aebd127f5ec40c0aa0bc360d393cb8d399094727e1"
+  },
+  "binary_sha256": "4a98b0ebc7d6de285e0964a3fc55711694d5445fb4ac6452b1411f977a412820",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": [
+    "g++",
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "counterexamples/query_profiles.cpp",
+    "-o",
+    "counterexamples/runs/query_profiles"
+  ],
+  "records": [
+    {
+      "ordinal": 88709,
+      "checked": {
+        "events": 6,
+        "clauses": 47,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0918
+    },
+    {
+      "ordinal": 88710,
+      "checked": {
+        "events": 0,
+        "clauses": 10,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88711,
+      "checked": {
+        "events": 0,
+        "clauses": 10,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0022
+    },
+    {
+      "ordinal": 88712,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88713,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88714,
+      "checked": {
+        "events": 0,
+        "clauses": 9,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88715,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88716,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88717,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88718,
+      "checked": {
+        "events": 0,
+        "clauses": 8,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88719,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88720,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88721,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0031
+    },
+    {
+      "ordinal": 88722,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0022
+    },
+    {
+      "ordinal": 88723,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88724,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    }
+  ],
+  "seconds": 2.4521,
+  "query_exit_code": 0,
+  "query_stderr": "",
+  "query_seconds": 2.2984,
+  "worker_exit_code": 0
+}

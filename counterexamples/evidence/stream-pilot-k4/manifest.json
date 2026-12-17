@@ -1,0 +1,2355 @@
+{
+  "n": 14,
+  "k": 4,
+  "begin": 88725,
+  "requested_end": 88981,
+  "next": 88981,
+  "status": "complete",
+  "workers": 1,
+  "seed": null,
+  "wall_budget": 60.0,
+  "refinement_seconds": 8,
+  "refinement_steps": 1000,
+  "profile_cap": 20,
+  "python": "3.13.5",
+  "query_command": [
+    "counterexamples/runs/query_profiles",
+    "14",
+    "4",
+    "88725",
+    "88981"
+  ],
+  "source_sha256": {
+    "sat_stream.py": "57bbe92eee600752aa684d9b086da8d0fdd699dc629d37064e6b2c8ea5a43820",
+    "check_sat_stream.py": "94c92ae4ed764a0e0648e31e50cbcfe9b8cdede9bba27cf6e5675ea2c2bf5428",
+    "query_profiles.cpp": "1b6efd4413bc618cee5f572f3c1920318f7c9b69f61c89d79f611441239198aa",
+    "independent.cpp": "372cf93aedfa0f91a168949282359fd5a56f1f0c5039bbcd1b4df6cda3389db2",
+    "sat_profile.py": "e4922d6e02a37ba4e6906fd8836f776f1279be736b56f7632a2b03242a3d6e17",
+    "check_sat_profile.py": "698bad356447831e436af6aebd127f5ec40c0aa0bc360d393cb8d399094727e1"
+  },
+  "binary_sha256": "4a98b0ebc7d6de285e0964a3fc55711694d5445fb4ac6452b1411f977a412820",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": [
+    "g++",
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "counterexamples/query_profiles.cpp",
+    "-o",
+    "counterexamples/runs/query_profiles"
+  ],
+  "records": [
+    {
+      "ordinal": 88725,
+      "checked": {
+        "events": 0,
+        "clauses": 30,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0849
+    },
+    {
+      "ordinal": 88726,
+      "checked": {
+        "events": 14,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0639
+    },
+    {
+      "ordinal": 88727,
+      "checked": {
+        "events": 19,
+        "clauses": 34,
+        "proof_nodes": 1
+      },
+      "seconds": 0.066
+    },
+    {
+      "ordinal": 88728,
+      "checked": {
+        "events": 23,
+        "clauses": 33,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1772
+    },
+    {
+      "ordinal": 88729,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88730,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88731,
+      "checked": {
+        "events": 15,
+        "clauses": 45,
+        "proof_nodes": 1
+      },
+      "seconds": 0.06
+    },
+    {
+      "ordinal": 88732,
+      "checked": {
+        "events": 13,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0493
+    },
+    {
+      "ordinal": 88733,
+      "checked": {
+        "events": 10,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0518
+    },
+    {
+      "ordinal": 88734,
+      "checked": {
+        "events": 7,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0102
+    },
+    {
+      "ordinal": 88735,
+      "checked": {
+        "events": 0,
+        "clauses": 9,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0016
+    },
+    {
+      "ordinal": 88736,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88737,
+      "checked": {
+        "events": 11,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0605
+    },
+    {
+      "ordinal": 88738,
+      "checked": {
+        "events": 5,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0153
+    },
+    {
+      "ordinal": 88739,
+      "checked": {
+        "events": 10,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0661
+    },
+    {
+      "ordinal": 88740,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88741,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88742,
+      "checked": {
+        "events": 24,
+        "clauses": 54,
+        "proof_nodes": 1
+      },
+      "seconds": 0.133
+    },
+    {
+      "ordinal": 88743,
+      "checked": {
+        "events": 14,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0871
+    },
+    {
+      "ordinal": 88744,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88745,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88746,
+      "checked": {
+        "events": 19,
+        "clauses": 34,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0641
+    },
+    {
+      "ordinal": 88747,
+      "checked": {
+        "events": 13,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0609
+    },
+    {
+      "ordinal": 88748,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88749,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88750,
+      "checked": {
+        "events": 12,
+        "clauses": 43,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0486
+    },
+    {
+      "ordinal": 88751,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88752,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.003
+    },
+    {
+      "ordinal": 88753,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0029
+    },
+    {
+      "ordinal": 88754,
+      "checked": {
+        "events": 15,
+        "clauses": 47,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0629
+    },
+    {
+      "ordinal": 88755,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88756,
+      "checked": {
+        "events": 14,
+        "clauses": 45,
+        "proof_nodes": 1
+      },
+      "seconds": 0.055
+    },
+    {
+      "ordinal": 88757,
+      "checked": {
+        "events": 17,
+        "clauses": 47,
+        "proof_nodes": 1
+      },
+      "seconds": 0.061
+    },
+    {
+      "ordinal": 88758,
+      "checked": {
+        "events": 7,
+        "clauses": 51,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0122
+    },
+    {
+      "ordinal": 88759,
+      "checked": {
+        "events": 20,
+        "clauses": 35,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0708
+    },
+    {
+      "ordinal": 88760,
+      "checked": {
+        "events": 0,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88761,
+      "checked": {
+        "events": 7,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0114
+    },
+    {
+      "ordinal": 88762,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88763,
+      "checked": {
+        "events": 9,
+        "clauses": 24,
+        "proof_nodes": 3
+      },
+      "seconds": 0.013
+    },
+    {
+      "ordinal": 88764,
+      "checked": {
+        "events": 7,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0144
+    },
+    {
+      "ordinal": 88765,
+      "checked": {
+        "events": 0,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0034
+    },
+    {
+      "ordinal": 88766,
+      "checked": {
+        "events": 13,
+        "clauses": 27,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0527
+    },
+    {
+      "ordinal": 88767,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88768,
+      "checked": {
+        "events": 16,
+        "clauses": 32,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0853
+    },
+    {
+      "ordinal": 88769,
+      "checked": {
+        "events": 0,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0031
+    },
+    {
+      "ordinal": 88770,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88771,
+      "checked": {
+        "events": 0,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88772,
+      "checked": {
+        "events": 0,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.003
+    },
+    {
+      "ordinal": 88773,
+      "checked": {
+        "events": 21,
+        "clauses": 56,
+        "proof_nodes": 3
+      },
+      "seconds": 0.044
+    },
+    {
+      "ordinal": 88774,
+      "checked": {
+        "events": 0,
+        "clauses": 9,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88775,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88776,
+      "checked": {
+        "events": 13,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0638
+    },
+    {
+      "ordinal": 88777,
+      "checked": {
+        "events": 13,
+        "clauses": 30,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0801
+    },
+    {
+      "ordinal": 88778,
+      "checked": {
+        "events": 18,
+        "clauses": 26,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1644
+    },
+    {
+      "ordinal": 88779,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88780,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88781,
+      "checked": {
+        "events": 19,
+        "clauses": 35,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0875
+    },
+    {
+      "ordinal": 88782,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88783,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88784,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88785,
+      "checked": {
+        "events": 13,
+        "clauses": 45,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0423
+    },
+    {
+      "ordinal": 88786,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88787,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88788,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0022
+    },
+    {
+      "ordinal": 88789,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0029
+    },
+    {
+      "ordinal": 88790,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88791,
+      "checked": {
+        "events": 0,
+        "clauses": 26,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0034
+    },
+    {
+      "ordinal": 88792,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88793,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88794,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88795,
+      "checked": {
+        "events": 0,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88796,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88797,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88798,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88799,
+      "checked": {
+        "events": 0,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88800,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0034
+    },
+    {
+      "ordinal": 88801,
+      "checked": {
+        "events": 0,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0033
+    },
+    {
+      "ordinal": 88802,
+      "checked": {
+        "events": 0,
+        "clauses": 27,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0034
+    },
+    {
+      "ordinal": 88803,
+      "checked": {
+        "events": 0,
+        "clauses": 39,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0044
+    },
+    {
+      "ordinal": 88804,
+      "checked": {
+        "events": 0,
+        "clauses": 30,
+        "proof_nodes": 1
+      },
+      "seconds": 0.004
+    },
+    {
+      "ordinal": 88805,
+      "checked": {
+        "events": 20,
+        "clauses": 50,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0982
+    },
+    {
+      "ordinal": 88806,
+      "checked": {
+        "events": 14,
+        "clauses": 43,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0581
+    },
+    {
+      "ordinal": 88807,
+      "checked": {
+        "events": 0,
+        "clauses": 32,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0038
+    },
+    {
+      "ordinal": 88808,
+      "checked": {
+        "events": 0,
+        "clauses": 33,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0039
+    },
+    {
+      "ordinal": 88809,
+      "checked": {
+        "events": 0,
+        "clauses": 40,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0044
+    },
+    {
+      "ordinal": 88810,
+      "checked": {
+        "events": 15,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1075
+    },
+    {
+      "ordinal": 88811,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88812,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88813,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0029
+    },
+    {
+      "ordinal": 88814,
+      "checked": {
+        "events": 0,
+        "clauses": 9,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88815,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88816,
+      "checked": {
+        "events": 12,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0568
+    },
+    {
+      "ordinal": 88817,
+      "checked": {
+        "events": 5,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0093
+    },
+    {
+      "ordinal": 88818,
+      "checked": {
+        "events": 11,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0577
+    },
+    {
+      "ordinal": 88819,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88820,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88821,
+      "checked": {
+        "events": 21,
+        "clauses": 36,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0637
+    },
+    {
+      "ordinal": 88822,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88823,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0029
+    },
+    {
+      "ordinal": 88824,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88825,
+      "checked": {
+        "events": 12,
+        "clauses": 44,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0333
+    },
+    {
+      "ordinal": 88826,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88827,
+      "checked": {
+        "events": 19,
+        "clauses": 33,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0265
+    },
+    {
+      "ordinal": 88828,
+      "checked": {
+        "events": 19,
+        "clauses": 32,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0617
+    },
+    {
+      "ordinal": 88829,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88830,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88831,
+      "checked": {
+        "events": 0,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88832,
+      "checked": {
+        "events": 0,
+        "clauses": 8,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0015
+    },
+    {
+      "ordinal": 88833,
+      "checked": {
+        "events": 0,
+        "clauses": 10,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88834,
+      "checked": {
+        "events": 0,
+        "clauses": 9,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88835,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88836,
+      "checked": {
+        "events": 0,
+        "clauses": 10,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0016
+    },
+    {
+      "ordinal": 88837,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88838,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88839,
+      "checked": {
+        "events": 0,
+        "clauses": 29,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0035
+    },
+    {
+      "ordinal": 88840,
+      "checked": {
+        "events": 0,
+        "clauses": 7,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0016
+    },
+    {
+      "ordinal": 88841,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88842,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0016
+    },
+    {
+      "ordinal": 88843,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88844,
+      "checked": {
+        "events": 0,
+        "clauses": 9,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88845,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88846,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88847,
+      "checked": {
+        "events": 0,
+        "clauses": 31,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0036
+    },
+    {
+      "ordinal": 88848,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0017
+    },
+    {
+      "ordinal": 88849,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0022
+    },
+    {
+      "ordinal": 88850,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88851,
+      "checked": {
+        "events": 0,
+        "clauses": 31,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0035
+    },
+    {
+      "ordinal": 88852,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88853,
+      "checked": {
+        "events": 0,
+        "clauses": 30,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0035
+    },
+    {
+      "ordinal": 88854,
+      "checked": {
+        "events": 0,
+        "clauses": 29,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0045
+    },
+    {
+      "ordinal": 88855,
+      "checked": {
+        "events": 0,
+        "clauses": 43,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0046
+    },
+    {
+      "ordinal": 88856,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0019
+    },
+    {
+      "ordinal": 88857,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88858,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88859,
+      "checked": {
+        "events": 0,
+        "clauses": 9,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0015
+    },
+    {
+      "ordinal": 88860,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88861,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88862,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88863,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0017
+    },
+    {
+      "ordinal": 88864,
+      "checked": {
+        "events": 0,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88865,
+      "checked": {
+        "events": 0,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88866,
+      "checked": {
+        "events": 0,
+        "clauses": 31,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0041
+    },
+    {
+      "ordinal": 88867,
+      "checked": {
+        "events": 19,
+        "clauses": 29,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1499
+    },
+    {
+      "ordinal": 88868,
+      "checked": {
+        "events": 13,
+        "clauses": 29,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0839
+    },
+    {
+      "ordinal": 88869,
+      "checked": {
+        "events": 14,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0667
+    },
+    {
+      "ordinal": 88870,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88871,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88872,
+      "checked": {
+        "events": 20,
+        "clauses": 50,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0874
+    },
+    {
+      "ordinal": 88873,
+      "checked": {
+        "events": 15,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1134
+    },
+    {
+      "ordinal": 88874,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88875,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88876,
+      "checked": {
+        "events": 16,
+        "clauses": 31,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0225
+    },
+    {
+      "ordinal": 88877,
+      "checked": {
+        "events": 15,
+        "clauses": 26,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0717
+    },
+    {
+      "ordinal": 88878,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88879,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88880,
+      "checked": {
+        "events": 18,
+        "clauses": 49,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0922
+    },
+    {
+      "ordinal": 88881,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0022
+    },
+    {
+      "ordinal": 88882,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88883,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88884,
+      "checked": {
+        "events": 14,
+        "clauses": 46,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1112
+    },
+    {
+      "ordinal": 88885,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88886,
+      "checked": {
+        "events": 17,
+        "clauses": 48,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0878
+    },
+    {
+      "ordinal": 88887,
+      "checked": {
+        "events": 24,
+        "clauses": 54,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1126
+    },
+    {
+      "ordinal": 88888,
+      "checked": {
+        "events": 8,
+        "clauses": 52,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0137
+    },
+    {
+      "ordinal": 88889,
+      "checked": {
+        "events": 6,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0143
+    },
+    {
+      "ordinal": 88890,
+      "checked": {
+        "events": 0,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0031
+    },
+    {
+      "ordinal": 88891,
+      "checked": {
+        "events": 10,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0529
+    },
+    {
+      "ordinal": 88892,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88893,
+      "checked": {
+        "events": 12,
+        "clauses": 29,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0815
+    },
+    {
+      "ordinal": 88894,
+      "checked": {
+        "events": 0,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0031
+    },
+    {
+      "ordinal": 88895,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88896,
+      "checked": {
+        "events": 0,
+        "clauses": 26,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0033
+    },
+    {
+      "ordinal": 88897,
+      "checked": {
+        "events": 0,
+        "clauses": 26,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0036
+    },
+    {
+      "ordinal": 88898,
+      "checked": {
+        "events": 13,
+        "clauses": 49,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0568
+    },
+    {
+      "ordinal": 88899,
+      "checked": {
+        "events": 12,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0889
+    },
+    {
+      "ordinal": 88900,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88901,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0018
+    },
+    {
+      "ordinal": 88902,
+      "checked": {
+        "events": 12,
+        "clauses": 29,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0235
+    },
+    {
+      "ordinal": 88903,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88904,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88905,
+      "checked": {
+        "events": 0,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88906,
+      "checked": {
+        "events": 12,
+        "clauses": 45,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0362
+    },
+    {
+      "ordinal": 88907,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88908,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88909,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88910,
+      "checked": {
+        "events": 0,
+        "clauses": 26,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0041
+    },
+    {
+      "ordinal": 88911,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88912,
+      "checked": {
+        "events": 0,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88913,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88914,
+      "checked": {
+        "events": 0,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0031
+    },
+    {
+      "ordinal": 88915,
+      "checked": {
+        "events": 0,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88916,
+      "checked": {
+        "events": 0,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88917,
+      "checked": {
+        "events": 0,
+        "clauses": 28,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88918,
+      "checked": {
+        "events": 0,
+        "clauses": 40,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0044
+    },
+    {
+      "ordinal": 88919,
+      "checked": {
+        "events": 14,
+        "clauses": 43,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0571
+    },
+    {
+      "ordinal": 88920,
+      "checked": {
+        "events": 0,
+        "clauses": 32,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0038
+    },
+    {
+      "ordinal": 88921,
+      "checked": {
+        "events": 0,
+        "clauses": 33,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0039
+    },
+    {
+      "ordinal": 88922,
+      "checked": {
+        "events": 0,
+        "clauses": 40,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0044
+    },
+    {
+      "ordinal": 88923,
+      "checked": {
+        "events": 9,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0498
+    },
+    {
+      "ordinal": 88924,
+      "checked": {
+        "events": 0,
+        "clauses": 10,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88925,
+      "checked": {
+        "events": 0,
+        "clauses": 10,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0015
+    },
+    {
+      "ordinal": 88926,
+      "checked": {
+        "events": 22,
+        "clauses": 35,
+        "proof_nodes": 1
+      },
+      "seconds": 0.101
+    },
+    {
+      "ordinal": 88927,
+      "checked": {
+        "events": 16,
+        "clauses": 24,
+        "proof_nodes": 1
+      },
+      "seconds": 0.1192
+    },
+    {
+      "ordinal": 88928,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0024
+    },
+    {
+      "ordinal": 88929,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0022
+    },
+    {
+      "ordinal": 88930,
+      "checked": {
+        "events": 18,
+        "clauses": 47,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0767
+    },
+    {
+      "ordinal": 88931,
+      "checked": {
+        "events": 0,
+        "clauses": 11,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0023
+    },
+    {
+      "ordinal": 88932,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88933,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.003
+    },
+    {
+      "ordinal": 88934,
+      "checked": {
+        "events": 16,
+        "clauses": 46,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0948
+    },
+    {
+      "ordinal": 88935,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88936,
+      "checked": {
+        "events": 13,
+        "clauses": 42,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0596
+    },
+    {
+      "ordinal": 88937,
+      "checked": {
+        "events": 20,
+        "clauses": 48,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0804
+    },
+    {
+      "ordinal": 88938,
+      "checked": {
+        "events": 6,
+        "clauses": 48,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0112
+    },
+    {
+      "ordinal": 88939,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0022
+    },
+    {
+      "ordinal": 88940,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0017
+    },
+    {
+      "ordinal": 88941,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88942,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88943,
+      "checked": {
+        "events": 0,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0026
+    },
+    {
+      "ordinal": 88944,
+      "checked": {
+        "events": 0,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88945,
+      "checked": {
+        "events": 0,
+        "clauses": 32,
+        "proof_nodes": 1
+      },
+      "seconds": 0.004
+    },
+    {
+      "ordinal": 88946,
+      "checked": {
+        "events": 0,
+        "clauses": 14,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88947,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88948,
+      "checked": {
+        "events": 0,
+        "clauses": 12,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88949,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88950,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88951,
+      "checked": {
+        "events": 0,
+        "clauses": 33,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0037
+    },
+    {
+      "ordinal": 88952,
+      "checked": {
+        "events": 0,
+        "clauses": 15,
+        "proof_nodes": 1
+      },
+      "seconds": 0.004
+    },
+    {
+      "ordinal": 88953,
+      "checked": {
+        "events": 0,
+        "clauses": 19,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88954,
+      "checked": {
+        "events": 0,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88955,
+      "checked": {
+        "events": 0,
+        "clauses": 34,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0042
+    },
+    {
+      "ordinal": 88956,
+      "checked": {
+        "events": 0,
+        "clauses": 22,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88957,
+      "checked": {
+        "events": 0,
+        "clauses": 33,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0038
+    },
+    {
+      "ordinal": 88958,
+      "checked": {
+        "events": 0,
+        "clauses": 32,
+        "proof_nodes": 1
+      },
+      "seconds": 0.004
+    },
+    {
+      "ordinal": 88959,
+      "checked": {
+        "events": 0,
+        "clauses": 46,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0047
+    },
+    {
+      "ordinal": 88960,
+      "checked": {
+        "events": 25,
+        "clauses": 40,
+        "proof_nodes": 3
+      },
+      "seconds": 0.088
+    },
+    {
+      "ordinal": 88961,
+      "checked": {
+        "events": 0,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0031
+    },
+    {
+      "ordinal": 88962,
+      "checked": {
+        "events": 0,
+        "clauses": 18,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88963,
+      "checked": {
+        "events": 0,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0031
+    },
+    {
+      "ordinal": 88964,
+      "checked": {
+        "events": 0,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0033
+    },
+    {
+      "ordinal": 88965,
+      "checked": {
+        "events": 20,
+        "clauses": 55,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0416
+    },
+    {
+      "ordinal": 88966,
+      "checked": {
+        "events": 0,
+        "clauses": 13,
+        "proof_nodes": 1
+      },
+      "seconds": 0.002
+    },
+    {
+      "ordinal": 88967,
+      "checked": {
+        "events": 0,
+        "clauses": 17,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    },
+    {
+      "ordinal": 88968,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88969,
+      "checked": {
+        "events": 13,
+        "clauses": 45,
+        "proof_nodes": 3
+      },
+      "seconds": 0.0375
+    },
+    {
+      "ordinal": 88970,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0029
+    },
+    {
+      "ordinal": 88971,
+      "checked": {
+        "events": 0,
+        "clauses": 27,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0032
+    },
+    {
+      "ordinal": 88972,
+      "checked": {
+        "events": 0,
+        "clauses": 21,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0027
+    },
+    {
+      "ordinal": 88973,
+      "checked": {
+        "events": 0,
+        "clauses": 25,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0033
+    },
+    {
+      "ordinal": 88974,
+      "checked": {
+        "events": 0,
+        "clauses": 28,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0034
+    },
+    {
+      "ordinal": 88975,
+      "checked": {
+        "events": 0,
+        "clauses": 40,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0043
+    },
+    {
+      "ordinal": 88976,
+      "checked": {
+        "events": 0,
+        "clauses": 34,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0044
+    },
+    {
+      "ordinal": 88977,
+      "checked": {
+        "events": 0,
+        "clauses": 41,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0044
+    },
+    {
+      "ordinal": 88978,
+      "checked": {
+        "events": 0,
+        "clauses": 16,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0021
+    },
+    {
+      "ordinal": 88979,
+      "checked": {
+        "events": 0,
+        "clauses": 20,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0025
+    },
+    {
+      "ordinal": 88980,
+      "checked": {
+        "events": 0,
+        "clauses": 23,
+        "proof_nodes": 1
+      },
+      "seconds": 0.0028
+    }
+  ],
+  "seconds": 7.0737,
+  "query_exit_code": 0,
+  "query_stderr": "",
+  "query_seconds": 1.6572,
+  "worker_exit_code": 0
+}

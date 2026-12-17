@@ -6,7 +6,7 @@ At order 14 and connectivity three, ordinal 91256 has rows
 Five induced-tree witnesses and a one-node DPLL refutation exclude all
 its row-edge assignments. The next unresolved ordinal at this checkpoint was **91257**.
 No graph counterexample was found. The full case remains open.
-See the [subsequent 32-profile batch](SAT_BATCH.md) for current resume points.
+See the [streamed continuation](SAT_STREAM.md) for current resume points.
 
 The [plan](PLAN_SAT.md) limits this experiment to one profile.
 The [solver](sat_profile.py) uses Z3 4.13.3 only for discovery.
