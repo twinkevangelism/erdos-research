@@ -1,0 +1,50 @@
+[
+  {
+    "k": 3,
+    "begin": 91257,
+    "end": 91273,
+    "command": [
+      "counterexamples/runs/independent",
+      "14",
+      "3",
+      "--row-symmetry",
+      "--all-path-starts",
+      "--guided-paths",
+      "--prefix-connectivity",
+      "--possible-connectivity",
+      "--learn-paths",
+      "--profile-range",
+      "91257",
+      "91273"
+    ],
+    "cap_seconds": 20,
+    "exit_code": 0,
+    "stdout": "n 14 k 3 profiles 16 pair_ok 0 branches 0 shortcuts 0 leaves 0 connected_at_least_k 0 candidates 0 range_begin 91257 range_end 91273 symmetry_pruned 0 all_path_starts 1 guided_paths 1 prefix_cuts 0 possible_cuts 0 cache_hits 0 cache_stores 0\n",
+    "stderr": "",
+    "seconds": 0.3609
+  },
+  {
+    "k": 4,
+    "begin": 88709,
+    "end": 88725,
+    "command": [
+      "counterexamples/runs/independent",
+      "14",
+      "4",
+      "--row-symmetry",
+      "--all-path-starts",
+      "--guided-paths",
+      "--prefix-connectivity",
+      "--possible-connectivity",
+      "--learn-paths",
+      "--profile-range",
+      "88709",
+      "88725"
+    ],
+    "cap_seconds": 20,
+    "exit_code": 0,
+    "stdout": "n 14 k 4 profiles 16 pair_ok 1 branches 285023 shortcuts 0 leaves 0 connected_at_least_k 0 candidates 0 range_begin 88709 range_end 88725 symmetry_pruned 3857 all_path_starts 1 guided_paths 1 prefix_cuts 0 possible_cuts 0 cache_hits 0 cache_stores 0\n",
+    "stderr": "",
+    "seconds": 4.8695
+  }
+]

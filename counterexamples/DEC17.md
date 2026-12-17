@@ -1,8 +1,9 @@
 # December 17 bounded continuation
 
-**Later update.** The [SAT certificate](SAT.md) excludes profile 91256,
-so connectivity three now resumes at 91257. The table below preserves
-the recovered search checkpoint.
+**Later update.** The [SAT certificate](SAT.md) and
+[32-profile batch](SAT_BATCH.md) advance connectivity three to 91273
+and connectivity four to 88725. The table below preserves the recovered
+search checkpoint; use [CURRENT.md](../CURRENT.md) for resume points.
 
 Resume [issue 19](https://github.com/twinkevangelism/erdos-research/issues/19)
 with the unchanged search from cf7e9d7. The
