@@ -14,7 +14,9 @@ Together with the previous evidence, the computational prefixes are
 [0,91529) and [0,88981). Both full cases remain open. The written graph
 coverage reduction remains a dependency; this is not a Lean theorem.
 No new mathematical obstruction family emerged from these negative runs.
-The next search target is WOWII 189; retain these checkpoints for 199.
+The next search at this checkpoint was WOWII 189; its
+[completed family search](BLOWUPS189.md) now hands off to 133. Retain
+these checkpoints for 199 and follow [CURRENT.md](../CURRENT.md).
 
 ## What changed
 

@@ -1,0 +1,63 @@
+{
+  "target": 189,
+  "n": 12,
+  "quotient_order": 6,
+  "upstream_revision": "bf1c2a2837816e9ce21058a6ff0b849346152483",
+  "python": "3.13.5",
+  "workers": 1,
+  "seed": null,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": [
+    "g++",
+    "-O3",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "counterexamples/blowups189.cpp",
+    "-o",
+    "counterexamples/runs/blowups189"
+  ],
+  "source_sha256": {
+    "blowups189.cpp": "99af79c5cdc8b7e8544c6de2e0649ac81cf73fe8a03b742cb0bf2f86f7681dee",
+    "run_blowups189.py": "5167f8ddc344a09e0bdc1010f28bc12e6929d3b17fadef8479917be1ea150531",
+    "check_blowups189.py": "184c686ba6d0c894839bc0baedde4e52f8f8f4c49dd39cc52e35ac16b85f485a"
+  },
+  "binary_sha256": "04f679baa98215f772edd2f7b4663b2058faf3437804ad6aed30e607244f96b4",
+  "cases": [
+    {
+      "name": "controls",
+      "command": [
+        "counterexamples/runs/blowups189",
+        "--selftest"
+      ],
+      "cap_seconds": 20,
+      "exit_code": 0,
+      "status": "exited",
+      "seconds": 0.1642
+    },
+    {
+      "name": "benchmark",
+      "command": [
+        "counterexamples/runs/blowups189",
+        "--limit",
+        "4"
+      ],
+      "cap_seconds": 20,
+      "exit_code": 0,
+      "status": "exited",
+      "seconds": 0.0644
+    },
+    {
+      "name": "full",
+      "command": [
+        "counterexamples/runs/blowups189"
+      ],
+      "cap_seconds": 120,
+      "exit_code": 0,
+      "status": "exited",
+      "seconds": 3.0212
+    }
+  ]
+}
