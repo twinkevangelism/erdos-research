@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "source_commit": "cf7e9d7ac957b9f8ebf827cff5d8d8e7723358f6",
+  "source_sha256": "75efca60d62c859af2b92f291c9ebdc0e0f61c5f01f84ebddcc7a07561caf559",
+  "order": 14,
+  "connectivity": 3,
+  "range_begin": 60025,
+  "target_end": 100000,
+  "full_domain": 929244,
+  "requested_timeout_seconds": 299,
+  "exit_code": null,
+  "termination": "driver exit status lost during server restart",
+  "last_heartbeat_seconds": 295.296,
+  "completed_profiles": 31231,
+  "next_profile": 91256,
+  "candidates_recorded": 0,
+  "scope": "partial checkpoint recovered from progress log"
+}

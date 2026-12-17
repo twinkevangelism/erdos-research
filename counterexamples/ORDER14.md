@@ -1,5 +1,8 @@
 # WOWII 199 at order 14
 
+**Current resume points are in [DEC17.md](DEC17.md).** The notes below
+preserve the December 13 computations and their earlier checkpoints.
+
 **Computational progress for review.** No counterexample was found in
 the complete order-14 cases of connectivity one, two and five. The
 connectivity-three and connectivity-four cases remain open here.

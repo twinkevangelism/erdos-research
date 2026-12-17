@@ -1,6 +1,6 @@
 # A small graph counterexample shortlist
 
-Prepared 13 December 2026. See [the active queue](../CURRENT.md) and [order-14 frontier](ORDER14.md).
+Prepared 13 December 2026. See [the active queue](../CURRENT.md) and [latest checkpoint](DEC17.md).
 The [author's register](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
 and the [upstream Lean snapshot](https://github.com/google-deepmind/formal-conjectures/tree/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII)
 list the following three main conjectures as open. Recheck both before claiming priority.
@@ -98,9 +98,9 @@ not. This is a necessary condition, with no claim of existence at 22.
 ## Current order-14 checkpoint
 
 Connectivity one, two and five completed with no candidate. The
-remaining pilots have confirmed prefixes [0,60025) at connectivity
-three and [0,67000) at connectivity four. See [the exact scopes and
-resume commands](ORDER14.md#unfinished-pilots). Both full cases remain
+remaining pilots have confirmed prefixes [0,91256) at connectivity
+three and [0,88709) at connectivity four. See [the recovery record and
+resume commands](DEC17.md). Both full cases remain
 open. The [written bounds](BOUNDARY.md) also exclude connectivity one
 at all orders and the boundary n=2k+4 for every k≥5.
 
