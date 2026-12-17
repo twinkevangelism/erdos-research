@@ -1,6 +1,8 @@
 # A small graph counterexample shortlist
 
 Prepared 13 December 2026. See [the active queue](../CURRENT.md) and [SAT prototype](SAT.md).
+The [new 189 blow-up search](BLOWUPS189.md) covers a complete order-12
+twin-class family with no candidate. The active queue now moves to 133.
 The [author's register](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
 and the [upstream Lean snapshot](https://github.com/google-deepmind/formal-conjectures/tree/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII)
 list the following three main conjectures as open. Recheck both before claiming priority.
