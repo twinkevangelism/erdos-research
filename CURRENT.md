@@ -10,7 +10,8 @@ remains independent and should not be overwritten.
 **Tracking** · [Issue #19](https://github.com/twinkevangelism/erdos-research/issues/19)
 · [Definitions and search strategy](counterexamples/README.md)
 · [Order-13 evidence](counterexamples/ORDER13.md)
-· [Latest checkpoint](counterexamples/DEC17.md)
+· [SAT prototype and certificate](counterexamples/SAT.md)
+· [December 17 search](counterexamples/DEC17.md)
 · [Order-14 frontier](counterexamples/ORDER14.md)
 · [Erdős handoff](HANDOFF.md)
 
@@ -18,7 +19,7 @@ remains independent and should not be overwritten.
 
 | Priority | Target | Next useful step |
 | --- | --- | --- |
-| 1 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | At order 14, connectivities 1, 2 and 5 completed with no candidate. Connectivity three resumes at **91256** and connectivity four at **88709**. Read the [December 17 recovery record](counterexamples/DEC17.md) and keep the canonical ordering stable. Both cases remain incomplete. |
+| 1 | **WOWII 199**. A graph without a Hamiltonian path whose largest induced tree has at most connectivity plus two vertices. | At order 14, connectivities 1, 2 and 5 completed with no candidate. Connectivity three resumes at **91257**, after the [checked SAT refutation](counterexamples/SAT.md) of profile 91256. Connectivity four resumes at **88709**. Next, test whether small batches can use the new certificates. Both full cases remain incomplete. |
 | 2 | **WOWII 189**. A graph without a Hamiltonian path satisfying the even-distance bound. | Use the same path checker on new 12-vertex families. Order 12 remains open here for this target. The induced-tree pruning for 199 is invalid for 189. |
 | 3 | **WOWII 133**. A four-cycle-free graph violating the induced-path bound. | Explore small-radius graphs. Use the independent path controls first. |
 

@@ -1,6 +1,6 @@
 # WOWII 199 at order 14
 
-**Current resume points are in [DEC17.md](DEC17.md).** The notes below
+**Current resume points are in [CURRENT.md](../CURRENT.md).** The notes below
 preserve the December 13 computations and their earlier checkpoints.
 
 **Computational progress for review.** No counterexample was found in

@@ -1,5 +1,9 @@
 # December 17 bounded continuation
 
+**Later update.** The [SAT certificate](SAT.md) excludes profile 91256,
+so connectivity three now resumes at 91257. The table below preserves
+the recovered search checkpoint.
+
 Resume [issue 19](https://github.com/twinkevangelism/erdos-research/issues/19)
 with the unchanged search from cf7e9d7. The
 [plan](PLAN_DEC17.md) allows at most 300 seconds of wall time per case,
